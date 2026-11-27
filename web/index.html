@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3b4a2c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Jagdaufwand">
+<title>Jagdaufwand</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Jagdaufwand – gemeinsame Stundenerfassung für Jagd & Hege. Jagdjahr 1.4.–31.3.
+   Farben wie Wildvorrat: Loden, Signal-Orange. Schrift Barlow Condensed + Barlow. */
+:root{color-scheme:light dark;--loden:#3b4a2c;--orange:#e2600f;
+--bg:light-dark(#f4f3ee,#121510);--card:light-dark(#fff,#1c2119);--ink:light-dark(#1d2418,#e9ede4);--mute:light-dark(#5f6858,#9ea893);
+--line:light-dark(#dcdfd3,#2e3629);--field:light-dark(#fbfbf8,#161a13);--sel:light-dark(#fff2e8,#2b1e12)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:26px;margin-bottom:12px}h3{font-size:19px;margin-bottom:8px}
+header{background:var(--loden);color:#f1f4ec;padding:calc(10px + env(safe-area-inset-top)) max(4vw,14px) 12px;position:sticky;top:0;z-index:5}
+.hrow{max-width:1100px;margin:0 auto;display:flex;gap:10px;align-items:center}
+header h1{font-size:26px;flex:1}
+header select{width:auto;max-width:46vw;min-height:38px;padding:4px 10px;background:#4c5d3a;color:#fff;border-color:#62744f}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:4px 10px;border-radius:20px;background:#4c5d3a;white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:#b9c7a5}.pill.ok i{background:#8fd16a}.pill.warn i{background:var(--orange)}
+main{max-width:1100px;margin:0 auto;padding:16px max(4vw,14px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+label.l{display:block;font-size:14px;font-weight:600;color:var(--mute);margin:0 0 5px}
+select,input{font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;min-height:46px;width:100%}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.btn{font:600 16px Barlow,sans-serif;min-height:46px;padding:0 18px;border-radius:10px;border:0;background:var(--orange);color:#fff;cursor:pointer}
+.btn.sec{background:var(--field);color:var(--ink);border:1.5px solid var(--line)}
+.btn.sm{min-height:38px;padding:0 12px;font-size:15px}
+.btn.wide{width:100%}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.f{margin-bottom:12px}
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.types button{min-height:56px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--field);color:var(--ink);font:500 15px/1.15 Barlow,sans-serif;display:flex;gap:8px;align-items:center;text-align:left;cursor:pointer}
+.types button[aria-pressed=true]{border-color:var(--ink);background:var(--sel);font-weight:600}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;display:inline-block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--field);color:var(--ink);font:500 15px Barlow,sans-serif;display:inline-flex;align-items:center;gap:7px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--loden);border-color:var(--loden);color:#fff}
+.quick{display:flex;gap:5px;margin-top:6px}
+.quick button{flex:1;min-width:0;min-height:34px;padding:0 4px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--mute);font:500 14px Barlow,sans-serif;cursor:pointer}
+.hint{font-size:14px;color:var(--mute);margin:6px 0 0}
+.err{color:#c2410c;font-size:14px;min-height:1em;margin:6px 0 0}
+.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-radius:12px;overflow:hidden;margin-bottom:16px}
+.kpis div{background:var(--card);padding:12px 14px}
+.kpis b{display:block;font:700 clamp(28px,7vw,40px) "Barlow Condensed",sans-serif;line-height:1;font-variant-numeric:tabular-nums}
+.kpis span{font-size:13px;color:var(--mute)}
+.pies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pie{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:16px;align-items:center}
+.fig{position:relative;aspect-ratio:1}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px}
+.legend li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;align-items:center}
+.legend em{font-style:normal;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:13px;color:var(--mute);font-weight:600}
+.num{text-align:right;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;display:flex;min-width:60px}
+.bar i{display:block;height:100%}
+tr.sel td{background:var(--sel)}
+.scroll{overflow-x:auto}
+.entry{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.entry:last-child{border-bottom:0}
+.entry .d{font:700 18px "Barlow Condensed",sans-serif;text-align:center;line-height:1;width:44px}
+.entry .d small{display:block;font:500 12px Barlow,sans-serif;color:var(--mute)}
+.entry .t{font-weight:600}.entry .s{font-size:14px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.entry .h{font:700 20px "Barlow Condensed",sans-serif;white-space:nowrap}
+.mrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.mrow:last-child{border-bottom:0}
+.mrow small{color:var(--mute)}
+.xs{min-height:34px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--ink);font:500 14px Barlow,sans-serif;cursor:pointer}
+.code{font:700 34px "Barlow Condensed",sans-serif;letter-spacing:.2em;text-align:center;padding:10px;border:2px dashed var(--orange);border-radius:12px;margin-top:10px}
+.empty{color:var(--mute);padding:14px 0;text-align:center}
+.banner{background:var(--sel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:15px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 9px;color:var(--mute);text-decoration:none;font-size:13px;font-weight:600;min-height:60px}
+nav.tabs a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs a.on{color:var(--orange)}
+.sheetbg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:10;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--card);width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+.sheet .sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.sheet .sh h2{margin:0}
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#22291c;color:#fff;padding:10px 16px;border-radius:10px;font-size:15px;z-index:20;max-width:90vw;display:none}
+@media(max-width:760px){.pies{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}.pie{grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:12px}.legend{font-size:14px}.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.filters .fp{grid-column:1/-1}table{font-size:14px}th,td{padding:7px 5px}}
+@media(min-width:900px){.wide2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.wide2>.card{margin-bottom:0}}
+</style>
+</head>
+<body>
+<header><div class="hrow">
+  <h1>Jagdaufwand</h1>
+  <select id="teamSel" aria-label="Team wählen" hidden></select>
+  <span class="pill" id="st"><i></i><span>Lokal</span></span>
+</div></header>
+
+<main>
+<!-- ============ ERFASSEN ============ -->
+<section id="v-erfassen">
+  <div id="noTeam"></div>
+  <form class="card" id="eform" novalidate>
+    <h2 id="eTitle">Zeit eintragen</h2>
+    <label class="l">Tätigkeit</label>
+    <div class="types f" id="types" role="group" aria-label="Tätigkeit"></div>
+    <label class="l">Wer war dabei? <span style="font-weight:400">(mehrere möglich)</span></label>
+    <div class="chips f" id="persons"></div>
+    <div class="g2">
+      <div class="f"><label class="l" for="iDate">Datum</label><input type="date" id="iDate"></div>
+      <div class="f"><label class="l" for="iHours">Stunden</label><input type="number" id="iHours" min="0.25" max="24" step="0.25" inputmode="decimal" placeholder="z. B. 2,5">
+        <div class="quick" id="quick"><button type="button" data-h="1">1</button><button type="button" data-h="2">2</button><button type="button" data-h="3">3</button><button type="button" data-h="4">4</button><button type="button" data-h="8">8</button></div></div>
+      <div class="f"><label class="l" for="iFrom">Von <span style="font-weight:400">(optional)</span></label><input type="time" id="iFrom"></div>
+      <div class="f"><label class="l" for="iTo">Bis</label><input type="time" id="iTo"></div>
+    </div>
+    <div class="f"><label class="l" for="iNote">Notiz / Revierteil</label><input id="iNote" maxlength="140" placeholder="z. B. Kanzel Eichenschlag"></div>
+    <p class="err" id="eErr"></p>
+    <div class="acts"><button class="btn" type="submit" id="eSave">Eintragen</button><button class="btn sec" type="button" id="eCancel" hidden>Abbrechen</button></div>
+  </form>
+  <div class="card"><h3>Zuletzt eingetragen</h3><div id="recent"></div></div>
+</section>
+
+<!-- ============ AUSWERTUNG ============ -->
+<section id="v-auswertung" hidden>
+  <div class="filters">
+    <div><label class="l" for="fYear">Jagdjahr</label><select id="fYear"></select></div>
+    <div><label class="l" for="fMonth">Monat</label><select id="fMonth"></select></div>
+    <div class="fp"><label class="l" for="fPerson">Person</label><select id="fPerson"></select></div>
+  </div>
+  <div class="card">
+    <h2 id="sumTitle">Übersicht</h2>
+    <div class="kpis"><div><b id="kH">0</b><span>Stunden</span></div><div><b id="kD">0</b><span>aktive Tage</span></div><div><b id="kE">0</b><span>Einträge</span></div></div>
+    <div class="pies">
+      <div><h3>Nach Tätigkeit</h3><div class="pie"><div class="fig"><svg id="pieType"></svg></div><ul class="legend" id="legType"></ul></div></div>
+      <div><h3>Nach Person</h3><div class="pie"><div class="fig"><svg id="piePers"></svg></div><ul class="legend" id="legPers"></ul></div></div>
+    </div>
+  </div>
+  <div class="wide2">
+    <div class="card"><h2>Nach Monat</h2><div class="scroll"><table><thead><tr><th>Monat</th><th class="num">Tage</th><th class="num">Std.</th><th style="width:38%">Tätigkeiten</th></tr></thead><tbody id="tMonth"></tbody></table></div></div>
+    <div class="card"><h2>Nach Jagdjahr</h2><table><thead><tr><th>Jagdjahr</th><th class="num">Tage</th><th class="num">Stunden</th><th class="num">Einträge</th></tr></thead><tbody id="tYear"></tbody></table><p class="hint">Jagdjahr jeweils 1.4.–31.3. · gefiltert nach Person</p></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h2>Nach Person</h2><p class="hint" id="persHint" style="margin:-6px 0 8px"></p><div class="scroll"><table><thead id="hPers"></thead><tbody id="tPers"></tbody></table></div></div>
+  <div class="card"><h3>Export</h3><p class="hint" style="margin:0 0 4px">Alle Einträge des gewählten Zeitraums als CSV (für Excel, Semikolon-getrennt).</p>
+    <div class="acts"><button class="btn sec sm" type="button" id="csvCopy">CSV kopieren</button><a class="btn sec sm" id="csvDl" style="display:inline-flex;align-items:center;text-decoration:none" download="jagdaufwand.csv" href="#">CSV-Datei speichern</a></div></div>
+</section>
+
+<!-- ============ EINTRÄGE ============ -->
+<section id="v-eintraege" hidden>
+  <div class="filters">
+    <div><label class="l" for="lYear">Jagdjahr</label><select id="lYear"></select></div>
+    <div><label class="l" for="lMonth">Monat</label><select id="lMonth"></select></div>
+    <div class="fp"><label class="l" for="lPerson">Person</label><select id="lPerson"></select></div>
+  </div>
+  <div class="card"><h2 id="listTitle">Einträge</h2><div id="list"></div></div>
+</section>
+
+<!-- ============ TEAM ============ -->
+<section id="v-team" hidden><div id="team"></div></section>
+</main>
+
+<nav class="tabs">
+  <a href="#erfassen" id="t-erfassen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Erfassen</a>
+  <a href="#auswertung" id="t-auswertung"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg>Auswertung</a>
+  <a href="#eintraege" id="t-eintraege"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Einträge</a>
+  <a href="#team" id="t-team"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.2A5 5 0 0 1 21.5 19"/></svg>Team</a>
+</nav>
+<div id="toast" role="status"></div>
+<div id="sheetRoot"></div>
+
+<script type="module">
+{
+/* ---------- Grundlagen ---------- */
+const TYPES=[
+ {k:'ansitz',n:'Ansitz',c:'#3b6b3f'},
+ {k:'pirsch',n:'Pirsch',c:'#93a83a'},
+ {k:'andere',n:'Andere Jagdart',c:'#e2600f'},
+ {k:'hege',n:'Hege / Revierarbeit',c:'#7a5230'},
+ {k:'kitz',n:'Kitzrettung',c:'#3b8fb0'},
+ {k:'beiz',n:'Beizjagd / Vergrämung',c:'#c9a227'}];
+const PCOL=['#3b6b3f','#e2600f','#3b8fb0','#7a5230','#93a83a','#9b4f8f','#c9a227','#4a5a8c','#c2453d','#5e8f7e','#a0784a','#6d6d6d'];
+const MON=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+const HM=[4,5,6,7,8,9,10,11,12,1,2,3];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=h=>(Math.round(h*100)/100).toLocaleString('de-DE',{maximumFractionDigits:2});
+const huntYear=d=>{const y=+d.slice(0,4),m=+d.slice(5,7);return m>=4?y:y-1};
+const hyLabel=y=>`${y}/${String(y+1).slice(2)}`;
+const monYear=(m,y)=>`${MON[m-1]} ${m>=4?y:y+1}`;
+const today=()=>{const t=new Date();return new Date(t-t.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v&&typeof v==='object'?v:d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){toast('Speicher voll')}};
+const inApp=location.host==='appassets.androidplatform.net';
+let tt;function toast(t){const el=$('toast');el.textContent=t;el.style.display='block';clearTimeout(tt);tt=setTimeout(()=>el.style.display='none',3200)}
+function arm(b,label){if(b.dataset.armed)return true;const o=b.textContent;b.dataset.armed=1;b.textContent=label;setTimeout(()=>{if(b.isConnected){b.textContent=o;delete b.dataset.armed}},3000);return false}
+
+/* ---------- Zustand ---------- */
+const pref=load('ja-pref',{});const savePref=()=>save('ja-pref',pref);
+let local=load('ja-local',{name:'Mein Revier',guests:[],entries:[]});
+const saveLocal=()=>save('ja-local',local);
+let mode='local',F=null,FA=null,FS=null,me=null;
+let teams=[],tid=null,fbEntries=[],unsubE=null,teamsLoaded=false;
+const st={year:huntYear(today()),month:'all',person:'all'};
+
+const myId=()=>mode==='fb'?me.uid:'me';
+const myName=()=>pref.name||(me&&me.email?me.email.split('@')[0]:'Ich');
+function curTeam(){
+  if(mode!=='fb')return{id:'local',name:local.name||'Mein Revier',owner:'me',members:['me'],memberNames:{me:pref.name||'Ich'},guests:local.guests||[]};
+  return teams.find(t=>t.id===tid)||null;
+}
+function persons(t=curTeam()){
+  if(!t)return[];
+  const a=(t.members||[]).map(u=>({id:u,name:(t.memberNames||{})[u]||'Mitglied',acct:true}));
+  const g=(t.guests||[]).map(x=>({id:x.id,name:x.name,acct:false}));
+  return[...a,...g].map((p,i)=>({...p,c:PCOL[i%PCOL.length]}));
+}
+const entries=()=>mode==='fb'?fbEntries:(local.entries||[]);
+function pInfo(id,e){const p=persons().find(x=>x.id===id);return p||{id,name:(e&&e.pname)||'(ehemalig)',c:'#888'}}
+const tOf=k=>TYPES.find(t=>t.k===k)||TYPES[2];
+
+/* ---------- Speichern ---------- */
+const chains={};
+function q(key,fn){const p=(chains[key]||Promise.resolve()).then(fn).catch(fail);chains[key]=p;return p}
+function fail(e){const c=e&&e.code;toast(c==='permission-denied'?'Keine Berechtigung – bist du noch Mitglied dieses Teams?':'Speichern fehlgeschlagen'+(c?' ('+c+')':''))}
+function putEntry(e){
+  if(mode!=='fb'){const a=local.entries||(local.entries=[]);const i=a.findIndex(x=>x.id===e.id);i<0?a.push(e):a[i]=e;saveLocal();render();return}
+  const {id,...b}=e;const t=tid;q(id,()=>F.setDoc(F.doc(FS,'teams',t,'entries',id),b));
+}
+function delEntry(id){
+  if(mode!=='fb'){local.entries=(local.entries||[]).filter(x=>x.id!==id);saveLocal();render();return}
+  const t=tid;q(id,()=>F.deleteDoc(F.doc(FS,'teams',t,'entries',id)));
+}
+function updTeam(fields){
+  if(mode!=='fb'){if('name' in fields)local.name=fields.name;if('guests' in fields)local.guests=fields.guests;saveLocal();render();return}
+  const t=tid;q('team'+t,()=>F.updateDoc(F.doc(FS,'teams',t),{...fields,updated:Date.now()}));
+}
+function status(k){const m={local:['','Nur auf diesem Gerät'],sync:['','Verbinde …'],ok:['ok','Synchronisiert'],slow:['warn','Offline'],err:['warn','Nicht synchronisiert']}[k];const el=$('st');el.className='pill '+m[0];el.lastElementChild.textContent=m[1]}
+
+/* ---------- Firebase (gleiches Projekt wie Wildvorrat) ---------- */
+const FB_CFG={apiKey:"AIzaSyAL4tC2ZAjx8UJ_7J3UR_BdjzQ6c9j4lJg",authDomain:"vorratskammer-5f669.firebaseapp.com",projectId:"vorratskammer-5f669",storageBucket:"vorratskammer-5f669.firebasestorage.app",messagingSenderId:"601117750877",appId:"1:601117750877:web:c8d2e72ac79a2033d7ffb4"};
+const FB_V='12.11.0';
+async function loadFb(){
+  const imp=async n=>{try{return await import('./fb/'+n)}catch(e){return await import('https://www.gstatic.com/firebasejs/'+FB_V+'/'+n)}};
+  const[A,Au,Fs]=await Promise.all([imp('firebase-app.js'),imp('firebase-auth.js'),imp('firebase-firestore.js')]);
+  F=Object.assign({},Au,Fs);const app=A.initializeApp(FB_CFG);FA=Au.getAuth(app);
+  try{FS=Fs.initializeFirestore(app,{localCache:Fs.persistentLocalCache({tabManager:Fs.persistentSingleTabManager()})})}catch(e){FS=Fs.getFirestore(app)}
+  Au.onAuthStateChanged(FA,u=>{
+    if(u){if(me&&me.uid===u.uid)return;if(me)return location.reload();me=u;mode='fb';status('sync');connectFb();closeSheet()}
+    else{if(me)return location.reload();mode='local';status('local');render();if(!pref.skipLogin&&!sheetOpen)loginSheet()}
+  });
+}
+function connectFb(){
+  teams=[];fbEntries=[];render();
+  const slow=setTimeout(()=>status('slow'),10000);
+  F.onSnapshot(F.query(F.collection(FS,'teams'),F.where('members','array-contains',me.uid)),{includeMetadataChanges:true},s=>{
+    clearTimeout(slow);status(s.metadata.fromCache?'slow':'ok');
+    teams=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(a.created||0)-(b.created||0));
+    if(!s.metadata.fromCache)teamsLoaded=true;
+    const want=teams.find(t=>t.id===tid)?tid:teams.find(t=>t.id===pref.tid)?pref.tid:teams[0]?.id||null;
+    if(want!==tid)selectTeam(want);else render();
+  },()=>status('err'));
+}
+function selectTeam(id){
+  tid=id;pref.tid=id;savePref();fbEntries=[];if(unsubE){unsubE();unsubE=null}
+  if(id)unsubE=F.onSnapshot(F.collection(FS,'teams',id,'entries'),s=>{fbEntries=s.docs.map(d=>({...d.data(),id:d.id}));render()},()=>{fbEntries=[];render()});
+  render();
+}
+
+/* ---------- Erfassen ---------- */
+const fm={id:null,type:pref.type||'ansitz',persons:new Set(pref.persons||[])};
+$('types').innerHTML=TYPES.map(t=>`<button type="button" data-k="${t.k}"><span class="dot" style="background:${t.c}"></span>${t.n}</button>`).join('');
+const markTypes=()=>{for(const b of $('types').children)b.setAttribute('aria-pressed',b.dataset.k===fm.type)};markTypes();
+$('types').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fm.type=b.dataset.k;markTypes()});
+$('persons').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.id;fm.persons.has(id)?fm.persons.delete(id):fm.persons.add(id);b.setAttribute('aria-pressed',fm.persons.has(id))});
+$('quick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('iHours').value=b.dataset.h;$('iFrom').value=$('iTo').value=''});
+$('iDate').value=today();
+const calc=()=>{const f=$('iFrom').value,t=$('iTo').value;if(f&&t){let m=(+t.slice(0,2)*60+ +t.slice(3,5))-(+f.slice(0,2)*60+ +f.slice(3,5));if(m<=0)m+=1440;$('iHours').value=Math.round(m/15)/4}};
+$('iFrom').addEventListener('change',calc);$('iTo').addEventListener('change',calc);
+function resetForm(){fm.id=null;$('eTitle').textContent='Zeit eintragen';$('eSave').textContent='Eintragen';$('eCancel').hidden=true;$('iFrom').value=$('iTo').value=$('iHours').value=$('iNote').value='';$('eErr').textContent='';fm.persons=new Set(pref.persons||[]);renderPersons()}
+$('eCancel').addEventListener('click',resetForm);
+$('eform').addEventListener('submit',e=>{
+  e.preventDefault();const err=t=>$('eErr').textContent=t;
+  if(!curTeam())return err('Bitte zuerst ein Team anlegen oder beitreten (Reiter „Team“).');
+  const ps=persons().filter(p=>fm.persons.has(p.id));
+  if(!ps.length)return err('Bitte mindestens eine Person auswählen.');
+  const h=parseFloat(String($('iHours').value).replace(',','.'));
+  if(!(h>0&&h<=24))return err('Stunden zwischen 0,25 und 24 angeben.');
+  const d=$('iDate').value;if(!/^\d{4}-\d\d-\d\d$/.test(d))return err('Bitte ein Datum wählen.');
+  const base={date:d,type:fm.type,hours:h,from:$('iFrom').value||'',to:$('iTo').value||'',note:$('iNote').value.trim(),by:myId(),ts:Date.now()};
+  ps.forEach((p,i)=>putEntry({...base,id:(fm.id&&i===0)?fm.id:uid(),person:p.id,pname:p.name}));
+  pref.type=fm.type;if(!fm.id){pref.persons=[...fm.persons]}savePref();
+  toast(fm.id?'Eintrag geändert':ps.length>1?`${ps.length} Einträge gespeichert`:'Eingetragen');
+  const keepDate=d;resetForm();$('iDate').value=keepDate;
+});
+function editEntry(id){
+  const x=entries().find(y=>y.id===id);if(!x)return;
+  fm.id=x.id;fm.type=x.type;fm.persons=new Set([x.person]);markTypes();renderPersons();
+  $('iDate').value=x.date;$('iFrom').value=x.from||'';$('iTo').value=x.to||'';$('iHours').value=x.hours;$('iNote').value=x.note||'';
+  $('eTitle').textContent='Eintrag bearbeiten';$('eSave').textContent='Speichern';$('eCancel').hidden=false;$('eErr').textContent='';
+  location.hash='#erfassen';
+}
+function renderPersons(){
+  const ps=persons();const ids=new Set(ps.map(p=>p.id));
+  for(const id of[...fm.persons])if(!ids.has(id))fm.persons.delete(id);
+  if(!fm.persons.size&&ps.length&&!fm.id){const mine=ps.find(p=>p.id===myId());fm.persons.add((mine||ps[0]).id)}
+  $('persons').innerHTML=ps.length?ps.map(p=>`<button type="button" class="chip" data-id="${esc(p.id)}" aria-pressed="${fm.persons.has(p.id)}"><span class="dot" style="background:${p.c}"></span>${esc(p.name)}</button>`).join(''):'<span class="hint">Noch keine Personen – unter „Team“ anlegen.</span>';
+}
+
+/* ---------- Tortendiagramm ---------- */
+function pie(svg,leg,parts){
+  const tot=parts.reduce((a,p)=>a+p.v,0);
+  leg.innerHTML=parts.length?parts.map(p=>`<li><span class="dot" style="background:${p.c}"></span><span>${esc(p.n)}</span><em>${fmt(p.v)} h · ${Math.round(p.v/tot*100)} %</em></li>`).join(''):'<li class="hint">Keine Daten im Zeitraum</li>';
+  svg._draw=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;const r=Math.min(W,H)/2-3,cx=W/2,cy=H/2;
+    if(!tot){svg.innerHTML=`<circle cx="${cx}" cy="${cy}" r="${r-2}" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 6"/>`;return}
+    let a=-Math.PI/2,out='';
+    for(const p of parts){const f=p.v/tot;
+      if(f>=.9999){out+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${p.c}"/>`;break}
+      const b=a+f*2*Math.PI;
+      out+=`<path d="M${cx},${cy}L${cx+r*Math.cos(a)},${cy+r*Math.sin(a)}A${r},${r} 0 ${f>.5?1:0} 1 ${cx+r*Math.cos(b)},${cy+r*Math.sin(b)}Z" fill="${p.c}" stroke="var(--card)" stroke-width="2"/>`;
+      if(f>.08&&r>55){const m=(a+b)/2;out+=`<text x="${cx+r*.62*Math.cos(m)}" y="${cy+r*.62*Math.sin(m)}" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-weight="600" font-size="${r>80?14:12}">${Math.round(f*100)}%</text>`}
+      a=b}
+    svg.innerHTML=out};
+  if(!svg._ro){svg._ro=new ResizeObserver(()=>svg._draw());svg._ro.observe(svg)}
+  svg._draw();
+}
+
+/* ---------- Auswertung ---------- */
+const sum=l=>l.reduce((a,x)=>a+(+x.hours||0),0);
+const days=l=>new Set(l.map(x=>x.date)).size;
+function fillFilters(y,m,p){
+  const years=new Set(entries().map(x=>huntYear(x.date)));years.add(huntYear(today()));
+  const ys=[...years].sort((a,b)=>b-a);
+  $(y).innerHTML=ys.map(v=>`<option value="${v}"${v===st.year?' selected':''}>${hyLabel(v)}</option>`).join('');
+  $(m).innerHTML='<option value="all">Ganzes Jagdjahr</option>'+HM.map(v=>`<option value="${v}"${String(v)===String(st.month)?' selected':''}>${monYear(v,st.year)}</option>`).join('');
+  $(p).innerHTML='<option value="all">Alle (Team gesamt)</option>'+persons().map(v=>`<option value="${esc(v.id)}"${v.id===st.person?' selected':''}>${esc(v.name)}</option>`).join('');
+  return ys;
+}
+for(const[a,b]of[['fYear','lYear'],['fMonth','lMonth'],['fPerson','lPerson']])for(const id of[a,b])$(id).addEventListener('change',e=>{const k=id.slice(1).toLowerCase();st[k]=k==='year'?+e.target.value:e.target.value;render()});
+function slices(){
+  const all=entries();
+  const byP=st.person==='all'?all:all.filter(x=>x.person===st.person);
+  const yr=byP.filter(x=>huntYear(x.date)===st.year);
+  const cur=st.month==='all'?yr:yr.filter(x=>+x.date.slice(5,7)===+st.month);
+  const period=all.filter(x=>huntYear(x.date)===st.year&&(st.month==='all'||+x.date.slice(5,7)===+st.month));
+  const who=st.person==='all'?'Team gesamt':pInfo(st.person).name;
+  const when=st.month==='all'?`Jagdjahr ${hyLabel(st.year)}`:monYear(+st.month,st.year);
+  return{all,byP,yr,cur,period,who,when};
+}
+function renderAusw(){
+  const ys=fillFilters('fYear','fMonth','fPerson');
+  const{byP,yr,cur,period,who,when}=slices();
+  $('sumTitle').textContent=`${who} · ${when}`;
+  $('kH').textContent=fmt(sum(cur));$('kD').textContent=days(cur);$('kE').textContent=cur.length;
+  pie($('pieType'),$('legType'),TYPES.map(t=>({n:t.n,c:t.c,v:sum(cur.filter(x=>x.type===t.k))})).filter(p=>p.v>0));
+  const pp={};for(const x of cur)pp[x.person]=(pp[x.person]||0)+(+x.hours||0);
+  pie($('piePers'),$('legPers'),Object.entries(pp).map(([id,v])=>{const p=pInfo(id,cur.find(x=>x.person===id));return{n:p.name,c:p.c,v}}).sort((a,b)=>b.v-a.v));
+  $('tMonth').innerHTML=HM.map(m=>{const l=yr.filter(x=>+x.date.slice(5,7)===m),h=sum(l);
+    const bar=h?TYPES.map(t=>{const v=sum(l.filter(x=>x.type===t.k));return v?`<i style="width:${v/h*100}%;background:${t.c}"></i>`:''}).join(''):'';
+    return `<tr class="${String(m)===String(st.month)?'sel':''}"><td>${monYear(m,st.year)}</td><td class="num">${days(l)||'–'}</td><td class="num">${h?fmt(h):'–'}</td><td><div class="bar">${bar}</div></td></tr>`}).join('')
+    +`<tr><td><b>Summe</b></td><td class="num"><b>${days(yr)}</b></td><td class="num"><b>${fmt(sum(yr))}</b></td><td></td></tr>`;
+  $('tYear').innerHTML=ys.map(y=>{const l=byP.filter(x=>huntYear(x.date)===y);return `<tr class="${y===st.year?'sel':''}"><td>${hyLabel(y)}</td><td class="num">${days(l)}</td><td class="num">${fmt(sum(l))}</td><td class="num">${l.length}</td></tr>`}).join('');
+  $('persHint').textContent=when;
+  $('hPers').innerHTML=`<tr><th>Person</th><th class="num">Tage</th><th class="num">Std.</th>${TYPES.map(t=>`<th class="num" title="${t.n}"><span class="dot" style="background:${t.c};margin-right:4px"></span>${t.n.split(/[ /]/)[0]}</th>`).join('')}</tr>`;
+  const ids=[...new Set([...persons().map(p=>p.id),...period.map(x=>x.person)])];
+  const rows=ids.map(id=>{const l=period.filter(x=>x.person===id);return{p:pInfo(id,l[0]),l,h:sum(l)}}).filter(r=>r.l.length||persons().some(p=>p.id===r.p.id)).sort((a,b)=>b.h-a.h);
+  $('tPers').innerHTML=rows.map(({p,l,h})=>`<tr class="${p.id===st.person?'sel':''}"><td style="white-space:nowrap"><span class="dot" style="background:${p.c};margin-right:7px"></span>${esc(p.name)}</td><td class="num">${days(l)}</td><td class="num"><b>${fmt(h)}</b></td>${TYPES.map(t=>{const v=sum(l.filter(x=>x.type===t.k));return `<td class="num">${v?fmt(v):'–'}</td>`}).join('')}</tr>`).join('')
+    +`<tr><td><b>Team gesamt</b></td><td class="num"><b>${days(period)}</b></td><td class="num"><b>${fmt(sum(period))}</b></td>${TYPES.map(t=>`<td class="num"><b>${fmt(sum(period.filter(x=>x.type===t.k)))}</b></td>`).join('')}</tr>`;
+  const url=$('csvDl').dataset.url;if(url)URL.revokeObjectURL(url);
+  if(inApp)$('csvDl').hidden=true;else{const u=URL.createObjectURL(new Blob(['﻿'+csv()],{type:'text/csv'}));$('csvDl').href=u;$('csvDl').dataset.url=u;$('csvDl').download=`jagdaufwand-${slices().when.replace(/[ /]/g,'-')}.csv`}
+}
+function csv(){
+  const{cur}=slices();const c=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  return['Datum;Jagdjahr;Person;Tätigkeit;Stunden;Von;Bis;Notiz',...[...cur].sort((a,b)=>a.date.localeCompare(b.date)).map(x=>[x.date.split('-').reverse().join('.'),hyLabel(huntYear(x.date)),c(pInfo(x.person,x).name),c(tOf(x.type).n),fmt(+x.hours||0),x.from||'',x.to||'',c(x.note)].join(';'))].join('\r\n');
+}
+$('csvCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(csv());toast('CSV kopiert – in Excel einfügen')}catch(e){toast('Kopieren nicht möglich')}});
+
+/* ---------- Einträge ---------- */
+function entryRow(x){
+  const t=tOf(x.type),p=pInfo(x.person,x),[y,m,d]=x.date.split('-');
+  return `<div class="entry" data-id="${esc(x.id)}" role="button" tabindex="0"><div class="d">${+d}.<small>${MON[+m-1]} ${y.slice(2)}</small></div>
+  <div><div class="t"><span class="dot" style="background:${t.c};margin-right:6px"></span>${t.n}</div><div class="s">${esc(p.name)}${x.from?` · ${esc(x.from)}–${esc(x.to)}`:''}${x.note?' · '+esc(x.note):''}</div></div>
+  <div class="h">${fmt(+x.hours||0)} h</div></div>`;
+}
+function renderList(){
+  fillFilters('lYear','lMonth','lPerson');
+  const{cur,who,when}=slices();
+  $('listTitle').textContent=`${who} · ${when} · ${fmt(sum(cur))} h`;
+  const l=[...cur].sort((a,b)=>b.date.localeCompare(a.date)||(b.ts||0)-(a.ts||0));
+  $('list').innerHTML=l.length?l.map(entryRow).join(''):`<p class="empty">Keine Einträge im Zeitraum.</p>`;
+}
+function entrySheet(id){
+  const x=entries().find(y=>y.id===id);if(!x)return;
+  openSheet(`<div class="sh"><h2>Eintrag</h2><button class="xs" data-act="close">Schließen</button></div>${entryRow(x)}
+  <p class="hint">Eingetragen von ${esc(x.by===myId()?'dir':pInfo(x.by).name)}${x.ts?' am '+new Date(x.ts).toLocaleDateString('de-DE'):''}</p>
+  <div class="acts"><button class="btn" data-act="edit" data-id="${esc(x.id)}">Bearbeiten</button><button class="btn sec" data-act="del" data-id="${esc(x.id)}">Löschen</button></div>`);
+}
+for(const el of[$('list'),$('recent')]){el.addEventListener('click',e=>{const r=e.target.closest('.entry');if(r)entrySheet(r.dataset.id)});el.addEventListener('keydown',e=>{const r=e.target.closest('.entry');if(r&&e.key==='Enter')entrySheet(r.dataset.id)})}
+
+/* ---------- Team ---------- */
+function renderTeam(){
+  const t=curTeam(),fb=mode==='fb',own=t&&fb&&t.owner===me.uid;let h='';
+  if(!F&&!fb)h+=`<div class="banner">Online-Speicher gerade nicht erreichbar – Einträge bleiben vorerst auf diesem Gerät.</div>`;
+  if(!fb&&F)h+=`<div class="card"><h2>Gemeinsam im Team</h2><p style="margin:0">Melde dich an, um mit deinem Team gemeinsam Stunden zu erfassen – auf Android und iPhone gleich. Gleiches Konto wie in Wildvorrat.</p><div class="acts"><button class="btn" data-act="login">Anmelden / Konto erstellen</button></div></div>`;
+  if(fb&&!t){h+=`<div class="card"><h2>Noch kein Team</h2><p style="margin:0 0 10px">Lege ein Team für euer Revier an – oder tritt mit dem Code bei, den du bekommen hast.</p>
+    <div class="f"><label class="l" for="ntName">Name des Teams / Reviers</label><input id="ntName" maxlength="40" placeholder="z. B. Revier Eichenschlag"></div>
+    <div class="acts"><button class="btn" data-act="newteam">Team anlegen</button><button class="btn sec" data-act="join">Mit Code beitreten</button></div></div>`}
+  if(t){
+    const ps=persons(t);
+    h+=`<div class="card"><h2>${esc(t.name)}</h2>
+    <div class="f"><label class="l" for="tName">Name ändern</label><div style="display:flex;gap:8px"><input id="tName" maxlength="40" value="${esc(t.name)}"><button class="btn sec" data-act="rename">OK</button></div></div>
+    <h3 style="margin-top:6px">Mitglieder mit App</h3>
+    ${(t.members||[]).map(u=>{const p=ps.find(x=>x.id===u);return `<div class="mrow"><span><span class="dot" style="background:${p.c};margin-right:8px"></span>${esc(p.name)}${u===myId()?' <small>(du)</small>':''}${fb&&u===t.owner?' <small>· Leitung</small>':''}</span>${own&&u!==me.uid?`<button class="xs" data-act="rmmember" data-u="${esc(u)}">Entfernen</button>`:''}</div>`}).join('')}
+    <h3 style="margin-top:14px">Helfer ohne App</h3><p class="hint" style="margin:-4px 0 6px">Z. B. Helfer bei der Kitzrettung – für sie trägt jemand aus dem Team ein.</p>
+    ${(t.guests||[]).map(g=>{const p=ps.find(x=>x.id===g.id);return `<div class="mrow"><span><span class="dot" style="background:${p.c};margin-right:8px"></span>${esc(g.name)}</span><button class="xs" data-act="rmguest" data-id="${esc(g.id)}">Entfernen</button></div>`}).join('')||'<p class="hint">Keine.</p>'}
+    <div style="display:flex;gap:8px;margin-top:8px"><input id="gName" maxlength="40" placeholder="Name"><button class="btn sec" data-act="addguest">Hinzufügen</button></div></div>`;
+    if(fb)h+=`<div class="card"><h3>Jemanden einladen</h3><p class="hint" style="margin:0">Der Code ist 7 Tage gültig. Die Person installiert die App, meldet sich an und tippt unter „Team“ auf „Mit Code beitreten“.</p>
+      <div class="acts"><button class="btn" data-act="invite">Einladungscode erstellen</button></div><div id="inv"></div></div>
+      <div class="card"><h3>Mein Name im Team</h3><div style="display:flex;gap:8px"><input id="myName" maxlength="30" value="${esc((t.memberNames||{})[me.uid]||myName())}"><button class="btn sec" data-act="setname">OK</button></div></div>`;
+    else h+=`<div class="card"><h3>Mein Name</h3><div style="display:flex;gap:8px"><input id="myName" maxlength="30" value="${esc(pref.name||'Ich')}"><button class="btn sec" data-act="setname">OK</button></div></div>`;
+  }
+  if(fb){
+    const loc=(local.entries||[]).length;
+    if(loc&&t)h+=`<div class="banner">Auf diesem Gerät liegen noch ${loc} Einträge von vor der Anmeldung. <div class="acts"><button class="btn sm" data-act="migrate">In „${esc(t.name)}“ übernehmen</button></div></div>`;
+    h+=`<div class="card"><h3>Weitere Teams</h3><p class="hint" style="margin:0">Mehrere Reviere? Jedes Team hat eigene Einträge – oben in der Leiste wechselst du.</p>
+      <div class="acts">${t?'<button class="btn sec sm" data-act="newteamsheet">Neues Team anlegen</button><button class="btn sec sm" data-act="join">Mit Code beitreten</button>':''}
+      ${t?(own?'<button class="btn sec sm" data-act="delteam">Team löschen</button>':'<button class="btn sec sm" data-act="leave">Team verlassen</button>'):''}</div></div>
+      <div class="card"><h3>Konto</h3><p style="margin:0">${esc(me.email||'')}</p><p class="hint">Gespeichert in Firebase (Frankfurt), auch offline nutzbar – gleicht später ab.</p><div class="acts"><button class="btn sec sm" data-act="logout">Abmelden</button></div></div>`;
+  }
+  $('team').innerHTML=h;
+}
+const CODE_CH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+async function makeInvite(){
+  const t=curTeam();let code='';for(let i=0;i<6;i++)code+=CODE_CH[Math.floor(Math.random()*CODE_CH.length)];
+  const out=$('inv');out.innerHTML='<p class="hint">Code wird erstellt …</p>';
+  try{await F.setDoc(F.doc(FS,'teamInvites',code),{teamId:t.id,teamName:t.name,by:me.uid,expires:F.Timestamp.fromMillis(Date.now()+7*864e5)});
+    out.innerHTML=`<div class="code">${code}</div><div class="acts"><button class="btn sec sm" data-act="copycode" data-v="${code}">Code kopieren</button></div>`}
+  catch(e){out.innerHTML='<p class="err">Code konnte nicht erstellt werden'+(e&&e.code?' ('+esc(e.code)+')':'')+'.</p>'}
+}
+function createTeam(name){
+  name=(name||'').trim();if(!name)return toast('Bitte einen Namen eingeben');
+  const id=uid();const d={name,owner:me.uid,members:[me.uid],memberNames:{[me.uid]:myName()},guests:[],created:Date.now()};
+  teams.push({...d,id});selectTeam(id);closeSheet();
+  q('team'+id,()=>F.setDoc(F.doc(FS,'teams',id),d));toast('Team „'+name+'“ angelegt');
+}
+function joinSheet(){
+  openSheet(`<div class="sh"><h2>Mit Code beitreten</h2><button class="xs" data-act="close">Schließen</button></div><p>Gib den 6-stelligen Code ein, den du bekommen hast.</p>
+  <form id="jform" novalidate><div class="f"><input id="jnC" maxlength="6" autocapitalize="characters" autocomplete="off" style="text-transform:uppercase;letter-spacing:.2em;font-size:22px" aria-label="Einladungscode"></div><p class="err" id="jnErr"></p>
+  <div class="acts"><button class="btn" type="submit">Beitreten</button></div></form>`);
+  setTimeout(()=>$('jnC')?.focus(),60);
+}
+async function doJoin(){
+  const code=$('jnC').value.trim().toUpperCase(),err=t=>$('jnErr').textContent=t;
+  if(!/^[A-Z0-9]{6}$/.test(code))return err('Der Code hat 6 Zeichen.');
+  err('Einen Moment …');
+  try{const s=await F.getDoc(F.doc(FS,'teamInvites',code));if(!s.exists())return err('Diesen Code gibt es nicht.');
+    const d=s.data();if(d.expires&&d.expires.toMillis()<Date.now())return err('Der Code ist abgelaufen – bitte einen neuen anfordern.');
+    if(teams.some(t=>t.id===d.teamId)){closeSheet();selectTeam(d.teamId);return toast('Du bist bereits in „'+d.teamName+'“')}
+    await F.updateDoc(F.doc(FS,'teams',d.teamId),{members:F.arrayUnion(me.uid),['memberNames.'+me.uid]:myName(),lastJoin:code});
+    pref.tid=d.teamId;savePref();closeSheet();toast('Willkommen in „'+d.teamName+'“');
+  }catch(e){err(e&&e.code==='permission-denied'?'Beitreten nicht möglich – Code abgelaufen oder ungültig.':'Das hat nicht geklappt ('+((e&&e.code)||'Fehler')+').')}
+}
+
+/* ---------- Anmeldung ---------- */
+const AUTH_ERR={'auth/invalid-credential':'E-Mail oder Passwort stimmt nicht.','auth/wrong-password':'E-Mail oder Passwort stimmt nicht.','auth/user-not-found':'Zu dieser E-Mail gibt es kein Konto.','auth/email-already-in-use':'Für diese E-Mail gibt es schon ein Konto – bitte anmelden.','auth/weak-password':'Das Passwort braucht mindestens 6 Zeichen.','auth/invalid-email':'Die E-Mail-Adresse ist ungültig.','auth/network-request-failed':'Keine Internetverbindung.','auth/too-many-requests':'Zu viele Versuche – bitte kurz warten.','auth/operation-not-allowed':'Anmeldung per E-Mail ist in Firebase noch nicht eingeschaltet.'};
+function loginSheet(){
+  if(!F)return toast('Online-Speicher nicht erreichbar');
+  openSheet(`<div class="sh"><h2>Anmelden</h2><button class="xs" data-act="skiplogin">Ohne Konto</button></div>
+  <p>Mit Konto erfasst ihr als Team gemeinsam – auf Android und iPhone. Du kannst dasselbe Konto wie in Wildvorrat nutzen.</p>
+  <form id="lform" novalidate><div class="f"><label class="l" for="lgM">E-Mail</label><input id="lgM" inputmode="email" autocomplete="email" autocapitalize="off"></div>
+  <div class="f"><label class="l" for="lgP">Passwort</label><input id="lgP" type="password" autocomplete="current-password"></div>
+  <div class="f"><label class="l" for="lgN">Dein Name im Team <span style="font-weight:400">(für neue Konten)</span></label><input id="lgN" maxlength="30" autocomplete="name" value="${esc(pref.name||'')}"></div>
+  <p class="err" id="lgErr"></p>
+  <div class="acts"><button class="btn" type="submit">Anmelden</button><button class="btn sec" type="button" data-act="signup">Neues Konto</button><button class="btn sec sm" type="button" data-act="pwreset">Passwort vergessen?</button></div></form>
+  <p class="hint">Ohne Konto bleiben die Einträge nur auf diesem Gerät. Nach der Anmeldung kannst du sie ins Team übernehmen.</p>`);
+}
+async function doAuth(kind){
+  const m=$('lgM').value.trim(),pw=$('lgP').value,n=$('lgN').value.trim(),err=t=>$('lgErr').textContent=t;
+  if(!m)return err('Bitte E-Mail eingeben.');
+  if(n){pref.name=n;savePref()}
+  try{
+    if(kind==='reset'){await F.sendPasswordResetEmail(FA,m);return err('E-Mail zum Zurücksetzen ist unterwegs.')}
+    if(!pw)return err('Bitte Passwort eingeben.');
+    err('Einen Moment …');
+    if(kind==='up')await F.createUserWithEmailAndPassword(FA,m,pw);else await F.signInWithEmailAndPassword(FA,m,pw);
+    pref.skipLogin=false;savePref();
+  }catch(e){err(AUTH_ERR[e&&e.code]||'Das hat nicht geklappt ('+((e&&e.code)||'Fehler')+').')}
+}
+
+/* ---------- Fenster ---------- */
+let sheetOpen=false;
+function openSheet(html){$('sheetRoot').innerHTML=`<div class="sheetbg" id="sbg"><div class="sheet" role="dialog" aria-modal="true">${html}</div></div>`;sheetOpen=true}
+function closeSheet(){$('sheetRoot').innerHTML='';sheetOpen=false}
+$('sheetRoot').addEventListener('click',e=>{if(e.target.id==='sbg')closeSheet()});
+
+/* ---------- Aktionen ---------- */
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,t=curTeam();
+  if(a==='close')closeSheet();
+  else if(a==='login')loginSheet();
+  else if(a==='skiplogin'){pref.skipLogin=true;savePref();closeSheet()}
+  else if(a==='signup')doAuth('up');
+  else if(a==='pwreset')doAuth('reset');
+  else if(a==='logout'){if(!arm(b,'Wirklich abmelden?'))return;await F.signOut(FA)}
+  else if(a==='edit'){closeSheet();editEntry(b.dataset.id)}
+  else if(a==='del'){if(!arm(b,'Wirklich löschen?'))return;delEntry(b.dataset.id);closeSheet();toast('Eintrag gelöscht')}
+  else if(a==='newteam')createTeam($('ntName').value);
+  else if(a==='newteamsheet'){openSheet(`<div class="sh"><h2>Neues Team</h2><button class="xs" data-act="close">Schließen</button></div><div class="f"><label class="l" for="ntName">Name des Teams / Reviers</label><input id="ntName" maxlength="40"></div><div class="acts"><button class="btn" data-act="newteam">Anlegen</button></div>`);setTimeout(()=>$('ntName')?.focus(),60)}
+  else if(a==='join'){if(mode!=='fb')return loginSheet();joinSheet()}
+  else if(a==='invite')makeInvite();
+  else if(a==='copycode'){try{await navigator.clipboard.writeText(b.dataset.v);toast('Code kopiert')}catch(_){toast('Bitte Code abschreiben')}}
+  else if(a==='rename'){const n=$('tName').value.trim();if(n&&t&&n!==t.name){updTeam({name:n});toast('Name geändert')}}
+  else if(a==='addguest'){const n=$('gName').value.trim();if(!n||!t)return;updTeam({guests:[...(t.guests||[]),{id:'g'+uid(),name:n}]});toast(n+' hinzugefügt')}
+  else if(a==='rmguest'){if(!arm(b,'Sicher?'))return;updTeam({guests:(t.guests||[]).filter(g=>g.id!==b.dataset.id)})}
+  else if(a==='rmmember'){if(!arm(b,'Sicher?'))return;const u=b.dataset.u;q('team'+t.id,()=>F.updateDoc(F.doc(FS,'teams',t.id),{members:F.arrayRemove(u),['memberNames.'+u]:F.deleteField(),updated:Date.now()}))}
+  else if(a==='setname'){const n=$('myName').value.trim();if(!n)return;pref.name=n;savePref();
+    if(mode==='fb'&&t)q('team'+t.id,()=>F.updateDoc(F.doc(FS,'teams',t.id),{['memberNames.'+me.uid]:n,updated:Date.now()}));else render();toast('Name gespeichert')}
+  else if(a==='leave'){if(!arm(b,'Wirklich verlassen?'))return;const id=t.id;q('team'+id,()=>F.updateDoc(F.doc(FS,'teams',id),{members:F.arrayRemove(me.uid),['memberNames.'+me.uid]:F.deleteField()}));toast('Team verlassen')}
+  else if(a==='delteam'){if(!arm(b,'Team + alle Einträge löschen?'))return;const id=t.id,ids=fbEntries.map(x=>x.id);
+    q('team'+id,async()=>{for(const x of ids)await F.deleteDoc(F.doc(FS,'teams',id,'entries',x));await F.deleteDoc(F.doc(FS,'teams',id))});toast('Team wird gelöscht')}
+  else if(a==='migrate'){if(!t)return;const n=(local.entries||[]).length;const gmap={};
+    const guests=[...(t.guests||[])];for(const g of local.guests||[]){let ex=guests.find(x=>x.name===g.name);if(!ex){ex={id:'g'+uid(),name:g.name};guests.push(ex)}gmap[g.id]=ex.id}
+    if(guests.length!==(t.guests||[]).length)updTeam({guests});
+    for(const x of local.entries){const person=x.person==='me'?me.uid:(gmap[x.person]||x.person);putEntry({...x,person,by:me.uid,pname:x.person==='me'?myName():x.pname})}
+    local.entries=[];local.guests=[];saveLocal();toast(n+' Einträge übernommen');render()}
+});
+document.addEventListener('submit',e=>{if(e.target.id==='lform'){e.preventDefault();doAuth('in')}else if(e.target.id==='jform'){e.preventDefault();doJoin()}});
+$('teamSel').addEventListener('change',e=>{selectTeam(e.target.value);resetForm()});
+
+/* ---------- Ansicht ---------- */
+const VIEWS=['erfassen','auswertung','eintraege','team'];
+function go(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'erfassen';for(const x of VIEWS){$('v-'+x).hidden=x!==v;$('t-'+x).classList.toggle('on',x===v)}window.scrollTo(0,0)}
+window.addEventListener('hashchange',go);
+window.appBack=()=>{if(sheetOpen){closeSheet();return true}if(location.hash&&location.hash!=='#erfassen'){location.hash='#erfassen';return true}return false};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheetOpen)closeSheet()});
+
+function render(){
+  const t=curTeam();
+  const sel=$('teamSel');sel.hidden=!(mode==='fb'&&teams.length>1);
+  if(!sel.hidden)sel.innerHTML=teams.map(x=>`<option value="${esc(x.id)}"${x.id===tid?' selected':''}>${esc(x.name)}</option>`).join('');
+  $('noTeam').innerHTML=mode==='fb'&&!t?`<div class="banner">${teamsLoaded?'Du bist noch in keinem Team.':'Teams werden geladen …'} <a href="#team">Team anlegen oder beitreten</a></div>`:'';
+  if(st.person!=='all'&&!persons().some(p=>p.id===st.person)&&!entries().some(x=>x.person===st.person))st.person='all';
+  renderPersons();
+  const rec=[...entries()].sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,5);
+  $('recent').innerHTML=rec.length?rec.map(entryRow).join(''):'<p class="empty">Noch nichts eingetragen.</p>';
+  renderAusw();renderList();renderTeam();
+}
+go();render();status('local');
+loadFb().catch(()=>{F=null;render()});
+try{navigator.storage?.persist?.()}catch(e){}
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!inApp){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+}
+</script>
+</body>
+</html>

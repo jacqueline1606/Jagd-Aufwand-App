@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Tortendiagramm: Stunden nach Tätigkeit -->
+    <path android:fillColor="#FBFCFC" android:pathData="M54,54 L54,30 A24,24 0 0,1 70.4,71.5 Z" />
+    <path android:fillColor="#E2600F" android:pathData="M54,54 L70.4,71.5 A24,24 0 0,1 39.9,73.4 Z" />
+    <path android:fillColor="#AABE8C" android:pathData="M54,54 L39.9,73.4 A24,24 0 0,1 31.2,46.6 Z" />
+    <path android:fillColor="#D6E2C4" android:pathData="M54,54 L31.2,46.6 A24,24 0 0,1 54,30 Z" />
+    <!-- Fugen und Mitte -->
+    <path android:strokeColor="#3B4A2C" android:strokeWidth="1.6" android:pathData="M54,54 L54,30 M54,54 L70.4,71.5 M54,54 L39.9,73.4 M54,54 L31.2,46.6" />
+    <path android:fillColor="#3B4A2C" android:pathData="M54,51 A3,3 0 1,1 54,57 A3,3 0 1,1 54,51 Z" />
+</vector>
