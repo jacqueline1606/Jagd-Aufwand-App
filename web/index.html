@@ -133,7 +133,8 @@ function crossRaw(L,gm,gf,s){const m=alleles(gm),f=alleles(gf),d={};const add=(k
 function cross(L,gm,gf,s){const d=crossRaw(L,gm,gf,s);if(!L.lethal)return d;let t=0;for(const g of L.lethal)delete d[g];for(const g in d)t+=d[g];for(const g in d)d[g]/=t||1;return d}
 const lethalP=(L,gm,gf)=>L.lethal?L.lethal.reduce((t,g)=>t+(crossRaw(L,gm,gf,'m')[g]||0),0):0;
 const nOpt=L=>L.ob.filter(o=>!(L.any&&L.any[o[0]])).length;
-function obsP(L,g,s,obs,eps=EPS){const o=obs&&obs[L.id];if(!o||o=='?')return 1;if(L.egg&&s=='m')return 1;if(!L.ob.some(x=>x[0]==o))return 1;const d=norm(L.f(alleles(g)));const ks=(L.any&&L.any[o])||[o];return (1-eps)*ks.reduce((t,k)=>t+(d[k]||0),0)+eps*ks.length/nOpt(L)}
+function obsP(L,g,s,obs,eps=EPS){let r=1;const gk=obs&&obs[L.id+'g'];if(gk&&/^[012]$/.test(gk))r=alleles(g).filter(x=>x!='+').length==+gk?1:1e-7;
+ const o=obs&&obs[L.id];if(!o||o=='?')return r;if(L.egg&&s=='m')return r;if(!L.ob.some(x=>x[0]==o))return r;const d=norm(L.f(alleles(g)));const ks=(L.any&&L.any[o])||[o];return r*(1-eps)*ks.reduce((t,k)=>t+(d[k]||0),0)+r*eps*ks.length/nOpt(L)}
 function chickP(L,gh,gc,grp,eps){const ss=grp.sex=='f'||grp.sex=='m'?[grp.sex]:['f','m'];let t=0;for(const s of ss){const d=cross(L,gh,gc,s);for(const g in d)t+=d[g]*obsP(L,g,s,grp.obs,eps)}return t/ss.length}
 function keyOf(L,g){const a=alleles(g);return L.det?L.det(a):Object.keys(norm(L.f(a)))[0]}
 function hidden(L,g,s){const a=alleles(g);if(!a.some(x=>x!='+'))return false;if(L.egg)return s=='m'||L.f(a)=='no';return keyOf(L,g)=='wt'}
@@ -223,6 +224,9 @@ const PRE=[
  ['blausch','Blau-Schecken',{...WT,E:'eany',Si:'s1',S:'tx'},G3],['grausch','Graufee-Schecken',{...WT,E:'eany',FE:'fany',S:'tx'},G3],['weiss','Weiß',{S:'ew'},G3],
  ['unk','Farbe unbekannt',{},'']];
 const EGG=[['?','unbekannt / legt noch nicht',{CE:'?',WE:'?'}],['gef','braun gefleckt (normal)',{CE:'no',WE:'no'}],['cel','Celadon blau/grün',{CE:'bl',WE:'no'}],['wei','weiß',{CE:'?',WE:'we'}]];
+const EGL=[['CE','Eier-Genetik Celadon (auch Hähne)',[['?','unbekannt'],['0','normal – trägt kein Celadon'],['1','spalterbig Celadon'],['2','reinerbig Celadon (grün/blau)']]],
+ ['WE','Eier-Genetik Weißleger',[['?','unbekannt'],['0','normal – kein Weißleger'],['1','spalterbig Weißleger'],['2','reinerbig Weißleger']]]];
+function eggGenTxt(o){if(!o)return'';return EGL.filter(([id])=>/^[12]$/.test(o[id+'g']||'')).map(([id,,opts])=>opts.find(x=>x[0]==o[id+'g'])[1]).join(' · ')}
 const eggOf=o=>o.WE=='we'?'wei':o.CE=='bl'?'cel':o.CE=='no'&&o.WE=='no'?'gef':'?';
 const eggCol={gef:'#d9bf98',cel:'#9fd6c9',wei:'#f7f2ea','?':'transparent'};
 function presetOf(o){for(const [k,,v] of PRE){if(PL.every(L=>(v[L.id]||'?')==(o[L.id]||'?')))return k}return 'custom'}
@@ -294,7 +298,7 @@ function carrierPills(id){const {post}=model().full;const s=S.birds[id].sex;retu
 function vBirds(){
  const all=sorted();
  return `<div class="bar"><h2>Bestand <span class="note">(${all.length} Tiere)</span></h2><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn alt" data-a="backup">Sicherung</button><button class="btn" data-a="newbird">+ Tier</button></span></div>
- ${all.length?`<div class="list">${all.map(([i,b])=>`<button class="item" data-a="bird" data-id="${esc(i)}">${sexI(b.sex)}<span style="flex:1"><b>${esc(b.name||'ohne Namen')}</b> <span class="note">${esc(b.ring||'')}</span><br><span>${b.sex=='f'&&b.obs?`<span class="egg" style="background:${eggCol[eggOf(b.obs)]}"></span>`:''}${esc(phenName(b.obs))}</span><br>${carrierPills(i)}</span></button>`).join('')}</div>`:`<div class="empty">Noch keine Tiere. Lege deine erste Henne oder deinen ersten Hahn an.<br><br><button class="btn alt" data-a="loaddemo">Beispielstall zum Ausprobieren laden</button></div>`}`;
+ ${all.length?`<div class="list">${all.map(([i,b])=>`<button class="item" data-a="bird" data-id="${esc(i)}">${sexI(b.sex)}<span style="flex:1"><b>${esc(b.name||'ohne Namen')}</b> <span class="note">${esc(b.ring||'')}</span><br><span>${b.sex=='f'&&b.obs?`<span class="egg" style="background:${eggCol[eggOf(b.obs)]}"></span>`:''}${esc(phenName(b.obs))}${eggGenTxt(b.obs)?` <span class="note">· ${esc(eggGenTxt(b.obs))}</span>`:''}</span><br>${carrierPills(i)}</span></button>`).join('')}</div>`:`<div class="empty">Noch keine Tiere. Lege deine erste Henne oder deinen ersten Hahn an.<br><br><button class="btn alt" data-a="loaddemo">Beispielstall zum Ausprobieren laden</button></div>`}`;
 }
 function vBroods(){
  const all=Object.entries(S.broods).sort((a,b)=>(b[1].date||'').localeCompare(a[1].date||''));const {flags}=model().full;
@@ -338,9 +342,11 @@ const close=()=>{ov.classList.remove('on');dlg.innerHTML=''};
 function phenoEd(p,o,sex){o=o||{};const pre=presetOf(o);
  return `<div class="f"><label for="${p}pre">Farbschlag</label><select id="${p}pre" data-pre="${p}">${[G1,G2,G3,''].map(g=>(g?`<optgroup label="${g}">`:'')+PRE.filter(x=>x[3]==g).map(([k,n])=>`<option value="${k}"${k==pre?' selected':''}>${n}</option>`).join('')+(g?'</optgroup>':'')).join('')}<option value="custom"${pre=='custom'?' selected':''}>Andere Kombination (unter „Details je Gen“)</option></select></div>
  <details><summary>Details je Gen</summary><div class="grid2">${PL.map(L=>`<div><label for="${p}_${L.id}">${esc(L.n)}</label><select id="${p}_${L.id}"><option value="?">unbekannt</option>${L.ob.map(([k,n])=>`<option value="${k}"${o[L.id]==k?' selected':''}>${n}</option>`).join('')}</select></div>`).join('')}</div></details>
- <div class="f" data-eggwrap="${p}" ${sex=='m'?'hidden':''}><label for="${p}egg">Eierfarbe (nur Hennen)</label><select id="${p}egg">${EGG.map(([k,n])=>`<option value="${k}"${eggOf(o)==k?' selected':''}>${n}</option>`).join('')}</select></div>`}
+ <div class="f" data-eggwrap="${p}" ${sex=='m'?'hidden':''}><label for="${p}egg">Eierfarbe (nur Hennen)</label><select id="${p}egg">${EGG.map(([k,n])=>`<option value="${k}"${eggOf(o)==k?' selected':''}>${n}</option>`).join('')}</select></div>
+ <div class="grid2">${EGL.map(([id,lab,opts])=>`<div class="f"><label for="${p}${id}g">${lab}</label><select id="${p}${id}g">${opts.map(([k,n])=>`<option value="${k}"${(o[id+'g']||'?')==k?' selected':''}>${n}</option>`).join('')}</select></div>`).join('')}</div>`}
 function readPheno(p,sex){const o={};for(const L of PL){const v=document.getElementById(p+'_'+L.id).value;o[L.id]=v}
- const e=document.getElementById(p+'egg').value;const m=EGG.find(x=>x[0]==e)[2];if(sex!='m'){o.CE=m.CE;o.WE=m.WE}else{o.CE='?';o.WE='?'}return o}
+ const e=document.getElementById(p+'egg').value;const m=EGG.find(x=>x[0]==e)[2];if(sex!='m'){o.CE=m.CE;o.WE=m.WE}else{o.CE='?';o.WE='?'}
+ for(const [id] of EGL)o[id+'g']=document.getElementById(p+id+'g').value;return o}
 dlg.addEventListener('change',e=>{const p=e.target.dataset.pre;if(p){const v=PRE.find(x=>x[0]==e.target.value);if(v)for(const L of PL)document.getElementById(p+'_'+L.id).value=v[2][L.id]||'?'}
  else if(/_[A-Za-z]+$/.test(e.target.id)&&PL.some(L=>e.target.id.endsWith('_'+L.id))&&!e.target.dataset.pre){const p=e.target.id.replace(/_\w+$/,'');const o={};PL.forEach(L=>o[L.id]=document.getElementById(p+'_'+L.id).value);document.getElementById(p+'pre').value=presetOf(o)}
  if(e.target.dataset.sexfor){const w=dlg.querySelector(`[data-eggwrap="${e.target.dataset.sexfor}"]`);if(w)w.hidden=e.target.value=='m'}});
