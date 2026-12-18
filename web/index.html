@@ -104,34 +104,55 @@ table{border-collapse:collapse;width:100%}
 <script>
 {
 /* ---------- Genetik-Modell ---------- */
-const PEN=0.5, EPS=0.02, WILD=0.75;
+const PEN=0.85, EPS=0.0005, EPSB=0.0001, MUT=0.02;
 const cnt=(a,x)=>a.filter(y=>y===x).length;
 const LOCI=[
- {id:'Y',n:'Fawn (Y-Locus)',al:['+','F'],ob:[['wt','ohne Fawn'],['it','Italian (1× Fawn)'],['gm','Golden Manchurian (2× Fawn)']],f:a=>['wt','it','gm'][cnt(a,'F')],lab:{it:'Italian',gm:'Golden Manchurian'},info:'autosomal, unvollständig dominant'},
- {id:'E',n:'Extended Brown',al:['+','E'],ob:[['wt','ohne'],['ro','Rosetta (1× E)'],['ti','Tibetan (2× E)']],f:a=>['wt','ro','ti'][cnt(a,'E')],lab:{ro:'Rosetta',ti:'Tibetan'},info:'autosomal, unvollständig dominant'},
- {id:'S',n:'Dotted White',al:['+','w'],ob:[['wt','farbig, ohne Weiß'],['tx','Tuxedo / weiße Flecken'],['ew','Englisch Weiß']],f:a=>{const k=cnt(a,'w');return k==2?{ew:1}:k==1?{tx:PEN,wt:1-PEN}:{wt:1}},lab:{tx:'Tuxedo',ew:'Englisch Weiß'},info:'autosomal; reinerbig weiß, mischerbig oft Tuxedo'},
- {id:'Si',n:'Silber',al:['+','Si'],ob:[['wt','ohne'],['s1','Silber (1×)'],['s2','Doppelt-Silber, fast weiß']],f:a=>['wt','s1','s2'][cnt(a,'Si')],lab:{s1:'Silber',s2:'Doppelt-Silber'},info:'autosomal, unvollständig dominant'},
- {id:'LV',n:'Lavender',al:['+','lav'],ob:[['wt','ohne'],['lv','Lavender']],f:a=>cnt(a,'lav')==2?'lv':'wt',lab:{lv:'Lavender'},info:'autosomal rezessiv'},
- {id:'FE',n:'Fee',al:['+','Fe'],ob:[['wt','ohne'],['f1','Fee (1×, aufgehellt)'],['f2','Fee (2×, grau)']],f:a=>['wt','f1','f2'][cnt(a,'Fe')],lab:{f1:'Fee',f2:'Doppel-Fee'},info:'autosomal, unvollständig dominant'},
- {id:'BR',n:'Braun-Reihe',sl:1,al:['+','br','ro'],ob:[['wt','ohne'],['br','SL-Braun'],['rx','Roux / Egyptian']],f:a=>a.includes('+')?'wt':a.includes('br')?'br':'rx',lab:{br:'SL-Braun',rx:'Roux'},info:'geschlechtsgebunden rezessiv (+ > Braun > Roux)'},
- {id:'AL',n:'Albino-Reihe',sl:1,al:['+','c','a'],ob:[['wt','ohne'],['ci','Cinnamon'],['al','Albino (rote Augen)']],f:a=>a.includes('+')?'wt':a.includes('c')?'ci':'al',lab:{ci:'Cinnamon',al:'Albino'},info:'geschlechtsgebunden rezessiv (+ > Cinnamon > Albino)'},
- {id:'CE',n:'Celadon (Ei)',egg:1,al:['+','ce'],ob:[['no','normal'],['bl','Celadon blau/grün']],f:a=>cnt(a,'ce')==2?'bl':'no',info:'autosomal rezessiv, nur an Eiern der Henne sichtbar'},
- {id:'WE',n:'Weißschalig (Ei)',egg:1,al:['+','we'],ob:[['no','normal'],['we','weiß']],f:a=>cnt(a,'we')==2?'we':'no',info:'autosomal rezessiv, nur an Eiern der Henne sichtbar'}
+ {id:'Y',s:'Gelb/Fawn',n:'Y-Locus (Goldsprenkel/Gold/Gelb)',al:['+','F','Y'],lethal:['Y/Y'],ob:[['wt','ohne'],['gs','Goldsprenkel (1× Fawn)'],['go','Gold (2× Fawn)'],['ge','Gelb / Hellgelb']],f:a=>a.includes('Y')?'ge':['wt','gs','go'][cnt(a,'F')],info:'Fawn: unvollständig dominant (1× Goldsprenkel, 2× Gold). Gelb: dominant, reinerbig tödlich (Ei stirbt ab).'},
+ {id:'E',s:'Tenebrosus',n:'E-Locus (Tenebrosus/Sparkley)',al:['+','E','sp'],ob:[['wt','ohne'],['ro','Tenebrosus-Spalter (1×)'],['ti','Tenebrosus (2×)'],['sp','Sparkley'],['esp','Tenebrosus-Spalter + Sparkley'],['eany','Tenebrosus – rein oder Spalter unklar']],any:{eany:['ro','ti','esp']},f:a=>{const e=cnt(a,'E'),s=cnt(a,'sp');return e==2?'ti':e&&s?'esp':e?'ro':s?'sp':'wt'},info:'Tenebrosus (Extended Brown) unvollständig dominant; Sparkley dominant, sitzt am selben Genort'},
+ {id:'S',s:'Schecken',n:'Schecken / Weiß',al:['+','w'],ob:[['wt','ungescheckt'],['tx','Schecke'],['ew','Weiß']],f:a=>{const k=cnt(a,'w');return k==2?{ew:1}:k==1?{tx:PEN,wt:1-PEN}:{wt:1}},det:a=>['wt','tx','ew'][cnt(a,'w')],info:'autosomal: 1× Schecke (Tenebrosus-, Schwarz-, Rotschecken …), 2× reinweiß'},
+ {id:'B',s:'Schwarz',n:'Schwarz',al:['+','B'],ob:[['wt','nicht schwarz'],['bk','Schwarz']],f:a=>cnt(a,'B')?'bk':'wt',info:'autosomal dominant'},
+ {id:'Si',s:'Verdünnung',n:'Verdünnung (Silber/Blau)',al:['+','Dil'],ob:[['wt','ohne'],['s1','Silber bzw. Blau (1×)'],['s2','doppelt verdünnt (2×)']],f:a=>['wt','s1','s2'][cnt(a,'Dil')],info:'dominant; auf Wildfarben = Silber, auf Tenebrosus = Blau; 2× selten lebensfähig'},
+ {id:'FE',s:'Fee',n:'Fee (Falb-/Perl-/Graufee)',al:['+','Fe'],ob:[['wt','ohne'],['f1','Fee 1× (noch Braunanteil)'],['f2','Fee 2× (ohne Braun)'],['fany','Fee – 1× oder 2× unklar']],any:{fany:['f1','f2']},f:a=>['wt','f1','f2'][cnt(a,'Fe')],info:'dominant; auf Wildfarben = Falbfee, auf Goldsprenkel = Perlfee, auf Tenebrosus = Graufee'},
+ {id:'CA',s:'Calico',n:'Calico',al:['+','Ca'],ob:[['wt','ohne'],['ca','Calico']],f:a=>cnt(a,'Ca')?'ca':'wt',info:'autosomal unvollständig dominant (Genort unbekannt)'},
+ {id:'LV',s:'Lavender',n:'Lavender',al:['+','lav'],ob:[['wt','ohne'],['lv','Lavender']],f:a=>cnt(a,'lav')==2?'lv':'wt',info:'autosomal rezessiv'},
+ {id:'BR',s:'Rot/Braun',n:'Rot/Braun (geschlechtsgeb.)',sl:1,al:['+','br','ro'],ob:[['wt','ohne'],['br','Braun'],['rx','Rot (Roux)']],f:a=>a.includes('+')?'wt':a.includes('br')?'br':'rx',info:'geschlechtsgebunden rezessiv (+ > Braun > Rot)'},
+ {id:'AL',s:'Zimt/Albino',n:'Zimt/Albino (geschlechtsgeb.)',sl:1,al:['+','c','a'],ob:[['wt','ohne'],['ci','Zimt (Cinnamon)'],['al','Albino']],f:a=>a.includes('+')?'wt':a.includes('c')?'ci':'al',info:'geschlechtsgebunden rezessiv (+ > Zimt > Albino)'},
+ {id:'CE',s:'Celadon',n:'Celadon (Ei)',egg:1,al:['+','ce'],ob:[['no','normal'],['bl','Celadon blau/grün']],f:a=>cnt(a,'ce')==2?'bl':'no',info:'autosomal rezessiv, nur an Eiern der Henne sichtbar'},
+ {id:'WE',s:'Weißschalig',n:'Weißschalig (Ei)',egg:1,al:['+','we'],ob:[['no','normal'],['we','weiß']],f:a=>cnt(a,'we')==2?'we':'no',info:'autosomal rezessiv, nur an Eiern der Henne sichtbar'}
 ];
 const PL=LOCI.filter(L=>!L.egg);
 const norm=d=>typeof d=='string'?{[d]:1}:d;
 const alleles=g=>g.split('/').filter(x=>x!=='W');
 const key=(L,x,y)=>L.al.indexOf(x)<=L.al.indexOf(y)?x+'/'+y:y+'/'+x;
-function genos(L,s){if(L.sl&&s=='f')return L.al.map(a=>a+'/W');const r=[];L.al.forEach((x,i)=>L.al.slice(i).forEach(y=>r.push(x+'/'+y)));return r}
-function prior(L,g){const p=a=>a=='+'?WILD:(1-WILD)/(L.al.length-1);const a=alleles(g);return a.length==1?p(a[0]):a[0]==a[1]?p(a[0])**2:2*p(a[0])*p(a[1])}
-function cross(L,gm,gf,s){const m=alleles(gm),f=alleles(gf),d={};const add=(k,p)=>d[k]=(d[k]||0)+p;
+function genos(L,s){if(L.sl&&s=='f')return L.al.map(a=>a+'/W');const r=[];L.al.forEach((x,i)=>L.al.slice(i).forEach(y=>r.push(x+'/'+y)));return r.filter(g=>!(L.lethal||[]).includes(g))}
+function prior(L,g){const p=a=>a=='+'?1-MUT*(L.al.length-1):MUT;const a=alleles(g);return a.length==1?p(a[0]):a[0]==a[1]?p(a[0])**2:2*p(a[0])*p(a[1])}
+function crossRaw(L,gm,gf,s){const m=alleles(gm),f=alleles(gf),d={};const add=(k,p)=>d[k]=(d[k]||0)+p;
  if(L.sl){if(s=='f')f.forEach(y=>add(y+'/W',.5));else f.forEach(y=>add(key(L,m[0],y),.5))}
  else m.forEach(x=>f.forEach(y=>add(key(L,x,y),.25)));return d}
-function obsP(L,g,s,obs,eps=EPS){const o=obs&&obs[L.id];if(!o||o=='?')return 1;if(L.egg&&s=='m')return 1;const d=norm(L.f(alleles(g)));return (1-eps)*(d[o]||0)+eps/L.ob.length}
+function cross(L,gm,gf,s){const d=crossRaw(L,gm,gf,s);if(!L.lethal)return d;let t=0;for(const g of L.lethal)delete d[g];for(const g in d)t+=d[g];for(const g in d)d[g]/=t||1;return d}
+const lethalP=(L,gm,gf)=>L.lethal?L.lethal.reduce((t,g)=>t+(crossRaw(L,gm,gf,'m')[g]||0),0):0;
+const nOpt=L=>L.ob.filter(o=>!(L.any&&L.any[o[0]])).length;
+function obsP(L,g,s,obs,eps=EPS){const o=obs&&obs[L.id];if(!o||o=='?')return 1;if(L.egg&&s=='m')return 1;const d=norm(L.f(alleles(g)));const ks=(L.any&&L.any[o])||[o];return (1-eps)*ks.reduce((t,k)=>t+(d[k]||0),0)+eps*ks.length/nOpt(L)}
 function chickP(L,gh,gc,grp,eps){const ss=grp.sex=='f'||grp.sex=='m'?[grp.sex]:['f','m'];let t=0;for(const s of ss){const d=cross(L,gh,gc,s);for(const g in d)t+=d[g]*obsP(L,g,s,grp.obs,eps)}return t/ss.length}
-function visLab(L,g){if(L.egg)return'';const a=alleles(g);if(L.id=='S'){const k=cnt(a,'w');return k==2?'Englisch Weiß':k==1?'Tuxedo-Anlage':''}const d=norm(L.f(a));return L.lab[Object.keys(d)[0]]||''}
-function hidden(L,g,s){const a=alleles(g);if(!a.some(x=>x!='+'))return false;if(L.egg)return s=='m'||L.f(a)=='no';return visLab(L,g)==''}
+function keyOf(L,g){const a=alleles(g);return L.det?L.det(a):Object.keys(norm(L.f(a)))[0]}
+function hidden(L,g,s){const a=alleles(g);if(!a.some(x=>x!='+'))return false;if(L.egg)return s=='m'||L.f(a)=='no';return keyOf(L,g)=='wt'}
 const gTxt=g=>g.replace('/W','/–');
+/* Farbschlag-Name aus den Merkmalen je Gen (deutsche Züchterbezeichnungen) */
+function nameFrom(k){
+ if(k.S=='ew')return'Weiß';if(k.AL=='al')return'Albino';
+ const eP=['ro','ti','esp','eany'].includes(k.E),fee=['f1','f2','fany'].includes(k.FE),yF=['gs','go'].includes(k.Y);
+ const mod=[],base=[];
+ if(k.BR=='rx')mod.push('Rot');if(k.BR=='br')mod.push('Braun');if(k.AL=='ci')mod.push('Zimt');if(k.LV=='lv')mod.push('Lavender');
+ if(k.B=='bk')base.push('Schwarz');if(k.CA=='ca')base.push('Calico');if(k.Y=='ge')base.push('Gelb');
+ if(fee){base.push((eP?'Graufee':yF?'Perlfee':'Falbfee')+(k.FE=='f2'?' (2×)':''))}
+ else if(k.Si=='s1'&&eP)base.push('Blau');
+ else{if(k.Y=='gs')base.push('Goldsprenkel');if(k.Y=='go')base.push('Gold');if(k.E=='ro')base.push('Tenebrosus-Spalter');if(k.E=='ti'||k.E=='eany')base.push('Tenebrosus')}
+ if(fee&&k.Y=='go')base.push('(Gold)');
+ if(k.E=='sp'||k.E=='esp')base.push(k.E=='esp'&&!fee?'Tenebrosus-Spalter Sparkley':'Sparkley');
+ if(k.Si=='s1'&&!(eP&&!fee))base.push('Silber');if(k.Si=='s2')base.push('Doppelt-Silber');
+ let n=[...mod,...base].join(' ')||'Wildfarben';
+ if(k.S=='tx')n=(n=='Wildfarben'?'Wildfarben':n)+'-Schecken';
+ return n}
 
 /* ---------- Lernen: Belief Propagation über Stammbaum + Bruten ---------- */
 function infer(B,R,useFamily=true){
@@ -140,7 +161,7 @@ function infer(B,R,useFamily=true){
  for(const L of LOCI){
   const G={},base={},fac=[],of={};
   for(const i of ids){const b=B[i],s=b.sex;G[i]=genos(L,s);const trio=useFamily&&B[b.mother]&&B[b.father]&&B[b.mother].sex=='f'&&B[b.father].sex=='m';
-   base[i]=G[i].map(g=>(trio?1:prior(L,g))*obsP(L,g,s,b.obs));of[i]=[]}
+   base[i]=G[i].map(g=>(trio?1:prior(L,g))*obsP(L,g,s,b.obs,EPSB));of[i]=[]}
   if(useFamily){
    for(const r of Object.keys(R)){const br=R[r];const h=br.hen,c=br.cock;if(!G[h]||!G[c]||B[h].sex!='f'||B[c].sex!='m')continue;
     const grps=(br.chicks||[]).filter(x=>x.obs&&x.obs[L.id]&&x.obs[L.id]!='?'&&(x.n|0)>0);if(!grps.length)continue;
@@ -171,43 +192,51 @@ function predict(qh,qc){
  const out={};
  for(const s of ['f','m']){
   const per={};for(const L of LOCI){const d={};for(const gh in qh[L.id])for(const gc in qc[L.id]){const p=qh[L.id][gh]*qc[L.id][gc];if(p<1e-9)continue;const x=cross(L,gh,gc,s);for(const g in x)d[g]=(d[g]||0)+p*x[g]}per[L.id]=d}
-  let combos=[{parts:[],p:1}];
-  for(const L of PL){const ld={};for(const g in per[L.id]){const l=visLab(L,g);ld[l]=(ld[l]||0)+per[L.id][g]}
-   const nx=[];for(const c of combos)for(const l in ld){const p=c.p*ld[l];if(p>1e-4)nx.push({parts:l?[...c.parts,l]:c.parts,p})}
+  let combos=[{k:{},p:1}];
+  for(const L of PL){const ld={};for(const g in per[L.id]){const l=keyOf(L,g);ld[l]=(ld[l]||0)+per[L.id][g]}
+   const nx=[];for(const c of combos)for(const l in ld){const p=c.p*ld[l];if(p>1e-4)nx.push({k:{...c.k,[L.id]:l},p})}
    combos=nx.sort((a,b)=>b.p-a.p).slice(0,80)}
-  const names={};for(const c of combos){const n=c.parts.includes('Englisch Weiß')?'Englisch Weiß':c.parts.includes('Albino')?'Albino':c.parts.length?c.parts.join(' · '):'Pharao (Wildfarbe)';names[n]=(names[n]||0)+c.p}
+  const names={};for(const c of combos){const n=nameFrom(c.k);names[n]=(names[n]||0)+c.p}
   const tot=Object.values(names).reduce((a,b)=>a+b,0)||1;
   const carriers=LOCI.map(L=>[L,hidP(L,per[L.id],s)]).filter(x=>x[1]>.01);
   let egg=null;if(s=='f'){const pc=Object.entries(per.CE).reduce((t,[g,p])=>t+(cnt(alleles(g),'ce')==2?p:0),0),pw=Object.entries(per.WE).reduce((t,[g,p])=>t+(cnt(alleles(g),'we')==2?p:0),0);egg={cel:pc*(1-pw),white:pw,norm:1-pc*(1-pw)-pw}}
-  out[s]={list:Object.entries(names).map(([n,p])=>[n,p/tot]).sort((a,b)=>b[1]-a[1]),carriers,egg,per};
+  const dead=LOCI.reduce((t,L)=>{if(!L.lethal)return t;let x=0;for(const gh in qh[L.id])for(const gc in qc[L.id])x+=qh[L.id][gh]*qc[L.id][gc]*lethalP(L,gh,gc);return 1-(1-t)*(1-x)},0);
+  out[s]={dead,list:Object.entries(names).map(([n,p])=>[n,p/tot]).sort((a,b)=>b[1]-a[1]),carriers,egg,per};
  }
  return out;
 }
 
 /* ---------- Farbschlag-Vorlagen ---------- */
-const WT={Y:'wt',E:'wt',S:'wt',Si:'wt',LV:'wt',FE:'wt',BR:'wt',AL:'wt'};
-const PRE=[['pharao','Pharao (Wildfarbe)',WT],['italian','Italian',{...WT,Y:'it'}],['golden','Golden Manchurian',{...WT,Y:'gm'}],['rosetta','Rosetta',{...WT,E:'ro'}],['tibetan','Tibetan',{...WT,E:'ti'}],['tuxedo','Tuxedo',{...WT,S:'tx',E:'?'}],['white','Englisch Weiß',{S:'ew'}],['roux','Roux / Egyptian',{...WT,BR:'rx'}],['brown','SL-Braun',{...WT,BR:'br'}],['cinn','Cinnamon',{...WT,AL:'ci'}],['albino','Albino',{AL:'al'}],['silver','Silber',{...WT,Si:'s1'}],['lav','Lavender',{...WT,LV:'lv'}],['fee','Fee',{...WT,FE:'f1'}],['unk','Farbe unbekannt',{}]];
+const WT={Y:'wt',E:'wt',S:'wt',B:'wt',Si:'wt',FE:'wt',CA:'wt',LV:'wt',BR:'wt',AL:'wt'};
+const PRE=[['wild','Wildfarben',WT],['gs','Goldsprenkel',{...WT,Y:'gs'}],['gold','Gold',{...WT,Y:'go'}],['gelb','Hellgelb / Gelb',{...WT,Y:'ge'}],
+ ['tenesp','Tenebrosus-Spalter',{...WT,E:'ro'}],['tene','Tenebrosus',{...WT,E:'ti'}],['tenesch','Tenebrosus-Schecken',{...WT,E:'eany',S:'tx'}],
+ ['schwarz','Schwarz',{...WT,B:'bk'}],['schwsch','Schwarz-Schecken',{...WT,B:'bk',S:'tx'}],['rot','Rot (Roux)',{...WT,BR:'rx'}],['rotsch','Rot-Schecken',{...WT,BR:'rx',S:'tx'}],
+ ['wsch','Wildfarben-Schecken',{...WT,S:'tx'}],['weiss','Weiß',{S:'ew'}],['spark','Sparkley',{...WT,E:'sp'}],['calico','Calico',{...WT,CA:'ca'}],
+ ['falb','Falbfee',{...WT,FE:'fany'}],['perl','Perlfee',{...WT,Y:'gs',FE:'fany'}],['grau','Graufee (Grau)',{...WT,E:'eany',FE:'fany'}],
+ ['blau','Blau',{...WT,E:'eany',Si:'s1'}],['silber','Silber',{...WT,Si:'s1'}],['zimt','Zimt',{...WT,AL:'ci'}],['braun','Braun',{...WT,BR:'br'}],['lav','Lavender',{...WT,LV:'lv'}],['albino','Albino',{AL:'al'}],['unk','Farbe unbekannt',{}]];
 const EGG=[['?','unbekannt / legt noch nicht',{CE:'?',WE:'?'}],['gef','braun gefleckt (normal)',{CE:'no',WE:'no'}],['cel','Celadon blau/grün',{CE:'bl',WE:'no'}],['wei','weiß',{CE:'?',WE:'we'}]];
 const eggOf=o=>o.WE=='we'?'wei':o.CE=='bl'?'cel':o.CE=='no'&&o.WE=='no'?'gef':'?';
 const eggCol={gef:'#d9bf98',cel:'#9fd6c9',wei:'#f7f2ea','?':'transparent'};
 function presetOf(o){for(const [k,,v] of PRE){if(PL.every(L=>(v[L.id]||'?')==(o[L.id]||'?')))return k}return 'custom'}
-function phenName(o){if(!o)return'Farbe unbekannt';if(o.S=='ew')return'Englisch Weiß';if(o.AL=='al')return'Albino';const parts=[];let known=0;
- for(const L of PL){const v=o[L.id];if(v&&v!='?'){known++;if(L.lab[v])parts.push(L.lab[v])}}return parts.length?parts.join(' · '):known?'Pharao (Wildfarbe)':'Farbe unbekannt'}
+function phenName(o){if(!o||PL.every(L=>!o[L.id]||o[L.id]=='?'))return'Farbe unbekannt';const k={};PL.forEach(L=>{if(o[L.id]&&o[L.id]!='?')k[L.id]=o[L.id]});return nameFrom(k)}
+const MIG={Y:{it:'gs',gm:'go'}};
+function mig(o){if(!o)return o;const r={...o};for(const id in MIG)if(MIG[id][r[id]])r[id]=MIG[id][r[id]];return r}
+function migAll(){for(const b of Object.values(S.birds))b.obs=mig(b.obs);for(const r of Object.values(S.broods))(r.chicks||[]).forEach(x=>x.obs=mig(x.obs))}
 
 /* ---------- Speicher ---------- */
 const S={birds:{},broods:{}};let db=null,mode='wait',ready={birds:false,broods:false};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const LS='wachtelstall-v1';
-function loadLocal(){try{const d=JSON.parse(localStorage.getItem(LS)||'{}');S.birds=d.birds||{};S.broods=d.broods||{}}catch(e){}}
+function loadLocal(){try{const d=JSON.parse(localStorage.getItem(LS)||'{}');S.birds=d.birds||{};S.broods=d.broods||{};migAll()}catch(e){}}
 function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
 async function put(col,id,data){S[col][id]=data;render();if(db){try{await db.collection(col).doc(id).set(data)}catch(e){toast(e&&e.code=='quota_exceeded'?'Speicher voll – bitte alte Einträge löschen.':'Speichern fehlgeschlagen – bitte erneut versuchen.')}}else saveLocal()}
 async function del(col,id){delete S[col][id];render();if(db){try{await db.collection(col).doc(id).delete()}catch(e){toast('Löschen fehlgeschlagen.')}}else saveLocal()}
 function toast(t){const s=document.querySelector('.status');if(s)s.textContent=t}
 let slowT=setTimeout(()=>{if(mode=='wait'){mode='slow';render()}},10000);
-(async()=>{let d=null;try{d=window.claude&&window.claude.use?await window.claude.use('db'):null}catch(e){}
+(async()=>{await null;let d=null;try{d=window.claude&&window.claude.use?await window.claude.use('db'):null}catch(e){}
  if(!d){clearTimeout(slowT);mode='local';loadLocal();render();return}
- db=d;for(const col of ['birds','broods']){db.collection(col).onSnapshot(sn=>{S[col]={};sn.docs.forEach(x=>{S[col][x.id]=JSON.parse(JSON.stringify(x.data()))});if(!sn.metadata.fromCache){ready[col]=true;if(ready.birds&&ready.broods){clearTimeout(slowT);mode='db'}}render()},()=>{clearTimeout(slowT);mode='err';render()})}
+ db=d;for(const col of ['birds','broods']){db.collection(col).onSnapshot(sn=>{S[col]={};sn.docs.forEach(x=>{S[col][x.id]=JSON.parse(JSON.stringify(x.data()))});migAll();if(!sn.metadata.fromCache){ready[col]=true;if(ready.birds&&ready.broods){clearTimeout(slowT);mode='db'}}render()},()=>{clearTimeout(slowT);mode='err';render()})}
 })();
 
 /* ---------- Ansicht ---------- */
@@ -236,15 +265,16 @@ function vPlan(){
  const {post}=model().full,pr=predict(post[selH],post[selC]);
  const nB=Object.values(S.broods).filter(r=>r.hen==selH||r.cock==selC||r.hen==selC||r.cock==selH).length;
  const col=(s,t)=>{const r=pr[s];return `<div class="card"><h3 style="font-size:22px;margin-bottom:10px">${sexI(s)} ${t}</h3>
-  ${r.list.slice(0,8).map(([n,p])=>`<div class="row"><span>${esc(n)}</span><b>${pct(p)}</b></div><div class="pbar"><i style="width:${(p*100).toFixed(1)}%"></i></div>`).join('')}
+  ${r.list.filter(x=>x[1]>=.01).slice(0,10).map(([n,p])=>`<div class="row"><span>${esc(n)}</span><b>${pct(p)}</b></div><div class="pbar"><i style="width:${(p*100).toFixed(1)}%"></i></div>`).join('')}
   ${r.egg?`<h3 style="font-size:17px;margin:14px 0 6px">Eierfarbe der Töchter</h3>
    ${[['cel','Celadon blau/grün',r.egg.cel],['gef','braun gefleckt',r.egg.norm],['wei','weiß',r.egg.white]].filter(x=>x[2]>.005).map(([k,n,p])=>`<div class="row"><span><span class="egg" style="background:${eggCol[k]}"></span>${n}</span><b>${pct(p)}</b></div><div class="pbar c"><i style="width:${(p*100).toFixed(1)}%"></i></div>`).join('')}`:''}
-  ${r.carriers.length?`<h3 style="font-size:17px;margin:14px 0 6px">Verdeckt (Spalter / Träger)</h3>${r.carriers.map(([L,p])=>`<span class="pill">${esc(L.n)} ${pct(p)}</span>`).join('')}`:''}</div>`};
+  ${r.carriers.length?`<h3 style="font-size:17px;margin:14px 0 6px">Verdeckt (Spalter / Träger)</h3>${r.carriers.map(([L,p])=>`<span class="pill">${esc(L.s)} ${pct(p)}</span>`).join('')}`:''}</div>`};
  return `<div class="bar"><h2>Paarung planen</h2></div>
  <div class="grid2" style="margin-bottom:14px">
   <div><label for="ph">Henne</label><select id="ph">${hens.map(([i,b])=>`<option value="${esc(i)}"${i==selH?' selected':''}>${esc(b.name||b.ring)} – ${esc(phenName(b.obs))}</option>`).join('')}</select></div>
   <div><label for="pc">Hahn</label><select id="pc">${cocks.map(([i,b])=>`<option value="${esc(i)}"${i==selC?' selected':''}>${esc(b.name||b.ring)} – ${esc(phenName(b.obs))}</option>`).join('')}</select></div>
  </div>
+ ${pr.f.dead>.005?`<p class="card" style="border-color:var(--warn);margin:0 0 12px"><b>Achtung Gelb × Gelb:</b> ${pct(pr.f.dead)} der befruchteten Eier sterben ab (reinerbig Gelb ist tödlich). Die Prozente unten gelten für die geschlüpften Küken.</p>`:''}
  <p class="note">Wahrscheinliche Küken dieser Paarung. Gerechnet mit den gelernten Genotypen der Eltern${nB?` – ${nB} erfasste Brut${nB>1?'en':''} dieser Tiere fließen ein`:''}.</p>
  <div class="grid2">${col('f','Töchter')}${col('m','Söhne')}</div>
  <details><summary>Genotypen der Eltern im Detail</summary>${parentTable(selH,selC,post)}</details>`;
@@ -252,7 +282,7 @@ function vPlan(){
 function distTxt(d){return Object.entries(d).filter(x=>x[1]>.005).sort((a,b)=>b[1]-a[1]).map(([g,p])=>`${esc(gTxt(g))} <b>${pct(p)}</b>`).join(' · ')}
 function parentTable(h,c,post){return `<div class="scroll"><table class="gt"><tr><td><b>Gen</b></td><td><b>${esc(bname(h))} ♀</b></td><td><b>${esc(bname(c))} ♂</b></td></tr>${LOCI.map(L=>`<tr><td>${esc(L.n)}</td><td>${distTxt(post[h][L.id])}</td><td>${distTxt(post[c][L.id])}</td></tr>`).join('')}</table></div>`}
 
-function carrierPills(id){const {post}=model().full;const s=S.birds[id].sex;return LOCI.map(L=>[L,hidP(L,post[id][L.id],s)]).filter(x=>x[1]>=.1).map(([L,p])=>`<span class="pill${p>.9?' cel':''}">${esc(L.n)}-Träger ${pct(p)}</span>`).join('')}
+function carrierPills(id){const {post}=model().full;const s=S.birds[id].sex;return LOCI.map(L=>[L,hidP(L,post[id][L.id],s)]).filter(x=>x[1]>=.1).map(([L,p])=>`<span class="pill${p>.9?' cel':''}">${esc(L.s)}-Träger ${pct(p)}</span>`).join('')}
 function vBirds(){
  const all=sorted();
  return `<div class="bar"><h2>Bestand <span class="note">(${all.length} Tiere)</span></h2><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn alt" data-a="backup">Sicherung</button><button class="btn" data-a="newbird">+ Tier</button></span></div>
@@ -271,7 +301,7 @@ function vLearn(){
  const {full,base}=model();const rows=[];
  for(const [i,b] of Object.entries(S.birds)){if(!full.post[i])continue;for(const L of LOCI){const a=hidP(L,base.post[i][L.id],b.sex),c=hidP(L,full.post[i][L.id],b.sex);
   const ta=Object.entries(base.post[i][L.id]).sort((x,y)=>y[1]-x[1])[0],tc=Object.entries(full.post[i][L.id]).sort((x,y)=>y[1]-x[1])[0];
-  if(Math.abs(c-a)>=.1)rows.push({d:Math.abs(c-a),h:`<b>${esc(bname(i))}</b> · ${esc(L.n)}-Träger: ${pct(a)} → <b>${pct(c)}</b>`});
+  if(Math.abs(c-a)>=.1)rows.push({d:Math.abs(c-a),h:`<b>${esc(bname(i))}</b> · ${esc(L.s)}-Träger: ${pct(a)} → <b>${pct(c)}</b>`});
   else if(tc[0]!=ta[0]||Math.abs(tc[1]-ta[1])>=.15)rows.push({d:Math.abs(tc[1]-ta[1]),h:`<b>${esc(bname(i))}</b> · ${esc(L.n)}: wahrscheinlich ${esc(gTxt(tc[0]))} (${pct(tc[1])}, vorher ${pct(base.post[i][L.id][tc[0]])})`})}}
  rows.sort((a,b)=>b.d-a.d);const fl=Object.entries(full.flags);
  return `<div class="bar"><h2>Gelernt aus deinen Bruten</h2></div>
@@ -283,9 +313,10 @@ function vGen(){
  return `<div class="bar"><h2>Genetik in der App</h2></div>
  <div class="list">${LOCI.map(L=>`<div class="item" style="display:block"><b>${esc(L.n)}</b> <span class="note">${esc(L.info)}</span><br>${L.ob.map(o=>`<span class="pill">${esc(o[1])}</span>`).join('')}</div>`).join('')}</div>
  <h3 style="font-size:22px;margin:22px 0 8px">So lernt die App</h3>
- <p>Jedes Tier startet mit einer Annahme aus seinem Aussehen (bei unbekannter Herkunft: etwa jede 4. Anlage ist eine Mutation). Danach rechnet die App jede Brut als Beweisstück: Ein Lavender-Küken aus zwei normal gefärbten Eltern heißt, beide tragen Lavender verdeckt. Eine Celadon-Tochter beweist, dass auch der Vater Celadon vererbt – was man beim Hahn sonst nie sieht. Bei Küken mit eingetragenen Eltern fließt der Stammbaum in beide Richtungen ein.</p>
- <p>Geschlechtsgebundene Gene (Braun-Reihe, Albino-Reihe) liegen auf dem Z-Chromosom: Hennen haben nur eine Kopie und zeigen sie immer, Hähne können sie verdeckt tragen. Ein Roux-Hahn × Pharao-Henne ergibt Roux-Töchter und Pharao-Söhne (Farbsexing).</p>
- <p class="note">Vereinfachungen: Fawn wird wie im Hobby als lebensfähig reinerbig gerechnet (die „Yellow“-Variante der Forschung ist reinerbig tödlich). Tuxedo zeigt sich bei mischerbigen Dotted-White-Tieren nur etwa jedes zweite Mal sichtbar. Weiß und Albino verdecken andere Farben. Es wird mit 2 % Erfassungsfehlern gerechnet, damit ein Vertipper nicht alles umwirft.</p>`;
+ <p>Jedes Tier startet mit einer Annahme aus seinem Aussehen (bei unbekannter Herkunft trägt ein Tier eine bestimmte verdeckte Anlage mit etwa 4 % Wahrscheinlichkeit). Danach rechnet die App jede Brut als Beweisstück: Ein Lavender-Küken aus zwei normal gefärbten Eltern heißt, beide tragen Lavender verdeckt. Eine Celadon-Tochter beweist, dass auch der Vater Celadon vererbt – was man beim Hahn sonst nie sieht. Bei Küken mit eingetragenen Eltern fließt der Stammbaum in beide Richtungen ein.</p>
+ <p>Geschlechtsgebundene Gene (Rot/Braun, Zimt/Albino) liegen auf dem Z-Chromosom: Hennen haben nur eine Kopie und zeigen sie immer, Hähne können sie verdeckt tragen. Ein Rot-Hahn × wildfarbene Henne ergibt rote Töchter und wildfarbene Söhne (Farbsexing).</p>
+ <p>Viele Farbschläge sind Kombinationen: Graufee = Tenebrosus + Fee, Perlfee = Goldsprenkel + Fee, Falbfee = Wildfarben + Fee, Blau = Tenebrosus + Verdünnung, Tenebrosus-/Schwarz-/Rot-Schecken = Grundfarbe + Schecken-Anlage. Die App setzt die Namen aus den einzelnen Genen zusammen.</p>
+ <p class="note">Annahmen, wo Quellen sich widersprechen: Gelb (Hellgelb) ist reinerbig tödlich, Gold (2× Fawn) dagegen lebensfähig. Schecken werden als mischerbige Weiß-Anlage gerechnet (rund 85 % der Spalter zeigen Scheckung), reinerbig = Weiß. Schwarz wird als dominant gerechnet, Calico als eigener dominanter Genort. Weiß und Albino verdecken andere Farben. Es wird mit einer kleinen Fehlerquote bei der Erfassung gerechnet, damit ein Vertipper nicht alles umwirft.</p>`;
 }
 
 /* ---------- Formulare ---------- */
@@ -298,7 +329,7 @@ function phenoEd(p,o,sex){o=o||{};const pre=presetOf(o);
 function readPheno(p,sex){const o={};for(const L of PL){const v=document.getElementById(p+'_'+L.id).value;o[L.id]=v}
  const e=document.getElementById(p+'egg').value;const m=EGG.find(x=>x[0]==e)[2];if(sex!='m'){o.CE=m.CE;o.WE=m.WE}else{o.CE='?';o.WE='?'}return o}
 dlg.addEventListener('change',e=>{const p=e.target.dataset.pre;if(p){const v=PRE.find(x=>x[0]==e.target.value);if(v)for(const L of PL)document.getElementById(p+'_'+L.id).value=v[2][L.id]||'?'}
- else if(/_(Y|E|S|Si|LV|FE|BR|AL)$/.test(e.target.id)){const p=e.target.id.replace(/_\w+$/,'');const o={};PL.forEach(L=>o[L.id]=document.getElementById(p+'_'+L.id).value);document.getElementById(p+'pre').value=presetOf(o)}
+ else if(/_[A-Za-z]+$/.test(e.target.id)&&PL.some(L=>e.target.id.endsWith('_'+L.id))&&!e.target.dataset.pre){const p=e.target.id.replace(/_\w+$/,'');const o={};PL.forEach(L=>o[L.id]=document.getElementById(p+'_'+L.id).value);document.getElementById(p+'pre').value=presetOf(o)}
  if(e.target.dataset.sexfor){const w=dlg.querySelector(`[data-eggwrap="${e.target.dataset.sexfor}"]`);if(w)w.hidden=e.target.value=='m'}});
 
 function birdForm(id){const b=id?S.birds[id]:{sex:'f',obs:WT};const opts=(s,v)=>`<option value="">— unbekannt —</option>`+sorted(s).filter(([i])=>i!=id).map(([i,x])=>`<option value="${esc(i)}"${i==v?' selected':''}>${esc(x.name||x.ring)}</option>`).join('');
@@ -330,13 +361,13 @@ function backupForm(){dlg.innerHTML=`<h3>Sicherung</h3><p class="note">Deine Dat
  <label for="bkout">Aktueller Bestand</label><textarea id="bkout" rows="5" readonly>${esc(JSON.stringify(S))}</textarea><p class="note"></p><button class="btn" data-a="copybk">Kopieren</button>
  <label for="bkin" style="margin-top:18px">Sicherung einspielen</label><textarea id="bkin" rows="4" placeholder="Gesicherten Text hier einfügen"></textarea><p class="note" id="bkmsg"></p>
  <div class="acts"><button class="btn alt" data-a="close">Schließen</button><button class="btn del" data-a="importbk">Einspielen (ersetzt Bestand)</button></div>`;ov.classList.add('on')}
-const DP={Y:'wt',E:'wt',S:'wt',Si:'wt',LV:'wt',FE:'wt',BR:'wt',AL:'wt'};
+const DP={Y:'wt',E:'wt',S:'wt',B:'wt',Si:'wt',FE:'wt',CA:'wt',LV:'wt',BR:'wt',AL:'wt'};
 const DEMO=()=>[['birds','demo-h1',{name:'Hella',ring:'A01',sex:'f',demo:true,obs:{...DP,CE:'no',WE:'no'},note:'Beispieltier'}],
- ['birds','demo-h2',{name:'Ida',ring:'A02',sex:'f',demo:true,obs:{...DP,Y:'it',CE:'bl',WE:'no'},note:'Beispieltier'}],
+ ['birds','demo-h2',{name:'Ida',ring:'A02',sex:'f',demo:true,obs:{...DP,Y:'gs',CE:'bl',WE:'no'},note:'Beispieltier'}],
  ['birds','demo-c1',{name:'Bruno',ring:'B01',sex:'m',demo:true,obs:{...DP,CE:'?',WE:'?'},note:'Beispieltier'}],
  ['birds','demo-c2',{name:'Theo',ring:'B02',sex:'m',demo:true,obs:{...DP,E:'ti',CE:'?',WE:'?'},note:'Beispieltier'}],
  ['broods','demo-b1',{hen:'demo-h1',cock:'demo-c1',date:'2026-09-12',eggs:'14',hatched:'12',demo:true,note:'Beispielbrut',chicks:[{n:2,sex:'f',obs:{...DP,CE:'bl',WE:'no'}},{n:3,sex:'f',obs:{...DP,CE:'no',WE:'no'}},{n:5,sex:'m',obs:{...DP,CE:'?',WE:'?'}},{n:2,sex:'?',obs:{...DP,LV:'lv',CE:'?',WE:'?'}}]}],
- ['broods','demo-b2',{hen:'demo-h2',cock:'demo-c2',date:'2026-10-20',eggs:'12',hatched:'10',demo:true,note:'Beispielbrut',chicks:[{n:3,sex:'m',obs:{...DP,Y:'it',E:'ro',CE:'?',WE:'?'}},{n:2,sex:'m',obs:{...DP,E:'ro',CE:'?',WE:'?'}},{n:4,sex:'f',obs:{...DP,Y:'it',E:'ro',CE:'?',WE:'?'}},{n:1,sex:'f',obs:{...DP,E:'ro',BR:'rx',CE:'?',WE:'?'}}]}]];
+ ['broods','demo-b2',{hen:'demo-h2',cock:'demo-c2',date:'2026-10-20',eggs:'12',hatched:'10',demo:true,note:'Beispielbrut',chicks:[{n:3,sex:'m',obs:{...DP,Y:'gs',E:'ro',CE:'?',WE:'?'}},{n:2,sex:'m',obs:{...DP,E:'ro',CE:'?',WE:'?'}},{n:4,sex:'f',obs:{...DP,Y:'gs',E:'ro',CE:'?',WE:'?'}},{n:1,sex:'f',obs:{...DP,E:'ro',BR:'rx',CE:'?',WE:'?'}}]}]];
 window.appBack=()=>{if(ov.classList.contains('on')){close();return true}if(view!='planer'){location.hash='planer';return true}return false};
 if('serviceWorker' in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t){if(e.target===ov)close();return}const a=t.dataset.a,id=t.dataset.id;

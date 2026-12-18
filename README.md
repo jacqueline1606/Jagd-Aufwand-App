@@ -10,20 +10,24 @@ Zuchtplaner für Japanische Wachteln (Coturnix): Bestand mit Farbschlägen und E
 
 ## Genetik
 
-| Gen | Erbgang | Erscheinungsbilder |
+| Gen | Erbgang | Farbschläge |
 |---|---|---|
-| Fawn (Y) | autosomal, unvollständig dominant | Italian (1×), Golden Manchurian (2×) |
-| Extended Brown (E) | autosomal, unvollständig dominant | Rosetta (1×), Tibetan (2×) |
-| Dotted White (S) | autosomal | Tuxedo/Flecken (1×, nicht immer sichtbar), Englisch Weiß (2×) |
-| Silber | autosomal, unvollständig dominant | Silber, Doppelt-Silber |
-| Lavender | autosomal rezessiv | Lavender |
-| Fee | autosomal, unvollständig dominant | Fee, Doppel-Fee |
-| Braun-Reihe | geschlechtsgebunden rezessiv | SL-Braun, Roux/Egyptian |
-| Albino-Reihe | geschlechtsgebunden rezessiv | Cinnamon, Albino |
-| Celadon | autosomal rezessiv | blaue/grüne Eier (nur Hennen sichtbar) |
-| Weißschalig | autosomal rezessiv | weiße Eier (nur Hennen sichtbar) |
+| Y-Locus | Fawn unvollständig dominant; Gelb dominant, reinerbig tödlich | Goldsprenkel (1× Fawn), Gold (2× Fawn), Gelb/Hellgelb |
+| E-Locus | Tenebrosus unvollständig dominant; Sparkley dominant | Tenebrosus-Spalter, Tenebrosus, Sparkley |
+| Schecken/Weiß | 1× Schecke, 2× Weiß | Tenebrosus-, Schwarz-, Rot-, Wildfarben-Schecken, Weiß |
+| Schwarz | dominant | Schwarz |
+| Verdünnung | dominant | Silber (auf Wildfarben), Blau (auf Tenebrosus) |
+| Fee | dominant, 1×/2× unterscheidbar | Falbfee, Perlfee (auf Goldsprenkel), Graufee (auf Tenebrosus) |
+| Calico | unvollständig dominant | Calico |
+| Lavender | rezessiv | Lavender |
+| Rot/Braun | geschlechtsgebunden rezessiv | Rot (Roux), Braun |
+| Zimt/Albino | geschlechtsgebunden rezessiv | Zimt, Albino |
+| Celadon | rezessiv | blaue/grüne Eier (nur Hennen sichtbar) |
+| Weißschalig | rezessiv | weiße Eier (nur Hennen sichtbar) |
 
-Das Lernen ist eine Bayes-Rechnung über den Stammbaum (Belief Propagation): Startannahme aus dem Aussehen, dann zählt jedes Küken als Beweis für die Genotypen der Eltern. Es wird mit 2 % Erfassungsfehlern gerechnet. Die Logik steht in `web/index.html` (Abschnitt „Genetik-Modell“).
+Farbschlag-Namen werden aus den Genen zusammengesetzt (z. B. Graufee = Tenebrosus + Fee). Wo Quellen sich widersprechen, sind Annahmen im Reiter „Genetik“ der App beschrieben.
+
+Das Lernen ist eine Bayes-Rechnung über den Stammbaum (Belief Propagation): Startannahme aus dem Aussehen, dann zählt jedes Küken als Beweis für die Genotypen der Eltern. Die Logik steht in `web/index.html` (Abschnitt „Genetik-Modell“).
 
 ## APK herunterladen (Android)
 
