@@ -14,16 +14,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Firebase-SDK für Offline-Betrieb einbinden
-        run: |
-          V=12.11.0
-          mkdir -p web/fb
-          for f in firebase-app.js firebase-auth.js firebase-firestore.js; do
-            curl -fsSL "https://www.gstatic.com/firebasejs/$V/$f" -o "web/fb/$f"
-          done
-          sed -i "s#https://www.gstatic.com/firebasejs/$V/#./#g" web/fb/*.js
-          ls -la web/fb
-
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -41,19 +31,19 @@ jobs:
       - name: APK umbenennen
         run: |
           mkdir -p out
-          cp app/build/outputs/apk/release/app-release.apk out/Jagdaufwand-1.0.${{ github.run_number }}.apk
+          cp app/build/outputs/apk/release/app-release.apk out/Wachtelstall-1.0.${{ github.run_number }}.apk
 
       - name: Als Build-Artefakt speichern
         uses: actions/upload-artifact@v4
         with:
-          name: Jagdaufwand-1.0.${{ github.run_number }}
+          name: Wachtelstall-1.0.${{ github.run_number }}
           path: out/*.apk
 
       - name: GitHub-Release erstellen
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
-          name: Jagdaufwand 1.0.${{ github.run_number }}
+          name: Wachtelstall 1.0.${{ github.run_number }}
           body: |
             Automatisch gebaut aus ${{ github.sha }}.
             APK herunterladen und auf dem Android-Handy installieren

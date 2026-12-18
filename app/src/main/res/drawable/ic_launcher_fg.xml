@@ -1,15 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-    <!-- Tortendiagramm: Stunden nach Tätigkeit -->
-    <path android:fillColor="#FBFCFC" android:pathData="M54,54 L54,30 A24,24 0 0,1 70.4,71.5 Z" />
-    <path android:fillColor="#E2600F" android:pathData="M54,54 L70.4,71.5 A24,24 0 0,1 39.9,73.4 Z" />
-    <path android:fillColor="#AABE8C" android:pathData="M54,54 L39.9,73.4 A24,24 0 0,1 31.2,46.6 Z" />
-    <path android:fillColor="#D6E2C4" android:pathData="M54,54 L31.2,46.6 A24,24 0 0,1 54,30 Z" />
-    <!-- Fugen und Mitte -->
-    <path android:strokeColor="#3B4A2C" android:strokeWidth="1.6" android:pathData="M54,54 L54,30 M54,54 L70.4,71.5 M54,54 L39.9,73.4 M54,54 L31.2,46.6" />
-    <path android:fillColor="#3B4A2C" android:pathData="M54,51 A3,3 0 1,1 54,57 A3,3 0 1,1 54,51 Z" />
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Wachtelei, gefleckt, mit Celadon-Ei dahinter -->
+    <path android:fillColor="#9FD6C9" android:pathData="M64,36 C74,36 80,50 80,60 C80,70 73,76 64,76 C55,76 48,70 48,60 C48,50 54,36 64,36 Z" />
+    <path android:fillColor="#E9D6BB" android:pathData="M48,30 C59,30 66,46 66,57 C66,69 58,78 48,78 C38,78 30,69 30,57 C30,46 37,30 48,30 Z" />
+    <path android:fillColor="#4A3424" android:pathData="M41,44 a4,4 0 1,1 8,0 a4,4 0 1,1 -8,0 Z M52,40 a2.5,2.5 0 1,1 5,0 a2.5,2.5 0 1,1 -5,0 Z M53,60 a5,5 0 1,1 10,0 a5,5 0 1,1 -10,0 Z M38,66 a3.5,3.5 0 1,1 7,0 a3.5,3.5 0 1,1 -7,0 Z M35,54 a2,2 0 1,1 4,0 a2,2 0 1,1 -4,0 Z M47,72 a2.5,2.5 0 1,1 5,0 a2.5,2.5 0 1,1 -5,0 Z" />
 </vector>

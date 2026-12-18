@@ -5,11 +5,11 @@ plugins {
 def buildNo = (System.getenv('BUILD_NUMBER') ?: '1').toInteger()
 
 android {
-    namespace 'de.jagdaufwand.app'
+    namespace 'de.wachtelstall.app'
     compileSdk 34
 
     defaultConfig {
-        applicationId 'de.jagdaufwand.app'
+        applicationId 'de.wachtelstall.app'
         minSdk 26
         targetSdk 34
         versionCode buildNo

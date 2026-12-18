@@ -2,563 +2,367 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#3b4a2c">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#3a2919">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Jagdaufwand">
-<title>Jagdaufwand</title>
+<meta name="apple-mobile-web-app-title" content="Wachtelstall">
+<title>Wachtelstall</title>
+<meta name="claude:search" content="Wachtelstall ist ein Zuchtplaner für Japanische Wachteln (Coturnix): Bestand mit Farbschlägen und Eierfarben verwalten, Bruten mit ihren Küken erfassen und Paarungen planen. Die App rechnet mit Mendel-Vererbung inklusive geschlechtsgebundener Gene und lernt aus Brutergebnissen, welche verdeckten Anlagen die Elterntiere tragen. Erdbraune Kopfzeile mit gezeichneten Wachteleiern, Balken für Küken-Wahrscheinlichkeiten. Auch: Wachtel-Genetikrechner, Farbschlag-Rechner, Celadon-Rechner.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Jagdaufwand – gemeinsame Stundenerfassung für Jagd & Hege. Jagdjahr 1.4.–31.3.
-   Farben wie Wildvorrat: Loden, Signal-Orange. Schrift Barlow Condensed + Barlow. */
-:root{color-scheme:light dark;--loden:#3b4a2c;--orange:#e2600f;
---bg:light-dark(#f4f3ee,#121510);--card:light-dark(#fff,#1c2119);--ink:light-dark(#1d2418,#e9ede4);--mute:light-dark(#5f6858,#9ea893);
---line:light-dark(#dcdfd3,#2e3629);--field:light-dark(#fbfbf8,#161a13);--sel:light-dark(#fff2e8,#2b1e12)}
-*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html{scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
-h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
-h2{font-size:26px;margin-bottom:12px}h3{font-size:19px;margin-bottom:8px}
-header{background:var(--loden);color:#f1f4ec;padding:calc(10px + env(safe-area-inset-top)) max(4vw,14px) 12px;position:sticky;top:0;z-index:5}
-.hrow{max-width:1100px;margin:0 auto;display:flex;gap:10px;align-items:center}
-header h1{font-size:26px;flex:1}
-header select{width:auto;max-width:46vw;min-height:38px;padding:4px 10px;background:#4c5d3a;color:#fff;border-color:#62744f}
-.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:4px 10px;border-radius:20px;background:#4c5d3a;white-space:nowrap}
-.pill i{width:8px;height:8px;border-radius:50%;background:#b9c7a5}.pill.ok i{background:#8fd16a}.pill.warn i{background:var(--orange)}
-main{max-width:1100px;margin:0 auto;padding:16px max(4vw,14px)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
-label.l{display:block;font-size:14px;font-weight:600;color:var(--mute);margin:0 0 5px}
-select,input{font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;min-height:46px;width:100%}
-:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
-.btn{font:600 16px Barlow,sans-serif;min-height:46px;padding:0 18px;border-radius:10px;border:0;background:var(--orange);color:#fff;cursor:pointer}
-.btn.sec{background:var(--field);color:var(--ink);border:1.5px solid var(--line)}
-.btn.sm{min-height:38px;padding:0 12px;font-size:15px}
-.btn.wide{width:100%}
-.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.f{margin-bottom:12px}
-.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.types button{min-height:56px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--field);color:var(--ink);font:500 15px/1.15 Barlow,sans-serif;display:flex;gap:8px;align-items:center;text-align:left;cursor:pointer}
-.types button[aria-pressed=true]{border-color:var(--ink);background:var(--sel);font-weight:600}
-.dot{width:12px;height:12px;border-radius:50%;flex:none;display:inline-block}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:40px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--field);color:var(--ink);font:500 15px Barlow,sans-serif;display:inline-flex;align-items:center;gap:7px;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--loden);border-color:var(--loden);color:#fff}
-.quick{display:flex;gap:5px;margin-top:6px}
-.quick button{flex:1;min-width:0;min-height:34px;padding:0 4px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--mute);font:500 14px Barlow,sans-serif;cursor:pointer}
-.hint{font-size:14px;color:var(--mute);margin:6px 0 0}
-.err{color:#c2410c;font-size:14px;min-height:1em;margin:6px 0 0}
-.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-radius:12px;overflow:hidden;margin-bottom:16px}
-.kpis div{background:var(--card);padding:12px 14px}
-.kpis b{display:block;font:700 clamp(28px,7vw,40px) "Barlow Condensed",sans-serif;line-height:1;font-variant-numeric:tabular-nums}
-.kpis span{font-size:13px;color:var(--mute)}
-.pies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.pie{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:16px;align-items:center}
-.fig{position:relative;aspect-ratio:1}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.legend{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px}
-.legend li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;align-items:center}
-.legend em{font-style:normal;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
-th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
-th{font-size:13px;color:var(--mute);font-weight:600}
-.num{text-align:right;white-space:nowrap}
-.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;display:flex;min-width:60px}
-.bar i{display:block;height:100%}
-tr.sel td{background:var(--sel)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16120e);--ink:light-dark(#21180f,#f2ece4);--mute:light-dark(#6d6155,#b3a796);--line:light-dark(#e7dfd4,#33291f);--soft:light-dark(#f6f1ea,#211a13);--brown:#3a2919;--sand:#c89a63;--cel:light-dark(#2f9583,#6cc7b4);--celbg:light-dark(#e2f3ef,#16302b);--warn:light-dark(#a2471b,#f0a27a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.1;margin:0}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--cel);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
 .scroll{overflow-x:auto}
-.entry{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
-.entry:last-child{border-bottom:0}
-.entry .d{font:700 18px "Barlow Condensed",sans-serif;text-align:center;line-height:1;width:44px}
-.entry .d small{display:block;font:500 12px Barlow,sans-serif;color:var(--mute)}
-.entry .t{font-weight:600}.entry .s{font-size:14px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.entry .h{font:700 20px "Barlow Condensed",sans-serif;white-space:nowrap}
-.mrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
-.mrow:last-child{border-bottom:0}
-.mrow small{color:var(--mute)}
-.xs{min-height:34px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--ink);font:500 14px Barlow,sans-serif;cursor:pointer}
-.code{font:700 34px "Barlow Condensed",sans-serif;letter-spacing:.2em;text-align:center;padding:10px;border:2px dashed var(--orange);border-radius:12px;margin-top:10px}
-.empty{color:var(--mute);padding:14px 0;text-align:center}
-.banner{background:var(--sel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:15px}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom)}
-nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 9px;color:var(--mute);text-decoration:none;font-size:13px;font-weight:600;min-height:60px}
-nav.tabs a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-nav.tabs a.on{color:var(--orange)}
-.sheetbg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:10;display:flex;align-items:flex-end;justify-content:center}
-.sheet{background:var(--card);width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
-.sheet .sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.sheet .sh h2{margin:0}
-#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#22291c;color:#fff;padding:10px 16px;border-radius:10px;font-size:15px;z-index:20;max-width:90vw;display:none}
-@media(max-width:760px){.pies{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}.pie{grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:12px}.legend{font-size:14px}.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.filters .fp{grid-column:1/-1}table{font-size:14px}th,td{padding:7px 5px}}
-@media(min-width:900px){.wide2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.wide2>.card{margin-bottom:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><div class="hrow">
-  <h1>Jagdaufwand</h1>
-  <select id="teamSel" aria-label="Team wählen" hidden></select>
-  <span class="pill" id="st"><i></i><span>Lokal</span></span>
+
+<style>
+header{background:var(--brown);color:#f6eee3}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:14px}
+header h1{font-size:clamp(32px,7vw,48px);font-weight:800;letter-spacing:-.01em}
+header p{margin:4px 0 0;color:#d9c8b3;font-size:15px;max-width:34ch}
+header svg{flex:none;width:clamp(96px,26vw,170px);height:auto}
+nav{background:var(--brown);position:sticky;top:0;z-index:5}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-bottom:0}
+nav a{flex:none;color:#d9c8b3;text-decoration:none;padding:12px 14px;border-radius:12px 12px 0 0;font-weight:600;font-size:15px;min-height:44px}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
+</style>
+<header><div class="wrap">
+  <div><h1>Wachtelstall</h1><p>Farbschläge, Eierfarben und Küken-Prognosen – die App lernt aus jeder Brut mit.</p></div>
+  <svg viewBox="0 0 200 120" aria-hidden="true">
+    <ellipse cx="52" cy="66" rx="30" ry="40" fill="#e9d6bb"/>
+    <g fill="#4a3424"><circle cx="40" cy="50" r="6"/><circle cx="60" cy="40" r="4"/><circle cx="66" cy="70" r="7"/><circle cx="44" cy="84" r="5"/><circle cx="34" cy="68" r="3"/><circle cx="58" cy="96" r="4"/><circle cx="72" cy="52" r="3"/></g>
+    <ellipse cx="108" cy="70" rx="28" ry="37" fill="#9fd6c9"/>
+    <g fill="#6aa598"><circle cx="98" cy="56" r="3"/><circle cx="118" cy="80" r="2.5"/><circle cx="104" cy="92" r="2"/></g>
+    <ellipse cx="160" cy="72" rx="26" ry="35" fill="#f7f2ea"/>
+    <g fill="#d9cbb7"><circle cx="152" cy="60" r="2"/><circle cx="168" cy="84" r="2.5"/></g>
+  </svg>
 </div></header>
+<nav><div class="wrap" id="tabs">
+  <a href="#planer">Paarung planen</a><a href="#bestand">Bestand</a><a href="#bruten">Bruten</a><a href="#gelernt">Gelernt</a><a href="#genetik">Genetik</a>
+</div></nav>
 
-<main>
-<!-- ============ ERFASSEN ============ -->
-<section id="v-erfassen">
-  <div id="noTeam"></div>
-  <form class="card" id="eform" novalidate>
-    <h2 id="eTitle">Zeit eintragen</h2>
-    <label class="l">Tätigkeit</label>
-    <div class="types f" id="types" role="group" aria-label="Tätigkeit"></div>
-    <label class="l">Wer war dabei? <span style="font-weight:400">(mehrere möglich)</span></label>
-    <div class="chips f" id="persons"></div>
-    <div class="g2">
-      <div class="f"><label class="l" for="iDate">Datum</label><input type="date" id="iDate"></div>
-      <div class="f"><label class="l" for="iHours">Stunden</label><input type="number" id="iHours" min="0.25" max="24" step="0.25" inputmode="decimal" placeholder="z. B. 2,5">
-        <div class="quick" id="quick"><button type="button" data-h="1">1</button><button type="button" data-h="2">2</button><button type="button" data-h="3">3</button><button type="button" data-h="4">4</button><button type="button" data-h="8">8</button></div></div>
-      <div class="f"><label class="l" for="iFrom">Von <span style="font-weight:400">(optional)</span></label><input type="time" id="iFrom"></div>
-      <div class="f"><label class="l" for="iTo">Bis</label><input type="time" id="iTo"></div>
-    </div>
-    <div class="f"><label class="l" for="iNote">Notiz / Revierteil</label><input id="iNote" maxlength="140" placeholder="z. B. Kanzel Eichenschlag"></div>
-    <p class="err" id="eErr"></p>
-    <div class="acts"><button class="btn" type="submit" id="eSave">Eintragen</button><button class="btn sec" type="button" id="eCancel" hidden>Abbrechen</button></div>
-  </form>
-  <div class="card"><h3>Zuletzt eingetragen</h3><div id="recent"></div></div>
-</section>
+<style>
+main{padding:20px 0 60px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.bar h2{font-size:clamp(24px,5vw,32px)}
+.btn{border:0;background:var(--brown);color:#fff;border-radius:12px;padding:10px 16px;min-height:44px;font-weight:600}
+.btn.alt{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.btn.cel{background:var(--cel);color:#fff}
+.btn.del{background:transparent;color:var(--warn);border:1px solid var(--warn)}
+.note{color:var(--mute);font-size:14px}
+.status{font-size:13px;color:var(--mute);margin:0 0 12px}
+label{display:block;font-size:14px;font-weight:600;margin:0 0 4px}
+select,input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--bg)}
+.pill{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;background:var(--soft);border:1px solid var(--line);margin:2px 4px 2px 0}
+.pill.cel{background:var(--celbg);border-color:transparent;color:var(--cel);font-weight:600}
+.pill.warn{color:var(--warn);border-color:var(--warn)}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.pbar{height:10px;border-radius:6px;background:var(--soft);overflow:hidden;margin:3px 0 10px}
+.pbar i{display:block;height:100%;background:var(--sand)}
+.pbar.c i{background:var(--cel)}
+.empty{padding:28px;text-align:center;border:2px dashed var(--line);border-radius:16px;color:var(--mute)}
+.list{display:grid;gap:10px}
+.item{display:flex;gap:12px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg);text-align:left;width:100%}
+.item b{font-family:Outfit,Inter,sans-serif;font-size:18px}
+.sex{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--soft)}
+.sex.f{background:#f1dcc6;color:#5c3a18}.sex.m{background:#d5e3ee;color:#203a52}
+.egg{display:inline-block;width:12px;height:15px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;vertical-align:-2px;margin-right:4px;border:1px solid #0002}
+</style>
+<main class="wrap" id="app"><p class="status">Lade Bestand …</p></main>
 
-<!-- ============ AUSWERTUNG ============ -->
-<section id="v-auswertung" hidden>
-  <div class="filters">
-    <div><label class="l" for="fYear">Jagdjahr</label><select id="fYear"></select></div>
-    <div><label class="l" for="fMonth">Monat</label><select id="fMonth"></select></div>
-    <div class="fp"><label class="l" for="fPerson">Person</label><select id="fPerson"></select></div>
-  </div>
-  <div class="card">
-    <h2 id="sumTitle">Übersicht</h2>
-    <div class="kpis"><div><b id="kH">0</b><span>Stunden</span></div><div><b id="kD">0</b><span>aktive Tage</span></div><div><b id="kE">0</b><span>Einträge</span></div></div>
-    <div class="pies">
-      <div><h3>Nach Tätigkeit</h3><div class="pie"><div class="fig"><svg id="pieType"></svg></div><ul class="legend" id="legType"></ul></div></div>
-      <div><h3>Nach Person</h3><div class="pie"><div class="fig"><svg id="piePers"></svg></div><ul class="legend" id="legPers"></ul></div></div>
-    </div>
-  </div>
-  <div class="wide2">
-    <div class="card"><h2>Nach Monat</h2><div class="scroll"><table><thead><tr><th>Monat</th><th class="num">Tage</th><th class="num">Std.</th><th style="width:38%">Tätigkeiten</th></tr></thead><tbody id="tMonth"></tbody></table></div></div>
-    <div class="card"><h2>Nach Jagdjahr</h2><table><thead><tr><th>Jagdjahr</th><th class="num">Tage</th><th class="num">Stunden</th><th class="num">Einträge</th></tr></thead><tbody id="tYear"></tbody></table><p class="hint">Jagdjahr jeweils 1.4.–31.3. · gefiltert nach Person</p></div>
-  </div>
-  <div class="card" style="margin-top:16px"><h2>Nach Person</h2><p class="hint" id="persHint" style="margin:-6px 0 8px"></p><div class="scroll"><table><thead id="hPers"></thead><tbody id="tPers"></tbody></table></div></div>
-  <div class="card"><h3>Export</h3><p class="hint" style="margin:0 0 4px">Alle Einträge des gewählten Zeitraums als CSV (für Excel, Semikolon-getrennt).</p>
-    <div class="acts"><button class="btn sec sm" type="button" id="csvCopy">CSV kopieren</button><a class="btn sec sm" id="csvDl" style="display:inline-flex;align-items:center;text-decoration:none" download="jagdaufwand.csv" href="#">CSV-Datei speichern</a></div></div>
-</section>
+<style>
+.ov{position:fixed;inset:0;background:#0008;display:none;z-index:20;overflow-y:auto;padding:16px}
+.ov.on{display:block}
+.dlg{max-width:640px;margin:20px auto;background:var(--bg);border-radius:18px;padding:20px;border:1px solid var(--line)}
+.dlg h3{font-size:24px;margin-bottom:14px}
+.dlg .f{margin-bottom:12px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:16px}
+details{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:8px 0}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+.grp{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:var(--soft)}
+.gt{font-size:14px}.gt td{padding:4px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+table{border-collapse:collapse;width:100%}
+</style>
+<div class="ov" id="ov"><div class="dlg" id="dlg"></div></div>
 
-<!-- ============ EINTRÄGE ============ -->
-<section id="v-eintraege" hidden>
-  <div class="filters">
-    <div><label class="l" for="lYear">Jagdjahr</label><select id="lYear"></select></div>
-    <div><label class="l" for="lMonth">Monat</label><select id="lMonth"></select></div>
-    <div class="fp"><label class="l" for="lPerson">Person</label><select id="lPerson"></select></div>
-  </div>
-  <div class="card"><h2 id="listTitle">Einträge</h2><div id="list"></div></div>
-</section>
-
-<!-- ============ TEAM ============ -->
-<section id="v-team" hidden><div id="team"></div></section>
-</main>
-
-<nav class="tabs">
-  <a href="#erfassen" id="t-erfassen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Erfassen</a>
-  <a href="#auswertung" id="t-auswertung"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg>Auswertung</a>
-  <a href="#eintraege" id="t-eintraege"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Einträge</a>
-  <a href="#team" id="t-team"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.2A5 5 0 0 1 21.5 19"/></svg>Team</a>
-</nav>
-<div id="toast" role="status"></div>
-<div id="sheetRoot"></div>
-
-<script type="module">
+<script>
 {
-/* ---------- Grundlagen ---------- */
-const TYPES=[
- {k:'ansitz',n:'Ansitz',c:'#3b6b3f'},
- {k:'pirsch',n:'Pirsch',c:'#93a83a'},
- {k:'andere',n:'Andere Jagdart',c:'#e2600f'},
- {k:'hege',n:'Hege / Revierarbeit',c:'#7a5230'},
- {k:'kitz',n:'Kitzrettung',c:'#3b8fb0'},
- {k:'beiz',n:'Beizjagd / Vergrämung',c:'#c9a227'}];
-const PCOL=['#3b6b3f','#e2600f','#3b8fb0','#7a5230','#93a83a','#9b4f8f','#c9a227','#4a5a8c','#c2453d','#5e8f7e','#a0784a','#6d6d6d'];
-const MON=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
-const HM=[4,5,6,7,8,9,10,11,12,1,2,3];
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=h=>(Math.round(h*100)/100).toLocaleString('de-DE',{maximumFractionDigits:2});
-const huntYear=d=>{const y=+d.slice(0,4),m=+d.slice(5,7);return m>=4?y:y-1};
-const hyLabel=y=>`${y}/${String(y+1).slice(2)}`;
-const monYear=(m,y)=>`${MON[m-1]} ${m>=4?y:y+1}`;
-const today=()=>{const t=new Date();return new Date(t-t.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v&&typeof v==='object'?v:d}catch(e){return d}};
-const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){toast('Speicher voll')}};
-const inApp=location.host==='appassets.androidplatform.net';
-let tt;function toast(t){const el=$('toast');el.textContent=t;el.style.display='block';clearTimeout(tt);tt=setTimeout(()=>el.style.display='none',3200)}
-function arm(b,label){if(b.dataset.armed)return true;const o=b.textContent;b.dataset.armed=1;b.textContent=label;setTimeout(()=>{if(b.isConnected){b.textContent=o;delete b.dataset.armed}},3000);return false}
+/* ---------- Genetik-Modell ---------- */
+const PEN=0.5, EPS=0.02, WILD=0.75;
+const cnt=(a,x)=>a.filter(y=>y===x).length;
+const LOCI=[
+ {id:'Y',n:'Fawn (Y-Locus)',al:['+','F'],ob:[['wt','ohne Fawn'],['it','Italian (1× Fawn)'],['gm','Golden Manchurian (2× Fawn)']],f:a=>['wt','it','gm'][cnt(a,'F')],lab:{it:'Italian',gm:'Golden Manchurian'},info:'autosomal, unvollständig dominant'},
+ {id:'E',n:'Extended Brown',al:['+','E'],ob:[['wt','ohne'],['ro','Rosetta (1× E)'],['ti','Tibetan (2× E)']],f:a=>['wt','ro','ti'][cnt(a,'E')],lab:{ro:'Rosetta',ti:'Tibetan'},info:'autosomal, unvollständig dominant'},
+ {id:'S',n:'Dotted White',al:['+','w'],ob:[['wt','farbig, ohne Weiß'],['tx','Tuxedo / weiße Flecken'],['ew','Englisch Weiß']],f:a=>{const k=cnt(a,'w');return k==2?{ew:1}:k==1?{tx:PEN,wt:1-PEN}:{wt:1}},lab:{tx:'Tuxedo',ew:'Englisch Weiß'},info:'autosomal; reinerbig weiß, mischerbig oft Tuxedo'},
+ {id:'Si',n:'Silber',al:['+','Si'],ob:[['wt','ohne'],['s1','Silber (1×)'],['s2','Doppelt-Silber, fast weiß']],f:a=>['wt','s1','s2'][cnt(a,'Si')],lab:{s1:'Silber',s2:'Doppelt-Silber'},info:'autosomal, unvollständig dominant'},
+ {id:'LV',n:'Lavender',al:['+','lav'],ob:[['wt','ohne'],['lv','Lavender']],f:a=>cnt(a,'lav')==2?'lv':'wt',lab:{lv:'Lavender'},info:'autosomal rezessiv'},
+ {id:'FE',n:'Fee',al:['+','Fe'],ob:[['wt','ohne'],['f1','Fee (1×, aufgehellt)'],['f2','Fee (2×, grau)']],f:a=>['wt','f1','f2'][cnt(a,'Fe')],lab:{f1:'Fee',f2:'Doppel-Fee'},info:'autosomal, unvollständig dominant'},
+ {id:'BR',n:'Braun-Reihe',sl:1,al:['+','br','ro'],ob:[['wt','ohne'],['br','SL-Braun'],['rx','Roux / Egyptian']],f:a=>a.includes('+')?'wt':a.includes('br')?'br':'rx',lab:{br:'SL-Braun',rx:'Roux'},info:'geschlechtsgebunden rezessiv (+ > Braun > Roux)'},
+ {id:'AL',n:'Albino-Reihe',sl:1,al:['+','c','a'],ob:[['wt','ohne'],['ci','Cinnamon'],['al','Albino (rote Augen)']],f:a=>a.includes('+')?'wt':a.includes('c')?'ci':'al',lab:{ci:'Cinnamon',al:'Albino'},info:'geschlechtsgebunden rezessiv (+ > Cinnamon > Albino)'},
+ {id:'CE',n:'Celadon (Ei)',egg:1,al:['+','ce'],ob:[['no','normal'],['bl','Celadon blau/grün']],f:a=>cnt(a,'ce')==2?'bl':'no',info:'autosomal rezessiv, nur an Eiern der Henne sichtbar'},
+ {id:'WE',n:'Weißschalig (Ei)',egg:1,al:['+','we'],ob:[['no','normal'],['we','weiß']],f:a=>cnt(a,'we')==2?'we':'no',info:'autosomal rezessiv, nur an Eiern der Henne sichtbar'}
+];
+const PL=LOCI.filter(L=>!L.egg);
+const norm=d=>typeof d=='string'?{[d]:1}:d;
+const alleles=g=>g.split('/').filter(x=>x!=='W');
+const key=(L,x,y)=>L.al.indexOf(x)<=L.al.indexOf(y)?x+'/'+y:y+'/'+x;
+function genos(L,s){if(L.sl&&s=='f')return L.al.map(a=>a+'/W');const r=[];L.al.forEach((x,i)=>L.al.slice(i).forEach(y=>r.push(x+'/'+y)));return r}
+function prior(L,g){const p=a=>a=='+'?WILD:(1-WILD)/(L.al.length-1);const a=alleles(g);return a.length==1?p(a[0]):a[0]==a[1]?p(a[0])**2:2*p(a[0])*p(a[1])}
+function cross(L,gm,gf,s){const m=alleles(gm),f=alleles(gf),d={};const add=(k,p)=>d[k]=(d[k]||0)+p;
+ if(L.sl){if(s=='f')f.forEach(y=>add(y+'/W',.5));else f.forEach(y=>add(key(L,m[0],y),.5))}
+ else m.forEach(x=>f.forEach(y=>add(key(L,x,y),.25)));return d}
+function obsP(L,g,s,obs,eps=EPS){const o=obs&&obs[L.id];if(!o||o=='?')return 1;if(L.egg&&s=='m')return 1;const d=norm(L.f(alleles(g)));return (1-eps)*(d[o]||0)+eps/L.ob.length}
+function chickP(L,gh,gc,grp,eps){const ss=grp.sex=='f'||grp.sex=='m'?[grp.sex]:['f','m'];let t=0;for(const s of ss){const d=cross(L,gh,gc,s);for(const g in d)t+=d[g]*obsP(L,g,s,grp.obs,eps)}return t/ss.length}
+function visLab(L,g){if(L.egg)return'';const a=alleles(g);if(L.id=='S'){const k=cnt(a,'w');return k==2?'Englisch Weiß':k==1?'Tuxedo-Anlage':''}const d=norm(L.f(a));return L.lab[Object.keys(d)[0]]||''}
+function hidden(L,g,s){const a=alleles(g);if(!a.some(x=>x!='+'))return false;if(L.egg)return s=='m'||L.f(a)=='no';return visLab(L,g)==''}
+const gTxt=g=>g.replace('/W','/–');
 
-/* ---------- Zustand ---------- */
-const pref=load('ja-pref',{});const savePref=()=>save('ja-pref',pref);
-let local=load('ja-local',{name:'Mein Revier',guests:[],entries:[]});
-const saveLocal=()=>save('ja-local',local);
-let mode='local',F=null,FA=null,FS=null,me=null;
-let teams=[],tid=null,fbEntries=[],unsubE=null,teamsLoaded=false;
-const st={year:huntYear(today()),month:'all',person:'all'};
-
-const myId=()=>mode==='fb'?me.uid:'me';
-const myName=()=>pref.name||(me&&me.email?me.email.split('@')[0]:'Ich');
-function curTeam(){
-  if(mode!=='fb')return{id:'local',name:local.name||'Mein Revier',owner:'me',members:['me'],memberNames:{me:pref.name||'Ich'},guests:local.guests||[]};
-  return teams.find(t=>t.id===tid)||null;
-}
-function persons(t=curTeam()){
-  if(!t)return[];
-  const a=(t.members||[]).map(u=>({id:u,name:(t.memberNames||{})[u]||'Mitglied',acct:true}));
-  const g=(t.guests||[]).map(x=>({id:x.id,name:x.name,acct:false}));
-  return[...a,...g].map((p,i)=>({...p,c:PCOL[i%PCOL.length]}));
-}
-const entries=()=>mode==='fb'?fbEntries:(local.entries||[]);
-function pInfo(id,e){const p=persons().find(x=>x.id===id);return p||{id,name:(e&&e.pname)||'(ehemalig)',c:'#888'}}
-const tOf=k=>TYPES.find(t=>t.k===k)||TYPES[2];
-
-/* ---------- Speichern ---------- */
-const chains={};
-function q(key,fn){const p=(chains[key]||Promise.resolve()).then(fn).catch(fail);chains[key]=p;return p}
-function fail(e){const c=e&&e.code;toast(c==='permission-denied'?'Keine Berechtigung – bist du noch Mitglied dieses Teams?':'Speichern fehlgeschlagen'+(c?' ('+c+')':''))}
-function putEntry(e){
-  if(mode!=='fb'){const a=local.entries||(local.entries=[]);const i=a.findIndex(x=>x.id===e.id);i<0?a.push(e):a[i]=e;saveLocal();render();return}
-  const {id,...b}=e;const t=tid;q(id,()=>F.setDoc(F.doc(FS,'teams',t,'entries',id),b));
-}
-function delEntry(id){
-  if(mode!=='fb'){local.entries=(local.entries||[]).filter(x=>x.id!==id);saveLocal();render();return}
-  const t=tid;q(id,()=>F.deleteDoc(F.doc(FS,'teams',t,'entries',id)));
-}
-function updTeam(fields){
-  if(mode!=='fb'){if('name' in fields)local.name=fields.name;if('guests' in fields)local.guests=fields.guests;saveLocal();render();return}
-  const t=tid;q('team'+t,()=>F.updateDoc(F.doc(FS,'teams',t),{...fields,updated:Date.now()}));
-}
-function status(k){const m={local:['','Nur auf diesem Gerät'],sync:['','Verbinde …'],ok:['ok','Synchronisiert'],slow:['warn','Offline'],err:['warn','Nicht synchronisiert']}[k];const el=$('st');el.className='pill '+m[0];el.lastElementChild.textContent=m[1]}
-
-/* ---------- Firebase (gleiches Projekt wie Wildvorrat) ---------- */
-const FB_CFG={apiKey:"AIzaSyAL4tC2ZAjx8UJ_7J3UR_BdjzQ6c9j4lJg",authDomain:"vorratskammer-5f669.firebaseapp.com",projectId:"vorratskammer-5f669",storageBucket:"vorratskammer-5f669.firebasestorage.app",messagingSenderId:"601117750877",appId:"1:601117750877:web:c8d2e72ac79a2033d7ffb4"};
-const FB_V='12.11.0';
-async function loadFb(){
-  const imp=async n=>{try{return await import('./fb/'+n)}catch(e){return await import('https://www.gstatic.com/firebasejs/'+FB_V+'/'+n)}};
-  const[A,Au,Fs]=await Promise.all([imp('firebase-app.js'),imp('firebase-auth.js'),imp('firebase-firestore.js')]);
-  F=Object.assign({},Au,Fs);const app=A.initializeApp(FB_CFG);FA=Au.getAuth(app);
-  try{FS=Fs.initializeFirestore(app,{localCache:Fs.persistentLocalCache({tabManager:Fs.persistentSingleTabManager()})})}catch(e){FS=Fs.getFirestore(app)}
-  Au.onAuthStateChanged(FA,u=>{
-    if(u){if(me&&me.uid===u.uid)return;if(me)return location.reload();me=u;mode='fb';status('sync');connectFb();closeSheet()}
-    else{if(me)return location.reload();mode='local';status('local');render();if(!pref.skipLogin&&!sheetOpen)loginSheet()}
-  });
-}
-function connectFb(){
-  teams=[];fbEntries=[];render();
-  const slow=setTimeout(()=>status('slow'),10000);
-  F.onSnapshot(F.query(F.collection(FS,'teams'),F.where('members','array-contains',me.uid)),{includeMetadataChanges:true},s=>{
-    clearTimeout(slow);status(s.metadata.fromCache?'slow':'ok');
-    teams=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(a.created||0)-(b.created||0));
-    if(!s.metadata.fromCache)teamsLoaded=true;
-    const want=teams.find(t=>t.id===tid)?tid:teams.find(t=>t.id===pref.tid)?pref.tid:teams[0]?.id||null;
-    if(want!==tid)selectTeam(want);else render();
-  },()=>status('err'));
-}
-function selectTeam(id){
-  tid=id;pref.tid=id;savePref();fbEntries=[];if(unsubE){unsubE();unsubE=null}
-  if(id)unsubE=F.onSnapshot(F.collection(FS,'teams',id,'entries'),s=>{fbEntries=s.docs.map(d=>({...d.data(),id:d.id}));render()},()=>{fbEntries=[];render()});
-  render();
-}
-
-/* ---------- Erfassen ---------- */
-const fm={id:null,type:pref.type||'ansitz',persons:new Set(pref.persons||[])};
-$('types').innerHTML=TYPES.map(t=>`<button type="button" data-k="${t.k}"><span class="dot" style="background:${t.c}"></span>${t.n}</button>`).join('');
-const markTypes=()=>{for(const b of $('types').children)b.setAttribute('aria-pressed',b.dataset.k===fm.type)};markTypes();
-$('types').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fm.type=b.dataset.k;markTypes()});
-$('persons').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.id;fm.persons.has(id)?fm.persons.delete(id):fm.persons.add(id);b.setAttribute('aria-pressed',fm.persons.has(id))});
-$('quick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('iHours').value=b.dataset.h;$('iFrom').value=$('iTo').value=''});
-$('iDate').value=today();
-const calc=()=>{const f=$('iFrom').value,t=$('iTo').value;if(f&&t){let m=(+t.slice(0,2)*60+ +t.slice(3,5))-(+f.slice(0,2)*60+ +f.slice(3,5));if(m<=0)m+=1440;$('iHours').value=Math.round(m/15)/4}};
-$('iFrom').addEventListener('change',calc);$('iTo').addEventListener('change',calc);
-function resetForm(){fm.id=null;$('eTitle').textContent='Zeit eintragen';$('eSave').textContent='Eintragen';$('eCancel').hidden=true;$('iFrom').value=$('iTo').value=$('iHours').value=$('iNote').value='';$('eErr').textContent='';fm.persons=new Set(pref.persons||[]);renderPersons()}
-$('eCancel').addEventListener('click',resetForm);
-$('eform').addEventListener('submit',e=>{
-  e.preventDefault();const err=t=>$('eErr').textContent=t;
-  if(!curTeam())return err('Bitte zuerst ein Team anlegen oder beitreten (Reiter „Team“).');
-  const ps=persons().filter(p=>fm.persons.has(p.id));
-  if(!ps.length)return err('Bitte mindestens eine Person auswählen.');
-  const h=parseFloat(String($('iHours').value).replace(',','.'));
-  if(!(h>0&&h<=24))return err('Stunden zwischen 0,25 und 24 angeben.');
-  const d=$('iDate').value;if(!/^\d{4}-\d\d-\d\d$/.test(d))return err('Bitte ein Datum wählen.');
-  const base={date:d,type:fm.type,hours:h,from:$('iFrom').value||'',to:$('iTo').value||'',note:$('iNote').value.trim(),by:myId(),ts:Date.now()};
-  ps.forEach((p,i)=>putEntry({...base,id:(fm.id&&i===0)?fm.id:uid(),person:p.id,pname:p.name}));
-  pref.type=fm.type;if(!fm.id){pref.persons=[...fm.persons]}savePref();
-  toast(fm.id?'Eintrag geändert':ps.length>1?`${ps.length} Einträge gespeichert`:'Eingetragen');
-  const keepDate=d;resetForm();$('iDate').value=keepDate;
-});
-function editEntry(id){
-  const x=entries().find(y=>y.id===id);if(!x)return;
-  fm.id=x.id;fm.type=x.type;fm.persons=new Set([x.person]);markTypes();renderPersons();
-  $('iDate').value=x.date;$('iFrom').value=x.from||'';$('iTo').value=x.to||'';$('iHours').value=x.hours;$('iNote').value=x.note||'';
-  $('eTitle').textContent='Eintrag bearbeiten';$('eSave').textContent='Speichern';$('eCancel').hidden=false;$('eErr').textContent='';
-  location.hash='#erfassen';
-}
-function renderPersons(){
-  const ps=persons();const ids=new Set(ps.map(p=>p.id));
-  for(const id of[...fm.persons])if(!ids.has(id))fm.persons.delete(id);
-  if(!fm.persons.size&&ps.length&&!fm.id){const mine=ps.find(p=>p.id===myId());fm.persons.add((mine||ps[0]).id)}
-  $('persons').innerHTML=ps.length?ps.map(p=>`<button type="button" class="chip" data-id="${esc(p.id)}" aria-pressed="${fm.persons.has(p.id)}"><span class="dot" style="background:${p.c}"></span>${esc(p.name)}</button>`).join(''):'<span class="hint">Noch keine Personen – unter „Team“ anlegen.</span>';
-}
-
-/* ---------- Tortendiagramm ---------- */
-function pie(svg,leg,parts){
-  const tot=parts.reduce((a,p)=>a+p.v,0);
-  leg.innerHTML=parts.length?parts.map(p=>`<li><span class="dot" style="background:${p.c}"></span><span>${esc(p.n)}</span><em>${fmt(p.v)} h · ${Math.round(p.v/tot*100)} %</em></li>`).join(''):'<li class="hint">Keine Daten im Zeitraum</li>';
-  svg._draw=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;const r=Math.min(W,H)/2-3,cx=W/2,cy=H/2;
-    if(!tot){svg.innerHTML=`<circle cx="${cx}" cy="${cy}" r="${r-2}" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 6"/>`;return}
-    let a=-Math.PI/2,out='';
-    for(const p of parts){const f=p.v/tot;
-      if(f>=.9999){out+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${p.c}"/>`;break}
-      const b=a+f*2*Math.PI;
-      out+=`<path d="M${cx},${cy}L${cx+r*Math.cos(a)},${cy+r*Math.sin(a)}A${r},${r} 0 ${f>.5?1:0} 1 ${cx+r*Math.cos(b)},${cy+r*Math.sin(b)}Z" fill="${p.c}" stroke="var(--card)" stroke-width="2"/>`;
-      if(f>.08&&r>55){const m=(a+b)/2;out+=`<text x="${cx+r*.62*Math.cos(m)}" y="${cy+r*.62*Math.sin(m)}" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-weight="600" font-size="${r>80?14:12}">${Math.round(f*100)}%</text>`}
-      a=b}
-    svg.innerHTML=out};
-  if(!svg._ro){svg._ro=new ResizeObserver(()=>svg._draw());svg._ro.observe(svg)}
-  svg._draw();
-}
-
-/* ---------- Auswertung ---------- */
-const sum=l=>l.reduce((a,x)=>a+(+x.hours||0),0);
-const days=l=>new Set(l.map(x=>x.date)).size;
-function fillFilters(y,m,p){
-  const years=new Set(entries().map(x=>huntYear(x.date)));years.add(huntYear(today()));
-  const ys=[...years].sort((a,b)=>b-a);
-  $(y).innerHTML=ys.map(v=>`<option value="${v}"${v===st.year?' selected':''}>${hyLabel(v)}</option>`).join('');
-  $(m).innerHTML='<option value="all">Ganzes Jagdjahr</option>'+HM.map(v=>`<option value="${v}"${String(v)===String(st.month)?' selected':''}>${monYear(v,st.year)}</option>`).join('');
-  $(p).innerHTML='<option value="all">Alle (Team gesamt)</option>'+persons().map(v=>`<option value="${esc(v.id)}"${v.id===st.person?' selected':''}>${esc(v.name)}</option>`).join('');
-  return ys;
-}
-for(const[a,b]of[['fYear','lYear'],['fMonth','lMonth'],['fPerson','lPerson']])for(const id of[a,b])$(id).addEventListener('change',e=>{const k=id.slice(1).toLowerCase();st[k]=k==='year'?+e.target.value:e.target.value;render()});
-function slices(){
-  const all=entries();
-  const byP=st.person==='all'?all:all.filter(x=>x.person===st.person);
-  const yr=byP.filter(x=>huntYear(x.date)===st.year);
-  const cur=st.month==='all'?yr:yr.filter(x=>+x.date.slice(5,7)===+st.month);
-  const period=all.filter(x=>huntYear(x.date)===st.year&&(st.month==='all'||+x.date.slice(5,7)===+st.month));
-  const who=st.person==='all'?'Team gesamt':pInfo(st.person).name;
-  const when=st.month==='all'?`Jagdjahr ${hyLabel(st.year)}`:monYear(+st.month,st.year);
-  return{all,byP,yr,cur,period,who,when};
-}
-function renderAusw(){
-  const ys=fillFilters('fYear','fMonth','fPerson');
-  const{byP,yr,cur,period,who,when}=slices();
-  $('sumTitle').textContent=`${who} · ${when}`;
-  $('kH').textContent=fmt(sum(cur));$('kD').textContent=days(cur);$('kE').textContent=cur.length;
-  pie($('pieType'),$('legType'),TYPES.map(t=>({n:t.n,c:t.c,v:sum(cur.filter(x=>x.type===t.k))})).filter(p=>p.v>0));
-  const pp={};for(const x of cur)pp[x.person]=(pp[x.person]||0)+(+x.hours||0);
-  pie($('piePers'),$('legPers'),Object.entries(pp).map(([id,v])=>{const p=pInfo(id,cur.find(x=>x.person===id));return{n:p.name,c:p.c,v}}).sort((a,b)=>b.v-a.v));
-  $('tMonth').innerHTML=HM.map(m=>{const l=yr.filter(x=>+x.date.slice(5,7)===m),h=sum(l);
-    const bar=h?TYPES.map(t=>{const v=sum(l.filter(x=>x.type===t.k));return v?`<i style="width:${v/h*100}%;background:${t.c}"></i>`:''}).join(''):'';
-    return `<tr class="${String(m)===String(st.month)?'sel':''}"><td>${monYear(m,st.year)}</td><td class="num">${days(l)||'–'}</td><td class="num">${h?fmt(h):'–'}</td><td><div class="bar">${bar}</div></td></tr>`}).join('')
-    +`<tr><td><b>Summe</b></td><td class="num"><b>${days(yr)}</b></td><td class="num"><b>${fmt(sum(yr))}</b></td><td></td></tr>`;
-  $('tYear').innerHTML=ys.map(y=>{const l=byP.filter(x=>huntYear(x.date)===y);return `<tr class="${y===st.year?'sel':''}"><td>${hyLabel(y)}</td><td class="num">${days(l)}</td><td class="num">${fmt(sum(l))}</td><td class="num">${l.length}</td></tr>`}).join('');
-  $('persHint').textContent=when;
-  $('hPers').innerHTML=`<tr><th>Person</th><th class="num">Tage</th><th class="num">Std.</th>${TYPES.map(t=>`<th class="num" title="${t.n}"><span class="dot" style="background:${t.c};margin-right:4px"></span>${t.n.split(/[ /]/)[0]}</th>`).join('')}</tr>`;
-  const ids=[...new Set([...persons().map(p=>p.id),...period.map(x=>x.person)])];
-  const rows=ids.map(id=>{const l=period.filter(x=>x.person===id);return{p:pInfo(id,l[0]),l,h:sum(l)}}).filter(r=>r.l.length||persons().some(p=>p.id===r.p.id)).sort((a,b)=>b.h-a.h);
-  $('tPers').innerHTML=rows.map(({p,l,h})=>`<tr class="${p.id===st.person?'sel':''}"><td style="white-space:nowrap"><span class="dot" style="background:${p.c};margin-right:7px"></span>${esc(p.name)}</td><td class="num">${days(l)}</td><td class="num"><b>${fmt(h)}</b></td>${TYPES.map(t=>{const v=sum(l.filter(x=>x.type===t.k));return `<td class="num">${v?fmt(v):'–'}</td>`}).join('')}</tr>`).join('')
-    +`<tr><td><b>Team gesamt</b></td><td class="num"><b>${days(period)}</b></td><td class="num"><b>${fmt(sum(period))}</b></td>${TYPES.map(t=>`<td class="num"><b>${fmt(sum(period.filter(x=>x.type===t.k)))}</b></td>`).join('')}</tr>`;
-  const url=$('csvDl').dataset.url;if(url)URL.revokeObjectURL(url);
-  if(inApp)$('csvDl').hidden=true;else{const u=URL.createObjectURL(new Blob(['﻿'+csv()],{type:'text/csv'}));$('csvDl').href=u;$('csvDl').dataset.url=u;$('csvDl').download=`jagdaufwand-${slices().when.replace(/[ /]/g,'-')}.csv`}
-}
-function csv(){
-  const{cur}=slices();const c=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-  return['Datum;Jagdjahr;Person;Tätigkeit;Stunden;Von;Bis;Notiz',...[...cur].sort((a,b)=>a.date.localeCompare(b.date)).map(x=>[x.date.split('-').reverse().join('.'),hyLabel(huntYear(x.date)),c(pInfo(x.person,x).name),c(tOf(x.type).n),fmt(+x.hours||0),x.from||'',x.to||'',c(x.note)].join(';'))].join('\r\n');
-}
-$('csvCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(csv());toast('CSV kopiert – in Excel einfügen')}catch(e){toast('Kopieren nicht möglich')}});
-
-/* ---------- Einträge ---------- */
-function entryRow(x){
-  const t=tOf(x.type),p=pInfo(x.person,x),[y,m,d]=x.date.split('-');
-  return `<div class="entry" data-id="${esc(x.id)}" role="button" tabindex="0"><div class="d">${+d}.<small>${MON[+m-1]} ${y.slice(2)}</small></div>
-  <div><div class="t"><span class="dot" style="background:${t.c};margin-right:6px"></span>${t.n}</div><div class="s">${esc(p.name)}${x.from?` · ${esc(x.from)}–${esc(x.to)}`:''}${x.note?' · '+esc(x.note):''}</div></div>
-  <div class="h">${fmt(+x.hours||0)} h</div></div>`;
-}
-function renderList(){
-  fillFilters('lYear','lMonth','lPerson');
-  const{cur,who,when}=slices();
-  $('listTitle').textContent=`${who} · ${when} · ${fmt(sum(cur))} h`;
-  const l=[...cur].sort((a,b)=>b.date.localeCompare(a.date)||(b.ts||0)-(a.ts||0));
-  $('list').innerHTML=l.length?l.map(entryRow).join(''):`<p class="empty">Keine Einträge im Zeitraum.</p>`;
-}
-function entrySheet(id){
-  const x=entries().find(y=>y.id===id);if(!x)return;
-  openSheet(`<div class="sh"><h2>Eintrag</h2><button class="xs" data-act="close">Schließen</button></div>${entryRow(x)}
-  <p class="hint">Eingetragen von ${esc(x.by===myId()?'dir':pInfo(x.by).name)}${x.ts?' am '+new Date(x.ts).toLocaleDateString('de-DE'):''}</p>
-  <div class="acts"><button class="btn" data-act="edit" data-id="${esc(x.id)}">Bearbeiten</button><button class="btn sec" data-act="del" data-id="${esc(x.id)}">Löschen</button></div>`);
-}
-for(const el of[$('list'),$('recent')]){el.addEventListener('click',e=>{const r=e.target.closest('.entry');if(r)entrySheet(r.dataset.id)});el.addEventListener('keydown',e=>{const r=e.target.closest('.entry');if(r&&e.key==='Enter')entrySheet(r.dataset.id)})}
-
-/* ---------- Team ---------- */
-function renderTeam(){
-  const t=curTeam(),fb=mode==='fb',own=t&&fb&&t.owner===me.uid;let h='';
-  if(!F&&!fb)h+=`<div class="banner">Online-Speicher gerade nicht erreichbar – Einträge bleiben vorerst auf diesem Gerät.</div>`;
-  if(!fb&&F)h+=`<div class="card"><h2>Gemeinsam im Team</h2><p style="margin:0">Melde dich an, um mit deinem Team gemeinsam Stunden zu erfassen – auf Android und iPhone gleich. Gleiches Konto wie in Wildvorrat.</p><div class="acts"><button class="btn" data-act="login">Anmelden / Konto erstellen</button></div></div>`;
-  if(fb&&!t){h+=`<div class="card"><h2>Noch kein Team</h2><p style="margin:0 0 10px">Lege ein Team für euer Revier an – oder tritt mit dem Code bei, den du bekommen hast.</p>
-    <div class="f"><label class="l" for="ntName">Name des Teams / Reviers</label><input id="ntName" maxlength="40" placeholder="z. B. Revier Eichenschlag"></div>
-    <div class="acts"><button class="btn" data-act="newteam">Team anlegen</button><button class="btn sec" data-act="join">Mit Code beitreten</button></div></div>`}
-  if(t){
-    const ps=persons(t);
-    h+=`<div class="card"><h2>${esc(t.name)}</h2>
-    <div class="f"><label class="l" for="tName">Name ändern</label><div style="display:flex;gap:8px"><input id="tName" maxlength="40" value="${esc(t.name)}"><button class="btn sec" data-act="rename">OK</button></div></div>
-    <h3 style="margin-top:6px">Mitglieder mit App</h3>
-    ${(t.members||[]).map(u=>{const p=ps.find(x=>x.id===u);return `<div class="mrow"><span><span class="dot" style="background:${p.c};margin-right:8px"></span>${esc(p.name)}${u===myId()?' <small>(du)</small>':''}${fb&&u===t.owner?' <small>· Leitung</small>':''}</span>${own&&u!==me.uid?`<button class="xs" data-act="rmmember" data-u="${esc(u)}">Entfernen</button>`:''}</div>`}).join('')}
-    <h3 style="margin-top:14px">Helfer ohne App</h3><p class="hint" style="margin:-4px 0 6px">Z. B. Helfer bei der Kitzrettung – für sie trägt jemand aus dem Team ein.</p>
-    ${(t.guests||[]).map(g=>{const p=ps.find(x=>x.id===g.id);return `<div class="mrow"><span><span class="dot" style="background:${p.c};margin-right:8px"></span>${esc(g.name)}</span><button class="xs" data-act="rmguest" data-id="${esc(g.id)}">Entfernen</button></div>`}).join('')||'<p class="hint">Keine.</p>'}
-    <div style="display:flex;gap:8px;margin-top:8px"><input id="gName" maxlength="40" placeholder="Name"><button class="btn sec" data-act="addguest">Hinzufügen</button></div></div>`;
-    if(fb)h+=`<div class="card"><h3>Jemanden einladen</h3><p class="hint" style="margin:0">Der Code ist 7 Tage gültig. Die Person installiert die App, meldet sich an und tippt unter „Team“ auf „Mit Code beitreten“.</p>
-      <div class="acts"><button class="btn" data-act="invite">Einladungscode erstellen</button></div><div id="inv"></div></div>
-      <div class="card"><h3>Mein Name im Team</h3><div style="display:flex;gap:8px"><input id="myName" maxlength="30" value="${esc((t.memberNames||{})[me.uid]||myName())}"><button class="btn sec" data-act="setname">OK</button></div></div>`;
-    else h+=`<div class="card"><h3>Mein Name</h3><div style="display:flex;gap:8px"><input id="myName" maxlength="30" value="${esc(pref.name||'Ich')}"><button class="btn sec" data-act="setname">OK</button></div></div>`;
+/* ---------- Lernen: Belief Propagation über Stammbaum + Bruten ---------- */
+function infer(B,R,useFamily=true){
+ const post={},flags={};
+ const ids=Object.keys(B).filter(i=>B[i].sex=='f'||B[i].sex=='m');
+ for(const L of LOCI){
+  const G={},base={},fac=[],of={};
+  for(const i of ids){const b=B[i],s=b.sex;G[i]=genos(L,s);const trio=useFamily&&B[b.mother]&&B[b.father]&&B[b.mother].sex=='f'&&B[b.father].sex=='m';
+   base[i]=G[i].map(g=>(trio?1:prior(L,g))*obsP(L,g,s,b.obs));of[i]=[]}
+  if(useFamily){
+   for(const r of Object.keys(R)){const br=R[r];const h=br.hen,c=br.cock;if(!G[h]||!G[c]||B[h].sex!='f'||B[c].sex!='m')continue;
+    const grps=(br.chicks||[]).filter(x=>x.obs&&x.obs[L.id]&&x.obs[L.id]!='?'&&(x.n|0)>0);if(!grps.length)continue;
+    const lw=G[h].map(gh=>G[c].map(gc=>grps.reduce((t,x)=>t+(x.n|0)*Math.log(chickP(L,gh,gc,x,EPS)),0)));
+    const mx=Math.max(...lw.flat());const W=lw.map(r=>r.map(v=>Math.exp(v-mx)));
+    const ok=G[h].some(gh=>G[c].some(gc=>grps.every(x=>chickP(L,gh,gc,x,0)>0)));
+    if(!ok)(flags[r]=flags[r]||[]).push(L.n);
+    const f={t:'b',m:[h,c],W,msg:{[h]:G[h].map(()=>1),[c]:G[c].map(()=>1)}};fac.push(f);of[h].push(f);of[c].push(f)}
+   for(const i of ids){const b=B[i];if(!(B[b.mother]&&B[b.father]&&G[b.mother]&&G[b.father]&&B[b.mother].sex=='f'&&B[b.father].sex=='m'))continue;
+    const m=b.mother,p=b.father;const T=G[m].map(gm=>G[p].map(gf=>{const d=cross(L,gm,gf,b.sex);return G[i].map(g=>d[g]||0)}));
+    const f={t:'t',m:[m,p,i],T,msg:{[m]:G[m].map(()=>1),[p]:G[p].map(()=>1),[i]:G[i].map(()=>1)}};fac.push(f);of[m].push(f);of[p].push(f);of[i].push(f)}
   }
-  if(fb){
-    const loc=(local.entries||[]).length;
-    if(loc&&t)h+=`<div class="banner">Auf diesem Gerät liegen noch ${loc} Einträge von vor der Anmeldung. <div class="acts"><button class="btn sm" data-act="migrate">In „${esc(t.name)}“ übernehmen</button></div></div>`;
-    h+=`<div class="card"><h3>Weitere Teams</h3><p class="hint" style="margin:0">Mehrere Reviere? Jedes Team hat eigene Einträge – oben in der Leiste wechselst du.</p>
-      <div class="acts">${t?'<button class="btn sec sm" data-act="newteamsheet">Neues Team anlegen</button><button class="btn sec sm" data-act="join">Mit Code beitreten</button>':''}
-      ${t?(own?'<button class="btn sec sm" data-act="delteam">Team löschen</button>':'<button class="btn sec sm" data-act="leave">Team verlassen</button>'):''}</div></div>
-      <div class="card"><h3>Konto</h3><p style="margin:0">${esc(me.email||'')}</p><p class="hint">Gespeichert in Firebase (Frankfurt), auch offline nutzbar – gleicht später ab.</p><div class="acts"><button class="btn sec sm" data-act="logout">Abmelden</button></div></div>`;
-  }
-  $('team').innerHTML=h;
+  const nrm=a=>{const s=a.reduce((x,y)=>x+y,0);return s>0?a.map(x=>x/s):a.map(()=>1/a.length)};
+  const cav=(i,f)=>nrm(of[i].reduce((a,g)=>g===f?a:a.map((v,k)=>v*g.msg[i][k]),base[i].slice()));
+  for(let it=0;it<(fac.length?25:0);it++)for(const f of fac){
+   if(f.t=='b'){const [h,c]=f.m,ch=cav(h,f),cc=cav(c,f);
+    f.msg[h]=nrm(f.W.map(r=>r.reduce((t,w,j)=>t+w*cc[j],0)));f.msg[c]=nrm(G[c].map((_,j)=>f.W.reduce((t,r,k)=>t+r[j]*ch[k],0)))}
+   else{const [m,p,i]=f.m,cm=cav(m,f),cp=cav(p,f),ci=cav(i,f);const mm=G[m].map(()=>0),mp=G[p].map(()=>0),mi=G[i].map(()=>0);
+    f.T.forEach((row,a)=>row.forEach((v,b)=>v.forEach((t,k)=>{if(!t)return;mm[a]+=cp[b]*ci[k]*t;mp[b]+=cm[a]*ci[k]*t;mi[k]+=cm[a]*cp[b]*t})));
+    f.msg[m]=nrm(mm);f.msg[p]=nrm(mp);f.msg[i]=nrm(mi)}}
+  for(const i of ids){const v=nrm(of[i].reduce((a,g)=>a.map((x,k)=>x*g.msg[i][k]),base[i].slice()));(post[i]=post[i]||{})[L.id]=Object.fromEntries(G[i].map((g,k)=>[g,v[k]]))}
+ }
+ return {post,flags};
 }
-const CODE_CH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-async function makeInvite(){
-  const t=curTeam();let code='';for(let i=0;i<6;i++)code+=CODE_CH[Math.floor(Math.random()*CODE_CH.length)];
-  const out=$('inv');out.innerHTML='<p class="hint">Code wird erstellt …</p>';
-  try{await F.setDoc(F.doc(FS,'teamInvites',code),{teamId:t.id,teamName:t.name,by:me.uid,expires:F.Timestamp.fromMillis(Date.now()+7*864e5)});
-    out.innerHTML=`<div class="code">${code}</div><div class="acts"><button class="btn sec sm" data-act="copycode" data-v="${code}">Code kopieren</button></div>`}
-  catch(e){out.innerHTML='<p class="err">Code konnte nicht erstellt werden'+(e&&e.code?' ('+esc(e.code)+')':'')+'.</p>'}
-}
-function createTeam(name){
-  name=(name||'').trim();if(!name)return toast('Bitte einen Namen eingeben');
-  const id=uid();const d={name,owner:me.uid,members:[me.uid],memberNames:{[me.uid]:myName()},guests:[],created:Date.now()};
-  teams.push({...d,id});selectTeam(id);closeSheet();
-  q('team'+id,()=>F.setDoc(F.doc(FS,'teams',id),d));toast('Team „'+name+'“ angelegt');
-}
-function joinSheet(){
-  openSheet(`<div class="sh"><h2>Mit Code beitreten</h2><button class="xs" data-act="close">Schließen</button></div><p>Gib den 6-stelligen Code ein, den du bekommen hast.</p>
-  <form id="jform" novalidate><div class="f"><input id="jnC" maxlength="6" autocapitalize="characters" autocomplete="off" style="text-transform:uppercase;letter-spacing:.2em;font-size:22px" aria-label="Einladungscode"></div><p class="err" id="jnErr"></p>
-  <div class="acts"><button class="btn" type="submit">Beitreten</button></div></form>`);
-  setTimeout(()=>$('jnC')?.focus(),60);
-}
-async function doJoin(){
-  const code=$('jnC').value.trim().toUpperCase(),err=t=>$('jnErr').textContent=t;
-  if(!/^[A-Z0-9]{6}$/.test(code))return err('Der Code hat 6 Zeichen.');
-  err('Einen Moment …');
-  try{const s=await F.getDoc(F.doc(FS,'teamInvites',code));if(!s.exists())return err('Diesen Code gibt es nicht.');
-    const d=s.data();if(d.expires&&d.expires.toMillis()<Date.now())return err('Der Code ist abgelaufen – bitte einen neuen anfordern.');
-    if(teams.some(t=>t.id===d.teamId)){closeSheet();selectTeam(d.teamId);return toast('Du bist bereits in „'+d.teamName+'“')}
-    await F.updateDoc(F.doc(FS,'teams',d.teamId),{members:F.arrayUnion(me.uid),['memberNames.'+me.uid]:myName(),lastJoin:code});
-    pref.tid=d.teamId;savePref();closeSheet();toast('Willkommen in „'+d.teamName+'“');
-  }catch(e){err(e&&e.code==='permission-denied'?'Beitreten nicht möglich – Code abgelaufen oder ungültig.':'Das hat nicht geklappt ('+((e&&e.code)||'Fehler')+').')}
+const hidP=(L,dist,s)=>Object.entries(dist).reduce((t,[g,p])=>t+(hidden(L,g,s)?p:0),0);
+
+function predict(qh,qc){
+ const out={};
+ for(const s of ['f','m']){
+  const per={};for(const L of LOCI){const d={};for(const gh in qh[L.id])for(const gc in qc[L.id]){const p=qh[L.id][gh]*qc[L.id][gc];if(p<1e-9)continue;const x=cross(L,gh,gc,s);for(const g in x)d[g]=(d[g]||0)+p*x[g]}per[L.id]=d}
+  let combos=[{parts:[],p:1}];
+  for(const L of PL){const ld={};for(const g in per[L.id]){const l=visLab(L,g);ld[l]=(ld[l]||0)+per[L.id][g]}
+   const nx=[];for(const c of combos)for(const l in ld){const p=c.p*ld[l];if(p>1e-4)nx.push({parts:l?[...c.parts,l]:c.parts,p})}
+   combos=nx.sort((a,b)=>b.p-a.p).slice(0,80)}
+  const names={};for(const c of combos){const n=c.parts.includes('Englisch Weiß')?'Englisch Weiß':c.parts.includes('Albino')?'Albino':c.parts.length?c.parts.join(' · '):'Pharao (Wildfarbe)';names[n]=(names[n]||0)+c.p}
+  const tot=Object.values(names).reduce((a,b)=>a+b,0)||1;
+  const carriers=LOCI.map(L=>[L,hidP(L,per[L.id],s)]).filter(x=>x[1]>.01);
+  let egg=null;if(s=='f'){const pc=Object.entries(per.CE).reduce((t,[g,p])=>t+(cnt(alleles(g),'ce')==2?p:0),0),pw=Object.entries(per.WE).reduce((t,[g,p])=>t+(cnt(alleles(g),'we')==2?p:0),0);egg={cel:pc*(1-pw),white:pw,norm:1-pc*(1-pw)-pw}}
+  out[s]={list:Object.entries(names).map(([n,p])=>[n,p/tot]).sort((a,b)=>b[1]-a[1]),carriers,egg,per};
+ }
+ return out;
 }
 
-/* ---------- Anmeldung ---------- */
-const AUTH_ERR={'auth/invalid-credential':'E-Mail oder Passwort stimmt nicht.','auth/wrong-password':'E-Mail oder Passwort stimmt nicht.','auth/user-not-found':'Zu dieser E-Mail gibt es kein Konto.','auth/email-already-in-use':'Für diese E-Mail gibt es schon ein Konto – bitte anmelden.','auth/weak-password':'Das Passwort braucht mindestens 6 Zeichen.','auth/invalid-email':'Die E-Mail-Adresse ist ungültig.','auth/network-request-failed':'Keine Internetverbindung.','auth/too-many-requests':'Zu viele Versuche – bitte kurz warten.','auth/operation-not-allowed':'Anmeldung per E-Mail ist in Firebase noch nicht eingeschaltet.'};
-function loginSheet(){
-  if(!F)return toast('Online-Speicher nicht erreichbar');
-  openSheet(`<div class="sh"><h2>Anmelden</h2><button class="xs" data-act="skiplogin">Ohne Konto</button></div>
-  <p>Mit Konto erfasst ihr als Team gemeinsam – auf Android und iPhone. Du kannst dasselbe Konto wie in Wildvorrat nutzen.</p>
-  <form id="lform" novalidate><div class="f"><label class="l" for="lgM">E-Mail</label><input id="lgM" inputmode="email" autocomplete="email" autocapitalize="off"></div>
-  <div class="f"><label class="l" for="lgP">Passwort</label><input id="lgP" type="password" autocomplete="current-password"></div>
-  <div class="f"><label class="l" for="lgN">Dein Name im Team <span style="font-weight:400">(für neue Konten)</span></label><input id="lgN" maxlength="30" autocomplete="name" value="${esc(pref.name||'')}"></div>
-  <p class="err" id="lgErr"></p>
-  <div class="acts"><button class="btn" type="submit">Anmelden</button><button class="btn sec" type="button" data-act="signup">Neues Konto</button><button class="btn sec sm" type="button" data-act="pwreset">Passwort vergessen?</button></div></form>
-  <p class="hint">Ohne Konto bleiben die Einträge nur auf diesem Gerät. Nach der Anmeldung kannst du sie ins Team übernehmen.</p>`);
-}
-async function doAuth(kind){
-  const m=$('lgM').value.trim(),pw=$('lgP').value,n=$('lgN').value.trim(),err=t=>$('lgErr').textContent=t;
-  if(!m)return err('Bitte E-Mail eingeben.');
-  if(n){pref.name=n;savePref()}
-  try{
-    if(kind==='reset'){await F.sendPasswordResetEmail(FA,m);return err('E-Mail zum Zurücksetzen ist unterwegs.')}
-    if(!pw)return err('Bitte Passwort eingeben.');
-    err('Einen Moment …');
-    if(kind==='up')await F.createUserWithEmailAndPassword(FA,m,pw);else await F.signInWithEmailAndPassword(FA,m,pw);
-    pref.skipLogin=false;savePref();
-  }catch(e){err(AUTH_ERR[e&&e.code]||'Das hat nicht geklappt ('+((e&&e.code)||'Fehler')+').')}
-}
+/* ---------- Farbschlag-Vorlagen ---------- */
+const WT={Y:'wt',E:'wt',S:'wt',Si:'wt',LV:'wt',FE:'wt',BR:'wt',AL:'wt'};
+const PRE=[['pharao','Pharao (Wildfarbe)',WT],['italian','Italian',{...WT,Y:'it'}],['golden','Golden Manchurian',{...WT,Y:'gm'}],['rosetta','Rosetta',{...WT,E:'ro'}],['tibetan','Tibetan',{...WT,E:'ti'}],['tuxedo','Tuxedo',{...WT,S:'tx',E:'?'}],['white','Englisch Weiß',{S:'ew'}],['roux','Roux / Egyptian',{...WT,BR:'rx'}],['brown','SL-Braun',{...WT,BR:'br'}],['cinn','Cinnamon',{...WT,AL:'ci'}],['albino','Albino',{AL:'al'}],['silver','Silber',{...WT,Si:'s1'}],['lav','Lavender',{...WT,LV:'lv'}],['fee','Fee',{...WT,FE:'f1'}],['unk','Farbe unbekannt',{}]];
+const EGG=[['?','unbekannt / legt noch nicht',{CE:'?',WE:'?'}],['gef','braun gefleckt (normal)',{CE:'no',WE:'no'}],['cel','Celadon blau/grün',{CE:'bl',WE:'no'}],['wei','weiß',{CE:'?',WE:'we'}]];
+const eggOf=o=>o.WE=='we'?'wei':o.CE=='bl'?'cel':o.CE=='no'&&o.WE=='no'?'gef':'?';
+const eggCol={gef:'#d9bf98',cel:'#9fd6c9',wei:'#f7f2ea','?':'transparent'};
+function presetOf(o){for(const [k,,v] of PRE){if(PL.every(L=>(v[L.id]||'?')==(o[L.id]||'?')))return k}return 'custom'}
+function phenName(o){if(!o)return'Farbe unbekannt';if(o.S=='ew')return'Englisch Weiß';if(o.AL=='al')return'Albino';const parts=[];let known=0;
+ for(const L of PL){const v=o[L.id];if(v&&v!='?'){known++;if(L.lab[v])parts.push(L.lab[v])}}return parts.length?parts.join(' · '):known?'Pharao (Wildfarbe)':'Farbe unbekannt'}
 
-/* ---------- Fenster ---------- */
-let sheetOpen=false;
-function openSheet(html){$('sheetRoot').innerHTML=`<div class="sheetbg" id="sbg"><div class="sheet" role="dialog" aria-modal="true">${html}</div></div>`;sheetOpen=true}
-function closeSheet(){$('sheetRoot').innerHTML='';sheetOpen=false}
-$('sheetRoot').addEventListener('click',e=>{if(e.target.id==='sbg')closeSheet()});
-
-/* ---------- Aktionen ---------- */
-document.addEventListener('click',async e=>{
-  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,t=curTeam();
-  if(a==='close')closeSheet();
-  else if(a==='login')loginSheet();
-  else if(a==='skiplogin'){pref.skipLogin=true;savePref();closeSheet()}
-  else if(a==='signup')doAuth('up');
-  else if(a==='pwreset')doAuth('reset');
-  else if(a==='logout'){if(!arm(b,'Wirklich abmelden?'))return;await F.signOut(FA)}
-  else if(a==='edit'){closeSheet();editEntry(b.dataset.id)}
-  else if(a==='del'){if(!arm(b,'Wirklich löschen?'))return;delEntry(b.dataset.id);closeSheet();toast('Eintrag gelöscht')}
-  else if(a==='newteam')createTeam($('ntName').value);
-  else if(a==='newteamsheet'){openSheet(`<div class="sh"><h2>Neues Team</h2><button class="xs" data-act="close">Schließen</button></div><div class="f"><label class="l" for="ntName">Name des Teams / Reviers</label><input id="ntName" maxlength="40"></div><div class="acts"><button class="btn" data-act="newteam">Anlegen</button></div>`);setTimeout(()=>$('ntName')?.focus(),60)}
-  else if(a==='join'){if(mode!=='fb')return loginSheet();joinSheet()}
-  else if(a==='invite')makeInvite();
-  else if(a==='copycode'){try{await navigator.clipboard.writeText(b.dataset.v);toast('Code kopiert')}catch(_){toast('Bitte Code abschreiben')}}
-  else if(a==='rename'){const n=$('tName').value.trim();if(n&&t&&n!==t.name){updTeam({name:n});toast('Name geändert')}}
-  else if(a==='addguest'){const n=$('gName').value.trim();if(!n||!t)return;updTeam({guests:[...(t.guests||[]),{id:'g'+uid(),name:n}]});toast(n+' hinzugefügt')}
-  else if(a==='rmguest'){if(!arm(b,'Sicher?'))return;updTeam({guests:(t.guests||[]).filter(g=>g.id!==b.dataset.id)})}
-  else if(a==='rmmember'){if(!arm(b,'Sicher?'))return;const u=b.dataset.u;q('team'+t.id,()=>F.updateDoc(F.doc(FS,'teams',t.id),{members:F.arrayRemove(u),['memberNames.'+u]:F.deleteField(),updated:Date.now()}))}
-  else if(a==='setname'){const n=$('myName').value.trim();if(!n)return;pref.name=n;savePref();
-    if(mode==='fb'&&t)q('team'+t.id,()=>F.updateDoc(F.doc(FS,'teams',t.id),{['memberNames.'+me.uid]:n,updated:Date.now()}));else render();toast('Name gespeichert')}
-  else if(a==='leave'){if(!arm(b,'Wirklich verlassen?'))return;const id=t.id;q('team'+id,()=>F.updateDoc(F.doc(FS,'teams',id),{members:F.arrayRemove(me.uid),['memberNames.'+me.uid]:F.deleteField()}));toast('Team verlassen')}
-  else if(a==='delteam'){if(!arm(b,'Team + alle Einträge löschen?'))return;const id=t.id,ids=fbEntries.map(x=>x.id);
-    q('team'+id,async()=>{for(const x of ids)await F.deleteDoc(F.doc(FS,'teams',id,'entries',x));await F.deleteDoc(F.doc(FS,'teams',id))});toast('Team wird gelöscht')}
-  else if(a==='migrate'){if(!t)return;const n=(local.entries||[]).length;const gmap={};
-    const guests=[...(t.guests||[])];for(const g of local.guests||[]){let ex=guests.find(x=>x.name===g.name);if(!ex){ex={id:'g'+uid(),name:g.name};guests.push(ex)}gmap[g.id]=ex.id}
-    if(guests.length!==(t.guests||[]).length)updTeam({guests});
-    for(const x of local.entries){const person=x.person==='me'?me.uid:(gmap[x.person]||x.person);putEntry({...x,person,by:me.uid,pname:x.person==='me'?myName():x.pname})}
-    local.entries=[];local.guests=[];saveLocal();toast(n+' Einträge übernommen');render()}
-});
-document.addEventListener('submit',e=>{if(e.target.id==='lform'){e.preventDefault();doAuth('in')}else if(e.target.id==='jform'){e.preventDefault();doJoin()}});
-$('teamSel').addEventListener('change',e=>{selectTeam(e.target.value);resetForm()});
+/* ---------- Speicher ---------- */
+const S={birds:{},broods:{}};let db=null,mode='wait',ready={birds:false,broods:false};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const LS='wachtelstall-v1';
+function loadLocal(){try{const d=JSON.parse(localStorage.getItem(LS)||'{}');S.birds=d.birds||{};S.broods=d.broods||{}}catch(e){}}
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+async function put(col,id,data){S[col][id]=data;render();if(db){try{await db.collection(col).doc(id).set(data)}catch(e){toast(e&&e.code=='quota_exceeded'?'Speicher voll – bitte alte Einträge löschen.':'Speichern fehlgeschlagen – bitte erneut versuchen.')}}else saveLocal()}
+async function del(col,id){delete S[col][id];render();if(db){try{await db.collection(col).doc(id).delete()}catch(e){toast('Löschen fehlgeschlagen.')}}else saveLocal()}
+function toast(t){const s=document.querySelector('.status');if(s)s.textContent=t}
+let slowT=setTimeout(()=>{if(mode=='wait'){mode='slow';render()}},10000);
+(async()=>{let d=null;try{d=window.claude&&window.claude.use?await window.claude.use('db'):null}catch(e){}
+ if(!d){clearTimeout(slowT);mode='local';loadLocal();render();return}
+ db=d;for(const col of ['birds','broods']){db.collection(col).onSnapshot(sn=>{S[col]={};sn.docs.forEach(x=>{S[col][x.id]=JSON.parse(JSON.stringify(x.data()))});if(!sn.metadata.fromCache){ready[col]=true;if(ready.birds&&ready.broods){clearTimeout(slowT);mode='db'}}render()},()=>{clearTimeout(slowT);mode='err';render()})}
+})();
 
 /* ---------- Ansicht ---------- */
-const VIEWS=['erfassen','auswertung','eintraege','team'];
-function go(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'erfassen';for(const x of VIEWS){$('v-'+x).hidden=x!==v;$('t-'+x).classList.toggle('on',x===v)}window.scrollTo(0,0)}
-window.addEventListener('hashchange',go);
-window.appBack=()=>{if(sheetOpen){closeSheet();return true}if(location.hash&&location.hash!=='#erfassen'){location.hash='#erfassen';return true}return false};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheetOpen)closeSheet()});
+const VIEWS=['planer','bestand','bruten','gelernt','genetik'];
+let view=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'planer',selH='',selC='',cache=null,cacheKey='';
+addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(VIEWS.includes(v)){view=v;render();scrollTo(0,0)}});
+const app=document.getElementById('app');
+function model(){const k=JSON.stringify(S);if(k!==cacheKey){cacheKey=k;cache={full:infer(S.birds,S.broods,true),base:infer(S.birds,S.broods,false)}}return cache}
+const pct=p=>p>=.995?'≈100 %':p<.005?'<1 %':Math.round(p*100)+' %';
+const sexI=s=>`<span class="sex ${s}">${s=='f'?'♀':'♂'}</span>`;
+const bname=id=>S.birds[id]?S.birds[id].name||S.birds[id].ring||'ohne Namen':'—';
+const sorted=s=>Object.entries(S.birds).filter(([,b])=>!s||b.sex==s).sort((a,b)=>(a[1].name||'').localeCompare(b[1].name||''));
 
 function render(){
-  const t=curTeam();
-  const sel=$('teamSel');sel.hidden=!(mode==='fb'&&teams.length>1);
-  if(!sel.hidden)sel.innerHTML=teams.map(x=>`<option value="${esc(x.id)}"${x.id===tid?' selected':''}>${esc(x.name)}</option>`).join('');
-  $('noTeam').innerHTML=mode==='fb'&&!t?`<div class="banner">${teamsLoaded?'Du bist noch in keinem Team.':'Teams werden geladen …'} <a href="#team">Team anlegen oder beitreten</a></div>`:'';
-  if(st.person!=='all'&&!persons().some(p=>p.id===st.person)&&!entries().some(x=>x.person===st.person))st.person='all';
-  renderPersons();
-  const rec=[...entries()].sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,5);
-  $('recent').innerHTML=rec.length?rec.map(entryRow).join(''):'<p class="empty">Noch nichts eingetragen.</p>';
-  renderAusw();renderList();renderTeam();
+ document.querySelectorAll('#tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')=='#'+view?'page':'false'));
+ const st=mode=='wait'?'Verbinde Speicher …':mode=='slow'?'Speicher noch nicht erreichbar – Daten können veraltet sein.':mode=='local'?'':mode=='err'?'Speicher nicht erreichbar.':'';
+ const demo=Object.values(S.birds).some(b=>b.demo)||Object.values(S.broods).some(b=>b.demo);
+ const top=(st?`<p class="status">${esc(st)}</p>`:'')+(demo?`<p class="status">Enthält Beispieltiere (Hella, Ida, Bruno, Theo). <button class="btn alt" data-a="nodemo" style="min-height:36px;padding:4px 10px">Beispiele entfernen</button></p>`:'');
+ app.innerHTML=top+({planer:vPlan,bestand:vBirds,bruten:vBroods,gelernt:vLearn,genetik:vGen}[view])();
 }
-go();render();status('local');
-loadFb().catch(()=>{F=null;render()});
-try{navigator.storage?.persist?.()}catch(e){}
-if('serviceWorker' in navigator&&location.protocol==='https:'&&!inApp){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+
+function vPlan(){
+ const hens=sorted('f'),cocks=sorted('m');
+ if(!hens.length||!cocks.length)return `<div class="bar"><h2>Paarung planen</h2></div><div class="empty">Lege mindestens eine Henne und einen Hahn im <a href="#bestand">Bestand</a> an.<br><br><button class="btn alt" data-a="loaddemo">Beispielstall zum Ausprobieren laden</button></div>`;
+ if(!S.birds[selH])selH=hens[0][0];if(!S.birds[selC])selC=cocks[0][0];
+ const {post}=model().full,pr=predict(post[selH],post[selC]);
+ const nB=Object.values(S.broods).filter(r=>r.hen==selH||r.cock==selC||r.hen==selC||r.cock==selH).length;
+ const col=(s,t)=>{const r=pr[s];return `<div class="card"><h3 style="font-size:22px;margin-bottom:10px">${sexI(s)} ${t}</h3>
+  ${r.list.slice(0,8).map(([n,p])=>`<div class="row"><span>${esc(n)}</span><b>${pct(p)}</b></div><div class="pbar"><i style="width:${(p*100).toFixed(1)}%"></i></div>`).join('')}
+  ${r.egg?`<h3 style="font-size:17px;margin:14px 0 6px">Eierfarbe der Töchter</h3>
+   ${[['cel','Celadon blau/grün',r.egg.cel],['gef','braun gefleckt',r.egg.norm],['wei','weiß',r.egg.white]].filter(x=>x[2]>.005).map(([k,n,p])=>`<div class="row"><span><span class="egg" style="background:${eggCol[k]}"></span>${n}</span><b>${pct(p)}</b></div><div class="pbar c"><i style="width:${(p*100).toFixed(1)}%"></i></div>`).join('')}`:''}
+  ${r.carriers.length?`<h3 style="font-size:17px;margin:14px 0 6px">Verdeckt (Spalter / Träger)</h3>${r.carriers.map(([L,p])=>`<span class="pill">${esc(L.n)} ${pct(p)}</span>`).join('')}`:''}</div>`};
+ return `<div class="bar"><h2>Paarung planen</h2></div>
+ <div class="grid2" style="margin-bottom:14px">
+  <div><label for="ph">Henne</label><select id="ph">${hens.map(([i,b])=>`<option value="${esc(i)}"${i==selH?' selected':''}>${esc(b.name||b.ring)} – ${esc(phenName(b.obs))}</option>`).join('')}</select></div>
+  <div><label for="pc">Hahn</label><select id="pc">${cocks.map(([i,b])=>`<option value="${esc(i)}"${i==selC?' selected':''}>${esc(b.name||b.ring)} – ${esc(phenName(b.obs))}</option>`).join('')}</select></div>
+ </div>
+ <p class="note">Wahrscheinliche Küken dieser Paarung. Gerechnet mit den gelernten Genotypen der Eltern${nB?` – ${nB} erfasste Brut${nB>1?'en':''} dieser Tiere fließen ein`:''}.</p>
+ <div class="grid2">${col('f','Töchter')}${col('m','Söhne')}</div>
+ <details><summary>Genotypen der Eltern im Detail</summary>${parentTable(selH,selC,post)}</details>`;
+}
+function distTxt(d){return Object.entries(d).filter(x=>x[1]>.005).sort((a,b)=>b[1]-a[1]).map(([g,p])=>`${esc(gTxt(g))} <b>${pct(p)}</b>`).join(' · ')}
+function parentTable(h,c,post){return `<div class="scroll"><table class="gt"><tr><td><b>Gen</b></td><td><b>${esc(bname(h))} ♀</b></td><td><b>${esc(bname(c))} ♂</b></td></tr>${LOCI.map(L=>`<tr><td>${esc(L.n)}</td><td>${distTxt(post[h][L.id])}</td><td>${distTxt(post[c][L.id])}</td></tr>`).join('')}</table></div>`}
+
+function carrierPills(id){const {post}=model().full;const s=S.birds[id].sex;return LOCI.map(L=>[L,hidP(L,post[id][L.id],s)]).filter(x=>x[1]>=.1).map(([L,p])=>`<span class="pill${p>.9?' cel':''}">${esc(L.n)}-Träger ${pct(p)}</span>`).join('')}
+function vBirds(){
+ const all=sorted();
+ return `<div class="bar"><h2>Bestand <span class="note">(${all.length} Tiere)</span></h2><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn alt" data-a="backup">Sicherung</button><button class="btn" data-a="newbird">+ Tier</button></span></div>
+ ${all.length?`<div class="list">${all.map(([i,b])=>`<button class="item" data-a="bird" data-id="${esc(i)}">${sexI(b.sex)}<span style="flex:1"><b>${esc(b.name||'ohne Namen')}</b> <span class="note">${esc(b.ring||'')}</span><br><span>${b.sex=='f'&&b.obs?`<span class="egg" style="background:${eggCol[eggOf(b.obs)]}"></span>`:''}${esc(phenName(b.obs))}</span><br>${carrierPills(i)}</span></button>`).join('')}</div>`:`<div class="empty">Noch keine Tiere. Lege deine erste Henne oder deinen ersten Hahn an.<br><br><button class="btn alt" data-a="loaddemo">Beispielstall zum Ausprobieren laden</button></div>`}`;
+}
+function vBroods(){
+ const all=Object.entries(S.broods).sort((a,b)=>(b[1].date||'').localeCompare(a[1].date||''));const {flags}=model().full;
+ return `<div class="bar"><h2>Bruten</h2><button class="btn" data-a="newbrood">+ Brut</button></div>
+ <p class="note">Jede erfasste Brut ist ein Lernbeispiel: Aus den Küken-Farben (und später der Eierfarbe der Töchter) schließt die App auf verdeckte Anlagen der Eltern.</p>
+ ${all.length?`<div class="list">${all.map(([i,r])=>{const n=(r.chicks||[]).reduce((t,x)=>t+(x.n|0),0);return `<button class="item" data-a="brood" data-id="${esc(i)}"><span style="flex:1"><b>${esc(bname(r.hen))} × ${esc(bname(r.cock))}</b> <span class="note">${esc(r.date||'')}</span><br>
+  <span class="note">${r.eggs?esc(r.eggs)+' Eier · ':''}${r.hatched?esc(r.hatched)+' geschlüpft · ':''}${n} Küken erfasst</span><br>
+  ${(r.chicks||[]).map(x=>`<span class="pill">${x.n|0}× ${x.sex=='f'?'♀':x.sex=='m'?'♂':'?'} ${esc(phenName(x.obs))}${x.sex=='f'&&eggOf(x.obs||{})!='?'?' · '+esc(EGG.find(e=>e[0]==eggOf(x.obs))[1]):''}</span>`).join('')}
+  ${flags[i]?`<br><span class="pill warn">Passt nicht zu den Eltern bei: ${esc(flags[i].join(', '))} – Erfassung oder Vater prüfen</span>`:''}</span></button>`}).join('')}</div>`:`<div class="empty">Noch keine Bruten erfasst.</div>`}`;
+}
+function vLearn(){
+ const {full,base}=model();const rows=[];
+ for(const [i,b] of Object.entries(S.birds)){if(!full.post[i])continue;for(const L of LOCI){const a=hidP(L,base.post[i][L.id],b.sex),c=hidP(L,full.post[i][L.id],b.sex);
+  const ta=Object.entries(base.post[i][L.id]).sort((x,y)=>y[1]-x[1])[0],tc=Object.entries(full.post[i][L.id]).sort((x,y)=>y[1]-x[1])[0];
+  if(Math.abs(c-a)>=.1)rows.push({d:Math.abs(c-a),h:`<b>${esc(bname(i))}</b> · ${esc(L.n)}-Träger: ${pct(a)} → <b>${pct(c)}</b>`});
+  else if(tc[0]!=ta[0]||Math.abs(tc[1]-ta[1])>=.15)rows.push({d:Math.abs(tc[1]-ta[1]),h:`<b>${esc(bname(i))}</b> · ${esc(L.n)}: wahrscheinlich ${esc(gTxt(tc[0]))} (${pct(tc[1])}, vorher ${pct(base.post[i][L.id][tc[0]])})`})}}
+ rows.sort((a,b)=>b.d-a.d);const fl=Object.entries(full.flags);
+ return `<div class="bar"><h2>Gelernt aus deinen Bruten</h2></div>
+ <p class="note">Vergleich: Was man nur vom Aussehen der Tiere wüsste – und was die App durch Bruten und Abstammung zusätzlich erkannt hat.</p>
+ ${fl.length?`<div class="card" style="margin-bottom:12px;border-color:var(--warn)"><b>Unstimmigkeiten</b><br>${fl.map(([r,l])=>`<span class="note">Brut ${esc(bname(S.broods[r].hen))} × ${esc(bname(S.broods[r].cock))} (${esc(S.broods[r].date||'')}): passt nicht bei ${esc(l.join(', '))}.</span>`).join('<br>')}</div>`:''}
+ ${rows.length?`<div class="list">${rows.slice(0,40).map(r=>`<div class="item" style="display:block">${r.h}</div>`).join('')}</div>`:`<div class="empty">Noch nichts Neues gelernt. Erfasse Bruten mit ihren Küken – dann erscheinen hier die Erkenntnisse.</div>`}`;
+}
+function vGen(){
+ return `<div class="bar"><h2>Genetik in der App</h2></div>
+ <div class="list">${LOCI.map(L=>`<div class="item" style="display:block"><b>${esc(L.n)}</b> <span class="note">${esc(L.info)}</span><br>${L.ob.map(o=>`<span class="pill">${esc(o[1])}</span>`).join('')}</div>`).join('')}</div>
+ <h3 style="font-size:22px;margin:22px 0 8px">So lernt die App</h3>
+ <p>Jedes Tier startet mit einer Annahme aus seinem Aussehen (bei unbekannter Herkunft: etwa jede 4. Anlage ist eine Mutation). Danach rechnet die App jede Brut als Beweisstück: Ein Lavender-Küken aus zwei normal gefärbten Eltern heißt, beide tragen Lavender verdeckt. Eine Celadon-Tochter beweist, dass auch der Vater Celadon vererbt – was man beim Hahn sonst nie sieht. Bei Küken mit eingetragenen Eltern fließt der Stammbaum in beide Richtungen ein.</p>
+ <p>Geschlechtsgebundene Gene (Braun-Reihe, Albino-Reihe) liegen auf dem Z-Chromosom: Hennen haben nur eine Kopie und zeigen sie immer, Hähne können sie verdeckt tragen. Ein Roux-Hahn × Pharao-Henne ergibt Roux-Töchter und Pharao-Söhne (Farbsexing).</p>
+ <p class="note">Vereinfachungen: Fawn wird wie im Hobby als lebensfähig reinerbig gerechnet (die „Yellow“-Variante der Forschung ist reinerbig tödlich). Tuxedo zeigt sich bei mischerbigen Dotted-White-Tieren nur etwa jedes zweite Mal sichtbar. Weiß und Albino verdecken andere Farben. Es wird mit 2 % Erfassungsfehlern gerechnet, damit ein Vertipper nicht alles umwirft.</p>`;
+}
+
+/* ---------- Formulare ---------- */
+const ov=document.getElementById('ov'),dlg=document.getElementById('dlg');
+const close=()=>{ov.classList.remove('on');dlg.innerHTML=''};
+function phenoEd(p,o,sex){o=o||{};const pre=presetOf(o);
+ return `<div class="f"><label for="${p}pre">Farbschlag</label><select id="${p}pre" data-pre="${p}">${PRE.map(([k,n])=>`<option value="${k}"${k==pre?' selected':''}>${n}</option>`).join('')}<option value="custom"${pre=='custom'?' selected':''}>Eigene Kombination (Details)</option></select></div>
+ <details><summary>Details je Gen</summary><div class="grid2">${PL.map(L=>`<div><label for="${p}_${L.id}">${esc(L.n)}</label><select id="${p}_${L.id}"><option value="?">unbekannt</option>${L.ob.map(([k,n])=>`<option value="${k}"${o[L.id]==k?' selected':''}>${n}</option>`).join('')}</select></div>`).join('')}</div></details>
+ <div class="f" data-eggwrap="${p}" ${sex=='m'?'hidden':''}><label for="${p}egg">Eierfarbe (nur Hennen)</label><select id="${p}egg">${EGG.map(([k,n])=>`<option value="${k}"${eggOf(o)==k?' selected':''}>${n}</option>`).join('')}</select></div>`}
+function readPheno(p,sex){const o={};for(const L of PL){const v=document.getElementById(p+'_'+L.id).value;o[L.id]=v}
+ const e=document.getElementById(p+'egg').value;const m=EGG.find(x=>x[0]==e)[2];if(sex!='m'){o.CE=m.CE;o.WE=m.WE}else{o.CE='?';o.WE='?'}return o}
+dlg.addEventListener('change',e=>{const p=e.target.dataset.pre;if(p){const v=PRE.find(x=>x[0]==e.target.value);if(v)for(const L of PL)document.getElementById(p+'_'+L.id).value=v[2][L.id]||'?'}
+ else if(/_(Y|E|S|Si|LV|FE|BR|AL)$/.test(e.target.id)){const p=e.target.id.replace(/_\w+$/,'');const o={};PL.forEach(L=>o[L.id]=document.getElementById(p+'_'+L.id).value);document.getElementById(p+'pre').value=presetOf(o)}
+ if(e.target.dataset.sexfor){const w=dlg.querySelector(`[data-eggwrap="${e.target.dataset.sexfor}"]`);if(w)w.hidden=e.target.value=='m'}});
+
+function birdForm(id){const b=id?S.birds[id]:{sex:'f',obs:WT};const opts=(s,v)=>`<option value="">— unbekannt —</option>`+sorted(s).filter(([i])=>i!=id).map(([i,x])=>`<option value="${esc(i)}"${i==v?' selected':''}>${esc(x.name||x.ring)}</option>`).join('');
+ let gen='';if(id&&model().full.post[id]){const {post}=model().full;gen=`<details open><summary>Gelernte Genetik</summary><table class="gt">${LOCI.map(L=>`<tr><td>${esc(L.n)}</td><td>${distTxt(post[id][L.id])}</td></tr>`).join('')}</table><p class="note">Schreibweise: + = Wildtyp, –  = Henne hat nur ein Z-Chromosom.</p></details>`}
+ dlg.innerHTML=`<h3>${id?'Tier bearbeiten':'Neues Tier'}</h3>${gen}
+ <div class="grid2"><div class="f"><label for="bn">Name</label><input id="bn" value="${esc(b.name)}"></div><div class="f"><label for="br">Ring / Nr.</label><input id="br" value="${esc(b.ring)}"></div>
+ <div class="f"><label for="bs">Geschlecht</label><select id="bs" data-sexfor="b"><option value="f"${b.sex=='f'?' selected':''}>Henne</option><option value="m"${b.sex=='m'?' selected':''}>Hahn</option></select></div>
+ <div class="f"><label for="bh">Schlupf</label><input id="bh" type="date" value="${esc(b.hatched)}"></div>
+ <div class="f"><label for="bm">Mutter</label><select id="bm">${opts('f',b.mother)}</select></div><div class="f"><label for="bf">Vater</label><select id="bf">${opts('m',b.father)}</select></div></div>
+ ${phenoEd('b',b.obs,b.sex)}
+ <div class="f"><label for="bt">Notiz</label><textarea id="bt" rows="2">${esc(b.note)}</textarea></div>
+ <div class="acts">${id?`<button class="btn del" data-a="delbird" data-id="${esc(id)}">Löschen</button>`:''}<button class="btn alt" data-a="close">Abbrechen</button><button class="btn" data-a="savebird" data-id="${esc(id||'')}">Speichern</button></div>`;ov.classList.add('on')}
+function grpHtml(k,x){return `<div class="grp" data-g="${k}"><div class="grid2"><div><label for="g${k}n">Anzahl</label><input id="g${k}n" type="number" min="1" inputmode="numeric" value="${x.n||1}"></div>
+ <div><label for="g${k}s">Geschlecht</label><select id="g${k}s" data-sexfor="g${k}"><option value="?"${x.sex=='?'?' selected':''}>noch unbekannt</option><option value="f"${x.sex=='f'?' selected':''}>Henne</option><option value="m"${x.sex=='m'?' selected':''}>Hahn</option></select></div></div>
+ ${phenoEd('g'+k,x.obs||WT,x.sex=='f'?'f':'m')}<div class="acts" style="margin-top:4px"><button class="btn del" data-a="rmgrp" data-k="${k}" style="min-height:36px;padding:4px 10px">Gruppe entfernen</button></div></div>`}
+let gk=0;
+function broodForm(id){const r=id?S.broods[id]:{date:today(),chicks:[]};const o=(s,v)=>sorted(s).map(([i,x])=>`<option value="${esc(i)}"${i==v?' selected':''}>${esc(x.name||x.ring)} – ${esc(phenName(x.obs))}</option>`).join('');
+ dlg.innerHTML=`<h3>${id?'Brut bearbeiten':'Neue Brut'}</h3>
+ <div class="grid2"><div class="f"><label for="rh">Henne</label><select id="rh">${o('f',r.hen)}</select></div><div class="f"><label for="rc">Hahn</label><select id="rc">${o('m',r.cock)}</select></div>
+ <div class="f"><label for="rd">Datum Einlage</label><input id="rd" type="date" value="${esc(r.date)}"></div><div class="f"><label for="re">Eier eingelegt</label><input id="re" type="number" min="0" inputmode="numeric" value="${esc(r.eggs)}"></div>
+ <div class="f"><label for="rs">Geschlüpft</label><input id="rs" type="number" min="0" inputmode="numeric" value="${esc(r.hatched)}"></div></div>
+ <h3 style="font-size:19px;margin:10px 0 6px">Küken nach Farbe</h3><p class="note" style="margin-top:0">Gleich aussehende Küken als Gruppe erfassen. Geschlecht und Eierfarbe der Töchter kannst du später nachtragen – die App lernt dann weiter.</p>
+ <div id="grps">${(r.chicks||[]).map(x=>grpHtml(gk++,x)).join('')}</div><button class="btn alt" data-a="addgrp">+ Küken-Gruppe</button>
+ <div class="f" style="margin-top:12px"><label for="rt">Notiz</label><textarea id="rt" rows="2">${esc(r.note)}</textarea></div>
+ <div class="acts">${id?`<button class="btn del" data-a="delbrood" data-id="${esc(id)}">Löschen</button>`:''}<button class="btn alt" data-a="close">Abbrechen</button><button class="btn" data-a="savebrood" data-id="${esc(id||'')}">Speichern</button></div>`;ov.classList.add('on')}
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+let armed='';
+function backupForm(){dlg.innerHTML=`<h3>Sicherung</h3><p class="note">Deine Daten liegen nur auf diesem Gerät. Kopiere den Text und bewahre ihn auf (z. B. als Notiz oder Mail an dich) – so kannst du den Bestand auf ein neues Handy übertragen.</p>
+ <label for="bkout">Aktueller Bestand</label><textarea id="bkout" rows="5" readonly>${esc(JSON.stringify(S))}</textarea><p class="note"></p><button class="btn" data-a="copybk">Kopieren</button>
+ <label for="bkin" style="margin-top:18px">Sicherung einspielen</label><textarea id="bkin" rows="4" placeholder="Gesicherten Text hier einfügen"></textarea><p class="note" id="bkmsg"></p>
+ <div class="acts"><button class="btn alt" data-a="close">Schließen</button><button class="btn del" data-a="importbk">Einspielen (ersetzt Bestand)</button></div>`;ov.classList.add('on')}
+const DP={Y:'wt',E:'wt',S:'wt',Si:'wt',LV:'wt',FE:'wt',BR:'wt',AL:'wt'};
+const DEMO=()=>[['birds','demo-h1',{name:'Hella',ring:'A01',sex:'f',demo:true,obs:{...DP,CE:'no',WE:'no'},note:'Beispieltier'}],
+ ['birds','demo-h2',{name:'Ida',ring:'A02',sex:'f',demo:true,obs:{...DP,Y:'it',CE:'bl',WE:'no'},note:'Beispieltier'}],
+ ['birds','demo-c1',{name:'Bruno',ring:'B01',sex:'m',demo:true,obs:{...DP,CE:'?',WE:'?'},note:'Beispieltier'}],
+ ['birds','demo-c2',{name:'Theo',ring:'B02',sex:'m',demo:true,obs:{...DP,E:'ti',CE:'?',WE:'?'},note:'Beispieltier'}],
+ ['broods','demo-b1',{hen:'demo-h1',cock:'demo-c1',date:'2026-09-12',eggs:'14',hatched:'12',demo:true,note:'Beispielbrut',chicks:[{n:2,sex:'f',obs:{...DP,CE:'bl',WE:'no'}},{n:3,sex:'f',obs:{...DP,CE:'no',WE:'no'}},{n:5,sex:'m',obs:{...DP,CE:'?',WE:'?'}},{n:2,sex:'?',obs:{...DP,LV:'lv',CE:'?',WE:'?'}}]}],
+ ['broods','demo-b2',{hen:'demo-h2',cock:'demo-c2',date:'2026-10-20',eggs:'12',hatched:'10',demo:true,note:'Beispielbrut',chicks:[{n:3,sex:'m',obs:{...DP,Y:'it',E:'ro',CE:'?',WE:'?'}},{n:2,sex:'m',obs:{...DP,E:'ro',CE:'?',WE:'?'}},{n:4,sex:'f',obs:{...DP,Y:'it',E:'ro',CE:'?',WE:'?'}},{n:1,sex:'f',obs:{...DP,E:'ro',BR:'rx',CE:'?',WE:'?'}}]}]];
+window.appBack=()=>{if(ov.classList.contains('on')){close();return true}if(view!='planer'){location.hash='planer';return true}return false};
+if('serviceWorker' in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t){if(e.target===ov)close();return}const a=t.dataset.a,id=t.dataset.id;
+ if(a=='newbird')birdForm('');else if(a=='bird')birdForm(id);else if(a=='newbrood'){if(!sorted('f').length||!sorted('m').length){toast('Für eine Brut brauchst du mindestens eine Henne und einen Hahn im Bestand.');return}broodForm('')}else if(a=='brood')broodForm(id);else if(a=='close')close();
+ else if(a=='addgrp'){document.getElementById('grps').insertAdjacentHTML('beforeend',grpHtml(gk++,{n:1,sex:'?',obs:WT}))}
+ else if(a=='rmgrp')t.closest('.grp').remove();
+ else if(a=='savebird'){const sex=document.getElementById('bs').value;const d={name:document.getElementById('bn').value.trim(),ring:document.getElementById('br').value.trim(),sex,hatched:document.getElementById('bh').value,mother:document.getElementById('bm').value,father:document.getElementById('bf').value,obs:readPheno('b',sex),note:document.getElementById('bt').value};
+  if(id&&S.birds[id]&&S.birds[id].demo)d.demo=true;if(!d.name&&!d.ring){document.getElementById('bn').focus();return}put('birds',id||rid(),d);close()}
+ else if(a=='savebrood'){const ch=[...dlg.querySelectorAll('.grp')].map(g=>{const k=g.dataset.g,s=document.getElementById('g'+k+'s').value;return{n:Math.max(1,parseInt(document.getElementById('g'+k+'n').value)||1),sex:s,obs:readPheno('g'+k,s=='f'?'f':'m')}});
+  const d={hen:document.getElementById('rh').value,cock:document.getElementById('rc').value,date:document.getElementById('rd').value,eggs:document.getElementById('re').value,hatched:document.getElementById('rs').value,chicks:ch,note:document.getElementById('rt').value};
+  if(id&&S.broods[id]&&S.broods[id].demo)d.demo=true;put('broods',id||rid(),d);close()}
+ else if(a=='delbird'||a=='delbrood'){if(armed!==id){armed=id;t.textContent='Wirklich löschen?';return}armed='';del(a=='delbird'?'birds':'broods',id);close()}
+ else if(a=='loaddemo'){for(const [c,i,d] of DEMO())put(c,i,d)}
+ else if(a=='backup')backupForm();
+ else if(a=='copybk'){const t=document.getElementById('bkout');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>{t.nextElementSibling.textContent='Kopiert.'},()=>{document.execCommand('copy');t.nextElementSibling.textContent='Kopiert.'})}
+ else if(a=='importbk'){const m=document.getElementById('bkmsg');try{const d=JSON.parse(document.getElementById('bkin').value);if(!d||typeof d.birds!='object'||typeof d.broods!='object')throw 0;
+  if(armed!=='imp'){armed='imp';t.textContent='Bestand wirklich ersetzen?';return}armed='';
+  for(const c of ['birds','broods'])for(const i of Object.keys(S[c]))if(!(i in d[c]))del(c,i);
+  for(const c of ['birds','broods'])for(const [i,x] of Object.entries(d[c]))put(c,i,x);close()}catch(e){m.textContent='Das ist keine gültige Wachtelstall-Sicherung.'}}
+ else if(a=='nodemo'){if(armed!=='demo'){armed='demo';t.textContent='Wirklich alle Beispiele löschen?';return}armed='';for(const c of ['birds','broods'])for(const [i,x] of Object.entries(S[c]))if(x.demo)del(c,i)}
+});
+document.addEventListener('change',e=>{if(e.target.id=='ph'){selH=e.target.value;render()}if(e.target.id=='pc'){selC=e.target.value;render()}});
+addEventListener('keydown',e=>{if(e.key=='Escape'&&ov.classList.contains('on'))close()});
+
+const H=window.claude&&window.claude.hot;
+if(H){H.snapshot(()=>({h:selH,c:selC}));H.ready(d=>{if(d){selH=d.h||'';selC=d.c||''}render()})}else render();
 }
 </script>
 </body>
