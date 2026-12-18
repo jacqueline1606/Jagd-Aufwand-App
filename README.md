@@ -8,22 +8,22 @@ Zuchtplaner für Japanische Wachteln (Coturnix): Bestand mit Farbschlägen und E
 - **Gelernt:** Was die App aus Bruten und Abstammung über die Genetik der Tiere herausgefunden hat, plus Hinweise auf Bruten, die nicht zu den Eltern passen.
 - **Sicherung:** Bestand als Text kopieren und auf einem anderen Gerät wieder einspielen.
 
-## Genetik
+## Farbschläge & Genetik
+
+Die App nutzt die üblichen deutschen Farbschlagnamen und setzt sie aus den Genen zusammen:
 
 | Gen | Erbgang | Farbschläge |
 |---|---|---|
-| Y-Locus | Fawn unvollständig dominant; Gelb dominant, reinerbig tödlich | Goldsprenkel (1× Fawn), Gold (2× Fawn), Gelb/Hellgelb |
-| E-Locus | Tenebrosus unvollständig dominant; Sparkley dominant | Tenebrosus-Spalter, Tenebrosus, Sparkley |
-| Schecken/Weiß | 1× Schecke, 2× Weiß | Tenebrosus-, Schwarz-, Rot-, Wildfarben-Schecken, Weiß |
-| Schwarz | dominant | Schwarz |
-| Verdünnung | dominant | Silber (auf Wildfarben), Blau (auf Tenebrosus) |
-| Fee | dominant, 1×/2× unterscheidbar | Falbfee, Perlfee (auf Goldsprenkel), Graufee (auf Tenebrosus) |
+| Goldsprenkel/Gold/Gelb | Goldsprenkel 1×, Gold 2× (unvollständig dominant); Gelb dominant, reinerbig tödlich | Goldsprenkel (gelb-wildfarbig), Gold, Gelb/Hellgelb |
+| Tenebrosus/Sparkley/Rotkopf | gleicher Genort; Tenebrosus unvollständig dominant, Sparkley dominant, Rotkopf rezessiv | Tenebrosus-Wild, Tenebrosus, Sparkley, Rotkopf |
+| Schecken/Weiß | 1× Schecke, 2× Weiß | Hell-, Tenebrosus-, Schwarz-, Rot-, Blau-, Graufee-Schecken, Weiß |
+| Schwarz | rezessiv oder dominant – in der App umschaltbar | Schwarz |
+| Verdünnung | dominant | Silber, Hellsilber (2×), Blau, Blau-wildfarbig, Pastell |
+| Fee | dominant | Falbfee (silber-wildfarbig), Perlfee (creme-wildfarbig), Graufee, Rotkopf-Fee |
 | Calico | unvollständig dominant | Calico |
-| Lavender | rezessiv | Lavender |
-| Rot/Braun | geschlechtsgebunden rezessiv | Rot (Roux), Braun |
-| Zimt/Albino | geschlechtsgebunden rezessiv | Zimt, Albino |
-| Celadon | rezessiv | blaue/grüne Eier (nur Hennen sichtbar) |
-| Weißschalig | rezessiv | weiße Eier (nur Hennen sichtbar) |
+| Rot/Braun | geschlechtsgebunden rezessiv | Rot-wildfarbig, Braun-wildfarbig |
+| Zimt | geschlechtsgebunden rezessiv | Zimt |
+| Celadon / weiße Eier | rezessiv, nur an Eiern der Hennen sichtbar | Blau-/Grünleger, Weißleger |
 
 Farbschlag-Namen werden aus den Genen zusammengesetzt (z. B. Graufee = Tenebrosus + Fee). Wo Quellen sich widersprechen, sind Annahmen im Reiter „Genetik“ der App beschrieben.
 
