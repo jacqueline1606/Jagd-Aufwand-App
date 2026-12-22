@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="stall">#3A2919</color>
+    <color name="tag">#FFD21F</color>
     <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
-        <item name="android:statusBarColor">@color/stall</item>
-        <item name="android:navigationBarColor">@color/stall</item>
-        <item name="android:windowBackground">@color/stall</item>
+        <item name="android:statusBarColor">@color/tag</item>
+        <item name="android:navigationBarColor">#17160F</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowBackground">@color/tag</item>
     </style>
 </resources>

@@ -1,10 +1,10 @@
 {
-  "name": "Wachtelstall – Wachtelgenetik & Zucht",
-  "short_name": "Wachtelstall",
+  "name": "Einkaufszettel",
+  "short_name": "Einkaufszettel",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#3a2919",
-  "theme_color": "#3a2919",
+  "background_color": "#ffd21f",
+  "theme_color": "#ffd21f",
   "lang": "de",
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },

@@ -2,8 +2,8 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <!-- Wachtelei, gefleckt, mit Celadon-Ei dahinter -->
-    <path android:fillColor="#9FD6C9" android:pathData="M64,36 C74,36 80,50 80,60 C80,70 73,76 64,76 C55,76 48,70 48,60 C48,50 54,36 64,36 Z" />
-    <path android:fillColor="#E9D6BB" android:pathData="M48,30 C59,30 66,46 66,57 C66,69 58,78 48,78 C38,78 30,69 30,57 C30,46 37,30 48,30 Z" />
-    <path android:fillColor="#4A3424" android:pathData="M41,44 a4,4 0 1,1 8,0 a4,4 0 1,1 -8,0 Z M52,40 a2.5,2.5 0 1,1 5,0 a2.5,2.5 0 1,1 -5,0 Z M53,60 a5,5 0 1,1 10,0 a5,5 0 1,1 -10,0 Z M38,66 a3.5,3.5 0 1,1 7,0 a3.5,3.5 0 1,1 -7,0 Z M35,54 a2,2 0 1,1 4,0 a2,2 0 1,1 -4,0 Z M47,72 a2.5,2.5 0 1,1 5,0 a2.5,2.5 0 1,1 -5,0 Z" />
+    <!-- Kassenzettel mit abgehaktem Artikel -->
+    <path android:fillColor="#FFFFFF" android:pathData="M34,28 H74 V80 L69,76 L64,80 L59,76 L54,80 L49,76 L44,80 L39,76 L34,80 Z" />
+    <path android:strokeColor="#D9200F" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M40,41 L44,45 L51,36" />
+    <path android:strokeColor="#1B1A14" android:strokeWidth="4.5" android:strokeLineCap="round" android:pathData="M57,42 H68 M41,55 H68 M41,66 H60" />
 </vector>

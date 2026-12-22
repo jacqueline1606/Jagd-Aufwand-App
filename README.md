@@ -1,58 +1,45 @@
-# Wachtelstall – Wachtelgenetik & Zucht
+# Einkaufszettel (V2)
 
-Zuchtplaner für Japanische Wachteln (Coturnix): Bestand mit Farbschlägen und Eierfarben verwalten, Bruten erfassen, Paarungen planen. Die App lernt aus jeder Brut, welche verdeckten Anlagen die Elterntiere tragen.
+Gemeinsamer Einkaufszettel für iPhone und Android: Artikel eintragen, nach Geschäften sortieren, abhaken. Alle Mitglieder sehen Änderungen sofort.
 
-- **Paarung planen:** Henne und Hahn wählen → wahrscheinliche Farben der Töchter und Söhne, Eierfarbe der Töchter, verdeckte Anlagen (Spalter).
-- **Bestand:** Tiere mit Ring, Geschlecht, Schlupf, Eltern, Farbschlag (Vorlage oder je Gen) und Eierfarbe.
-- **Bruten:** Henne × Hahn, Eier, Schlupf, Küken als Farbgruppen. Geschlecht und Eierfarbe der Töchter lassen sich später nachtragen.
-- **Gelernt:** Was die App aus Bruten und Abstammung über die Genetik der Tiere herausgefunden hat, plus Hinweise auf Bruten, die nicht zu den Eltern passen.
-- **Sicherung:** Bestand als Text kopieren und auf einem anderen Gerät wieder einspielen.
-
-## Farbschläge & Genetik
-
-Die App nutzt die üblichen deutschen Farbschlagnamen und setzt sie aus den Genen zusammen:
-
-| Gen | Erbgang | Farbschläge |
-|---|---|---|
-| Goldsprenkel/Gold/Gelb | Goldsprenkel 1×, Gold 2× (unvollständig dominant); Gelb dominant, reinerbig tödlich | Goldsprenkel (gelb-wildfarbig), Gold, Gelb/Hellgelb |
-| Tenebrosus/Sparkley/Rotkopf | gleicher Genort; Tenebrosus unvollständig dominant, Sparkley dominant, Rotkopf rezessiv | Tenebrosus-Wild, Tenebrosus, Sparkley, Rotkopf |
-| Schecken/Weiß | 1× Schecke, 2× Weiß | Hell-, Tenebrosus-, Schwarz-, Rot-, Blau-, Graufee-Schecken, Weiß |
-| Schwarz | rezessiv oder dominant – in der App umschaltbar | Schwarz |
-| Verdünnung | dominant | Silber, Hellsilber (2×), Blau, Blau-wildfarbig, Pastell |
-| Fee | dominant | Falbfee (silber-wildfarbig), Perlfee (creme-wildfarbig), Graufee, Rotkopf-Fee |
-| Calico | unvollständig dominant | Calico |
-| Rot/Braun | geschlechtsgebunden rezessiv | Rot-wildfarbig, Braun-wildfarbig |
-| Zimt | geschlechtsgebunden rezessiv | Zimt |
-| Celadon / weiße Eier | rezessiv, nur an Eiern der Hennen sichtbar | Blau-/Grünleger, Weißleger |
-
-Farbschlag-Namen werden aus den Genen zusammengesetzt (z. B. Graufee = Tenebrosus + Fee). Wo Quellen sich widersprechen, sind Annahmen im Reiter „Genetik“ der App beschrieben.
-
-Das Lernen ist eine Bayes-Rechnung über den Stammbaum (Belief Propagation): Startannahme aus dem Aussehen, dann zählt jedes Küken als Beweis für die Genotypen der Eltern. Die Logik steht in `web/index.html` (Abschnitt „Genetik-Modell“).
-
-## APK herunterladen (Android)
-
-Bei jedem Push auf `main` baut GitHub Actions automatisch eine neue APK:
-
-- **Releases** (rechte Seitenleiste im Repo) → neueste Version → `Wachtelstall-1.0.X.apk`
-- oder **Actions** → „APK bauen“ → letzter Lauf → Artefakt
-
-Auf dem Handy die APK öffnen und „Installation aus unbekannten Quellen“ erlauben. Neue Versionen installieren sich über die alte, die Daten bleiben erhalten.
+- **Anmelden:** mit E-Mail und Passwort (Pflicht). Das Wildvorrat-Konto gilt auch hier.
+- **Teilen:** „Teilen & mehr“ → „Einladungscode erstellen“. Der Code hat 6 Zeichen und gilt 7 Tage.
+- **Geschäfte:** Der Zettel ist nach Geschäften gegliedert, Reihenfolge änderbar. Oben lässt sich auf ein Geschäft filtern. Die App merkt sich, wo ein Artikel zuletzt gekauft wurde.
+- **Abhaken:** Abgehaktes rutscht nach unten und lässt sich gesammelt entfernen (mit „Rückgängig“).
+- **Mehrere Zettel** und **Offline-Betrieb:** Änderungen ohne Empfang werden später übertragen.
 
 ## iPhone (Web-App)
 
-`web/` wird über GitHub Pages veröffentlicht: **https://jacqueline1606.github.io/Jagd-Aufwand-App/**
-In Safari öffnen → Teilen → „Zum Home-Bildschirm“.
+**https://jacqueline1606.github.io/Jagd-Aufwand-App/** in Safari öffnen → Teilen → „Zum Home-Bildschirm“.
 
-> Einmalig nötig: Im Repo unter **Settings → Pages → Source** „**GitHub Actions**“ auswählen, danach den Workflow „Web-App veröffentlichen“ einmal neu starten.
+## Android (APK)
 
-## Daten
+Bei jedem Push auf `main` baut GitHub Actions eine neue APK: **Releases** → neueste Version → `Einkaufszettel-2.0.X.apk`. Auf dem Handy öffnen und „Installation aus unbekannten Quellen“ erlauben. Neue Versionen installieren sich über die alte.
 
-Alle Daten liegen nur auf dem Gerät (localStorage). Für Gerätewechsel: Bestand → „Sicherung“.
+## Firebase
 
-## Hinweis zur Signatur
+Projekt `vorratskammer-5f669` (gemeinsam mit Wildvorrat). Der Einkaufszettel nutzt die Team-Regeln aus Jagdaufwand V1. Meldet die App „Firebase verweigert den Zugriff“, den kompletten Inhalt von `firestore.rules` in der [Firebase-Konsole](https://console.firebase.google.com/project/vorratskammer-5f669/firestore/rules) einfügen und veröffentlichen.
 
-Die APK wird mit einem festen Debug-Schlüssel (`app/debug.keystore`, Passwort `android`) signiert, damit Updates ohne Deinstallation möglich sind. Für den Play Store wäre ein eigener, geheimer Schlüssel nötig.
+```
+teams/{id}               kind:'einkauf', name, owner, members[], memberNames{uid: Name}, created
+teams/{id}/entries/{id}  kind:'store': name, pos, color
+                         kind:'item':  name, qty, store, done, doneAt, doneBy, by, ts
+teamInvites/{CODE}       kind:'einkauf', teamId, teamName, by, expires
+```
+
+## Aufbau
+
+| Pfad | Inhalt |
+|---|---|
+| `web/index.html` | Die App (HTML/JS) |
+| `web/sw.js` | Offline-Zwischenspeicher der Web-App |
+| `web/fb/` | Firebase-SDK, wird beim Build geladen (nicht im Repo) |
+| `app/` | Android-Hülle (WebView) |
+| `.github/workflows/` | APK-Build und Veröffentlichung der Web-App |
+
+Signiert wird mit dem festen Debug-Schlüssel `app/debug.keystore`. Für den Play Store wäre ein eigener, geheimer Schlüssel nötig.
 
 ## Vorgänger
 
-Die frühere Jagdaufwand-App (V1) liegt unverändert im Branch `jagdaufwand-v1`.
+- Jagdaufwand: Branch `jagdaufwand-v1`
+- Wachtelstall: Branch `wachtelstall`

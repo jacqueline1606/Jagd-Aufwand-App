@@ -1,4 +1,4 @@
-package de.wachtelstall.app;
+package de.einkaufszettel.app;
 
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
@@ -17,7 +17,7 @@ import androidx.webkit.WebViewAssetLoader;
  * Zeigt die Web-App aus /web in einem WebView an.
  * Die Seite wird über https://appassets.androidplatform.net geladen, damit
  * Speicher (localStorage) und Zwischenablage wie auf einer echten https-Seite funktionieren.
- * Daten: lokal auf dem Gerät (localStorage).
+ * Daten: Firebase (Firestore), offline zwischengespeichert.
  */
 public class MainActivity extends Activity {
 
@@ -87,7 +87,7 @@ public class MainActivity extends Activity {
         web.onResume();
     }
 
-    /** Zurück-Taste: erst offenes Fenster schließen bzw. zu „Paarung planen“, dann App verlassen. */
+    /** Zurück-Taste: erst offenes Fenster schließen dann App verlassen. */
     @Override
     @SuppressWarnings("deprecation")
     public void onBackPressed() {

@@ -5,15 +5,15 @@ plugins {
 def buildNo = (System.getenv('BUILD_NUMBER') ?: '1').toInteger()
 
 android {
-    namespace 'de.wachtelstall.app'
+    namespace 'de.einkaufszettel.app'
     compileSdk 34
 
     defaultConfig {
-        applicationId 'de.wachtelstall.app'
+        applicationId 'de.einkaufszettel.app'
         minSdk 26
         targetSdk 34
         versionCode buildNo
-        versionName "1.0.${buildNo}"
+        versionName "2.0.${buildNo}"
     }
 
     // Fester Debug-Schlüssel im Repo, damit neue Versionen sich über alte installieren lassen.
