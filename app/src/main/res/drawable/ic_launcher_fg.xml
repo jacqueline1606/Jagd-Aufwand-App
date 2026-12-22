@@ -4,6 +4,6 @@
     android:viewportWidth="108" android:viewportHeight="108">
     <!-- Kassenzettel mit abgehaktem Artikel -->
     <path android:fillColor="#FFFFFF" android:pathData="M34,28 H74 V80 L69,76 L64,80 L59,76 L54,80 L49,76 L44,80 L39,76 L34,80 Z" />
-    <path android:strokeColor="#D9200F" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M40,41 L44,45 L51,36" />
-    <path android:strokeColor="#1B1A14" android:strokeWidth="4.5" android:strokeLineCap="round" android:pathData="M57,42 H68 M41,55 H68 M41,66 H60" />
+    <path android:strokeColor="#8A8A8A" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M40,41 L44,45 L51,36" />
+    <path android:strokeColor="#111111" android:strokeWidth="4.5" android:strokeLineCap="round" android:pathData="M57,42 H68 M41,55 H68 M41,66 H60" />
 </vector>

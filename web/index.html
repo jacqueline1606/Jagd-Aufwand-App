@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ffd21f">
+<meta name="theme-color" content="#ffffff" id="tc">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,59 +14,63 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
-/* Einkaufszettel – gemeinsam einkaufen, nach Geschäften sortiert. Farben: gelbes Preisschild, Angebotsrot. */
-:root{color-scheme:light dark;--tag:#ffd21f;--on:#1b1a14;
---red:light-dark(#d9200f,#ff7361);--bg:light-dark(#fff,#17160f);--ink:light-dark(#1b1a14,#f4f1e4);--mute:light-dark(#67645a,#aaa695);
---line:light-dark(#e4e1d6,#35332a);--soft:light-dark(#f5f3ea,#232118)}
+/* Einkaufszettel – gemeinsam einkaufen. Oberfläche schwarz/weiß/grau, nur der Zettel bringt seine Farbe (--tag) mit. */
+:root{color-scheme:light dark;--tag:#ffd21f;--on:#111;
+--bg:light-dark(#fff,#141414);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#666,#a6a6a6);
+--line:light-dark(#dedede,#363636);--soft:light-dark(#f2f2f2,#222)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 Archivo,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p{margin:0}h1,h2{font-weight:800;line-height:1.08;letter-spacing:-.01em}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+:focus-visible{outline:3px solid var(--mute);outline-offset:2px}
 .wrap{max-width:760px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
 header{background:var(--tag);color:var(--on);position:sticky;top:0;z-index:5;padding-top:env(safe-area-inset-top)}
 header :focus-visible{outline-color:var(--on)}
 .top{display:flex;align-items:center;gap:8px;padding-block:10px 4px}
-.top h1,.top select{flex:1;font-size:24px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.top select{background:none;border:0;min-height:44px;padding:0;color:var(--on)}.top option{color:#1b1a14;background:#fff;font-size:16px}
+.top h1,.top h1:only-child{flex:1;font-size:24px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .top button{border:2px solid var(--on);background:none;border-radius:8px;min-height:44px;padding:0 14px;font-weight:600}
-#st{font-size:14px}
+.st{font-size:14px}
 #add{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:8px;padding-block:8px}
-#add input,#add select{background:#fff;color:#1b1a14;border:0;border-radius:8px;min-height:46px;padding:0 12px;width:100%}
-#add ::placeholder{color:#6b685c}
+#add input,#add select{background:#fff;color:#111;border:0;border-radius:8px;min-height:46px;padding:0 12px;width:100%;color-scheme:light}
+#add ::placeholder{color:#666}
 #add .row{grid-column:1/-1;display:flex;gap:8px}#add .row select{flex:1}
-#add button{background:var(--on);color:#fff;border:0;border-radius:8px;font-weight:600;min-height:46px;padding:0 20px}
+#add button{flex:none;width:54px;background:var(--on);color:var(--tag);border:0;border-radius:8px;min-height:46px;display:grid;place-items:center}
+#add button svg{width:24px;height:24px;stroke:currentColor;stroke-width:3.2;stroke-linecap:round}
+.due{position:relative;flex:none;width:146px;margin:0;font-weight:400;font-size:16px}
+.due input{-webkit-appearance:none;appearance:none;height:46px;text-align:left}
+#add .due.none input:not(:focus){color:transparent}.due.none::after{content:"Fällig";position:absolute;left:12px;top:11px;color:#666;pointer-events:none}.due.none:focus-within::after{content:none}
 #tabs{display:flex;gap:6px;overflow-x:auto;padding-block:4px 12px;scrollbar-width:none}
 #tabs::-webkit-scrollbar{display:none}
 #tabs button{flex:none;border:2px solid var(--on);background:none;border-radius:22px;min-height:44px;padding:0 14px;font-weight:600}
 #tabs button[aria-pressed=true]{background:var(--on);color:var(--tag)}
 #tabs .plus{border-style:dashed}
 main{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
-section h2{display:flex;align-items:baseline;gap:10px;font-size:22px;padding:26px 0 8px;border-bottom:3px solid var(--c)}
+section h2{display:flex;align-items:baseline;gap:10px;font-size:22px;padding:26px 0 8px;border-bottom:3px solid var(--ink)}
 section h2 span{margin-left:auto;font-size:15px;font-weight:500;color:var(--mute);letter-spacing:0}
 ul{list-style:none;margin:0;padding:0}
 .it{display:flex;border-bottom:1px solid var(--line)}
+.nm .d{font-weight:600;color:var(--ink)}.nm .d.late{background:var(--ink);color:var(--bg);border-radius:4px;padding:0 6px}.done .nm .d{all:unset}
 .it .tick{flex:1;display:flex;align-items:center;gap:14px;text-align:left;background:none;border:0;padding:11px 0;min-height:56px}
 .box{flex:none;width:28px;height:28px;border:2.5px solid var(--ink);border-radius:7px;display:grid;place-items:center}
-.box svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;visibility:hidden}
+.box svg{width:20px;height:20px;fill:none;stroke:var(--on);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;visibility:hidden}
 .nm{overflow-wrap:anywhere}.nm b{font-weight:600}.nm i{font-style:normal;color:var(--mute);margin-left:6px}
 .nm small{display:block;color:var(--mute);font-size:14px}
-.done .box{background:#d9200f;border-color:#d9200f}.done .box svg{visibility:visible}
+.done .box{background:var(--tag)}.done .box svg{visibility:visible}
 .done b{text-decoration:line-through;font-weight:400;color:var(--mute)}
 .it .ed{flex:none;background:none;border:0;width:48px;color:var(--mute);font-size:22px;font-weight:800}
 .empty{padding:44px 0;text-align:center;color:var(--mute)}.empty h2{color:var(--ink);font-size:24px;margin-bottom:6px}
 .btn{background:var(--ink);color:var(--bg);border:2px solid var(--ink);border-radius:8px;min-height:48px;padding:0 18px;font-weight:600}
-.btn.sec{background:none;color:var(--ink)}.btn.red{background:none;color:var(--red);border-color:var(--red)}
+.btn.sec{background:none;color:var(--ink)}.btn.red{background:none;color:var(--ink);border-color:var(--line)}
 .btn.full{width:100%}.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .clear{margin-top:26px}
 label{display:block;font-weight:600;font-size:15px;margin:14px 0 5px}
 .f{width:100%;min-height:48px;border:2px solid var(--line);border-radius:8px;background:var(--bg);padding:0 12px}
-.err{color:var(--red);font-weight:500;margin-top:10px;min-height:1.4em}.hint{color:var(--mute);font-size:15px;margin-top:6px}
+.err{font-weight:600;margin-top:10px;min-height:1.4em}.hint{color:var(--mute);font-size:15px;margin-top:6px}
 .link{background:none;border:0;padding:0 4px;min-height:44px;text-decoration:underline;text-underline-offset:3px}
-#gate{min-height:100dvh;background:var(--tag);color:var(--on);display:grid;place-items:center;padding:calc(20px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));color-scheme:light}
+#gate{min-height:100dvh;background:light-dark(#d2d2d2,#0c0c0c);display:grid;place-items:center;padding:calc(20px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom))}
 /* Kassenzettel mit Abrisskante */
-.slip{--bg:#fff;--ink:#1b1a14;--mute:#67645a;--line:#d8d4c6;--red:#d9200f;background:#fff;color:#1b1a14;width:100%;max-width:420px;padding:30px 24px 40px;
+.slip{color-scheme:light;--bg:#fff;--ink:#111;--mute:#666;--line:#d4d4d4;background:#fff;color:#111;width:100%;max-width:420px;padding:30px 24px 40px;
 -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/20px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/20px 100%}
 .slip h1{font-size:36px;margin-bottom:8px}.slip h2{font-size:22px;margin-top:28px;padding-top:22px;border-top:2px dashed var(--line)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{border:2px solid var(--line);background:none;border-radius:22px;min-height:44px;padding:0 14px}
@@ -77,23 +81,39 @@ label{display:block;font-weight:600;font-size:15px;margin:14px 0 5px}
 #sheet h3{font-size:19px;margin:28px 0 4px;padding-top:18px;border-top:1px solid var(--line)}
 .ln{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);min-height:52px}.ln>span{flex:1;overflow-wrap:anywhere}
 .ln button{flex:none;min-width:44px}.in{display:flex;gap:8px;margin-top:10px}.in .f{flex:1}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px}
+.sw button,.sw label{height:46px;border-radius:8px;border:0;background:var(--c);margin:0;position:relative}
+.sw [aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink)}
+.sw label{border:2px dashed var(--mute);display:grid;place-items:center;font-size:24px;cursor:pointer;line-height:1}
+.sw label[aria-pressed=true]{border:0;font-size:0}.sw input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#home header{background:var(--bg);color:var(--ink);border-bottom:3px solid var(--ink)}#home .top{padding-block:12px}#home .top h1{font-size:28px}#home .top button{border-color:var(--ink)}
+#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;padding-block:20px}
+#cards button{background:var(--tag);color:var(--on);border:0;border-radius:12px;text-align:left;padding:18px;min-height:136px;display:flex;flex-direction:column;gap:4px}
+#cards h2{font-size:24px;overflow-wrap:anywhere}#cards p{overflow-wrap:anywhere}#cards .pre{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#cards .ft{margin-top:auto;padding-top:10px;font-weight:600;display:flex;flex-wrap:wrap;gap:2px 14px}
+.seg{display:flex;margin-top:16px;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.seg button{flex:1;min-height:44px;border:0;background:none;font-weight:600}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .code{font-size:40px;font-weight:800;letter-spacing:.14em;text-align:center;padding:16px 0;background:var(--tag);color:var(--on);border-radius:8px;margin-top:12px}
 #toast{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);border-radius:8px;padding:6px 16px;min-height:48px;display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100vw - 32px)}
 #toast button{background:none;border:0;font-weight:800;text-decoration:underline;min-height:44px}
-@media(min-width:620px){#add{grid-template-columns:minmax(0,1fr) 100px minmax(0,300px)}#add .row{grid-column:auto}}
+@media(min-width:620px){#add{grid-template-columns:minmax(0,1fr) 90px minmax(0,370px)}#add .row{grid-column:auto}}
 @media(max-height:480px){header{position:static}}
 </style>
 </head>
 <body>
 <div id="gate"><div class="slip"><h1>Einkaufszettel</h1><p>Wird geladen …</p></div></div>
+<div id="home" hidden>
+<header><div class="wrap"><div class="top"><h1>Einkaufszettel</h1><button data-act="account">Konto</button></div><div class="st" role="status"></div></div></header>
+<main class="wrap"><div id="cards"></div><div class="acts" style="margin:0"><button class="btn" data-act="new">Neuer Zettel</button><button class="btn sec" data-act="joinsheet">Mit Code beitreten</button></div></main>
+</div>
 <div id="app" hidden>
 <header><div class="wrap">
-  <div class="top"><h1 id="title"></h1><select id="lists" aria-label="Einkaufszettel wechseln" hidden></select><button id="menu" data-act="menu">Teilen &amp; mehr</button></div>
-  <div id="st" role="status"></div>
+  <div class="top"><button data-act="home" aria-label="Alle Zettel">←</button><h1 id="title"></h1><button data-act="menu">Menü</button></div>
+  <div class="st" role="status"></div>
   <form id="add" autocomplete="off">
     <input id="aName" aria-label="Artikel" placeholder="Was fehlt?" maxlength="80" list="hist" enterkeyhint="done">
     <input id="aQty" aria-label="Menge" placeholder="Menge" maxlength="20" enterkeyhint="done">
-    <div class="row"><select id="aStore" aria-label="Geschäft"></select><button>Hinzufügen</button></div>
+    <div class="row"><select id="aStore" aria-label="Geschäft"></select><label class="due none"><input type="date" id="aDue" aria-label="Fällig am"></label><button aria-label="Hinzufügen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button></div>
   </form><datalist id="hist"></datalist>
   <div id="tabs" role="group" aria-label="Nach Geschäft filtern"></div>
 </div></header>
@@ -106,8 +126,8 @@ label{display:block;font-weight:600;font-size:15px;margin:14px 0 5px}
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const uid=()=>{const a=crypto.getRandomValues(new Uint8Array(10));return[...a].map(x=>(x%36).toString(36)).join('')+Date.now().toString(36)};
-const PAL=['#d9200f','#1467c4','#1c8a4b','#8a3fb0','#d97600','#0c8c99','#c42672','#6d6a5e'];
-const PRESET=['REWE','EDEKA','ALDI','Lidl','Kaufland','PENNY','Netto','dm','Rossmann','Bäcker','Metzger','Wochenmarkt','Getränkemarkt','Baumarkt'];
+const THEMES=[['Gelb','#ffd21f'],['Orange','#f28c28'],['Rot','#dd3b2a'],['Rosa','#f093b4'],['Lila','#8a4fbf'],['Blau','#2f6fd6'],['Hellblau','#7cc4ee'],['Türkis','#1f9c97'],['Grün','#3a8f48'],['Hellgrün','#a9d04a'],['Braun','#8a5a3b']];
+const PRESET=['Lebensmittel','Getränke','Drogerie','Bäcker','Metzger','Baumarkt','Wochenmarkt','Apotheke','Gartenmarkt','Tierbedarf','Möbel','Elektronik','Kleidung','Online'],PRE_ON=6;
 const TICK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5 9-12"/></svg>';
 const inApp=location.hostname==='appassets.androidplatform.net';
 
@@ -117,13 +137,27 @@ try{pref=JSON.parse(localStorage.getItem(PK)||'{}')||{}}catch(e){}
 const savePref=()=>{try{localStorage.setItem(PK,JSON.stringify(pref))}catch(e){}};
 
 /* ---------- Zustand ---------- */
-let F=null,FA,FS,me=null,lists=[],listsLoaded=false,listsErr=false,tid=null,docs=[],entriesErr=false,unsub=null,retry=0,filter='all',storeTouched=false;
-const cur=()=>lists.find(t=>t.id===tid);
-const stores=()=>docs.filter(d=>d.kind==='store').sort((a,b)=>(a.pos||0)-(b.pos||0)||String(a.name).localeCompare(b.name,'de'));
-const items=()=>docs.filter(d=>d.kind==='item');
+let F=null,FA,FS,me=null,lists=[],listsLoaded=false,listsErr=false,tid=null,filter='all',storeTouched=false;
+// Je Zettel ein Datenstrom, damit die Übersicht Anzahl, Fälligkeit und Farbe kennt: {docs, err, retry, stop}
+const data={};
+const cur=()=>lists.find(t=>t.id===tid),all=(t=tid)=>data[t]?.docs||[];
+const stores=()=>all().filter(d=>d.kind==='store').sort((a,b)=>(a.pos||0)-(b.pos||0)||String(a.name).localeCompare(b.name,'de'));
+const items=t=>all(t).filter(d=>d.kind==='item');
 const storeOf=(x,ss)=>ss.some(s=>s.id===x.store)?x.store:'';
 const memberName=u=>cur()?.memberNames?.[u]||'';
 const key=s=>s.trim().toLocaleLowerCase('de');
+
+const HEX=/^#[0-9a-f]{6}$/i;
+const colorOf=t=>{const c=all(t).find(d=>d.id==='meta')?.color;return HEX.test(c)?c:THEMES[0][1]};
+const inkOn=c=>{const[r,g,b]=[1,3,5].map(i=>{const v=parseInt(c.slice(i,i+2),16)/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b>.2?'#111111':'#ffffff'};
+const theme=c=>`--tag:${c};--on:${inkOn(c)}`;
+
+/* ---------- Fälligkeit (JJJJ-MM-TT, Ortszeit) ---------- */
+const iso=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dueOf=x=>/^\d{4}-\d\d-\d\d$/.test(x.due)?x.due:'';
+const day=d=>{const[y,m,t]=d.split('-').map(Number),o={weekday:'short',day:'numeric',month:'numeric'};if(y!==new Date().getFullYear())o.year='numeric';return new Date(y,m-1,t).toLocaleDateString('de-DE',o)};
+const dueText=d=>d===iso()?'Heute':d===iso(1)?'Morgen':d<iso()?'Überfällig: '+day(d):day(d);
+const byDue=(a,b)=>(dueOf(a)||'9').localeCompare(dueOf(b)||'9')||(a.ts||0)-(b.ts||0);
 
 /* ---------- Meldungen ---------- */
 let tt;
@@ -156,27 +190,29 @@ function connect(){
   gate('<h1>Einkaufszettel</h1><p>Deine Zettel werden geladen …</p>');
   const slow=setTimeout(()=>{if(!listsLoaded&&!lists.length)gate('<h1>Einkaufszettel</h1><p>Gerade keine Verbindung. Sobald du Empfang hast, geht es weiter.</p>')},10000);
   F.onSnapshot(F.query(F.collection(FS,'teams'),F.where('members','array-contains',me.uid)),{includeMetadataChanges:true},s=>{
-    $('st').textContent=s.metadata.fromCache?'Offline – Änderungen werden später übertragen':'';
+    for(const e of document.querySelectorAll('.st'))e.textContent=s.metadata.fromCache?'Offline – Änderungen werden später übertragen':'';
     lists=s.docs.map(d=>({...d.data(),id:d.id})).filter(t=>t.kind==='einkauf').sort((a,b)=>(a.created||0)-(b.created||0));
     if(!s.metadata.fromCache){listsLoaded=true;clearTimeout(slow)}
-    const want=[tid,pref.tid].find(i=>lists.some(t=>t.id===i))||lists[0]?.id||null;
-    if(want!==tid)select(want);else render();
+    for(const t of lists)if(!data[t.id])subscribe(t.id);
+    for(const id of Object.keys(data))if(!lists.some(t=>t.id===id)){data[id].stop?.();delete data[id]}
+    render();
   },e=>{clearTimeout(slow);listsErr=true;gate(`<h1>Einkaufszettel</h1><p class="err">${e.code==='permission-denied'?'Firebase verweigert den Zugriff. Bitte die Regeln aus firestore.rules in der Firebase-Konsole veröffentlichen.':'Verbindung fehlgeschlagen.'}</p><div class="acts"><button class="btn" data-act="reload">Nochmal versuchen</button><button class="btn sec" data-act="logout">Abmelden</button></div>`)});
 }
-function select(id){
-  tid=id;docs=[];filter='all';retry=0;entriesErr=false;storeTouched=false;if(id){pref.tid=id;savePref()}
-  subscribe();render();
-}
-function subscribe(){
-  if(unsub){unsub();unsub=null}if(!tid)return;const t=tid;
-  unsub=F.onSnapshot(F.collection(FS,'teams',t,'entries'),s=>{if(t!==tid)return;retry=0;entriesErr=false;docs=s.docs.map(d=>({...d.data(),id:d.id}));render()},
+function subscribe(t){
+  const o=data[t]||(data[t]={docs:null,err:false,retry:0});
+  o.stop=F.onSnapshot(F.collection(FS,'teams',t,'entries'),s=>{if(data[t]!==o)return;o.retry=0;o.err=false;o.docs=s.docs.map(d=>({...d.data(),id:d.id}));render()},
     // Ein gerade angelegter Zettel ist auf dem Server evtl. noch nicht da: kurz warten und neu verbinden
-    ()=>{if(t!==tid)return;if(retry++<6)setTimeout(()=>{if(t===tid)subscribe()},700*retry);else{entriesErr=true;render()}});
+    ()=>{if(data[t]!==o)return;if(o.retry++<6)setTimeout(()=>{if(data[t]===o)subscribe(t)},700*o.retry);else{o.err=true;render()}});
 }
+// Startseite = alle Zettel, #z-<id> = ein Zettel. So funktioniert auch „Zurück“.
+const route=()=>location.hash.startsWith('#z-')?location.hash.slice(3):null;
+const go=id=>{location.hash=id?'z-'+id:''};
+addEventListener('hashchange',()=>{closeSheet();render();scrollTo(0,0)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
 
 /* ---------- Anmeldung ---------- */
 let gateHtml='';
-function gate(h){$('app').hidden=true;$('gate').hidden=false;if(h===gateHtml)return;gateHtml=h;$('gate').firstElementChild.innerHTML=h}
+function gate(h){$('app').hidden=$('home').hidden=true;$('tc').content=getComputedStyle($('gate')).backgroundColor;$('gate').hidden=false;if(h===gateHtml)return;gateHtml=h;$('gate').firstElementChild.innerHTML=h}
 const AUTH_ERR={'auth/invalid-credential':'E-Mail oder Passwort stimmt nicht.','auth/wrong-password':'E-Mail oder Passwort stimmt nicht.','auth/user-not-found':'Zu dieser E-Mail gibt es kein Konto.','auth/email-already-in-use':'Für diese E-Mail gibt es schon ein Konto. Bitte anmelden.','auth/weak-password':'Das Passwort braucht mindestens 6 Zeichen.','auth/invalid-email':'Die E-Mail-Adresse ist ungültig.','auth/network-request-failed':'Keine Internetverbindung.','auth/too-many-requests':'Zu viele Versuche. Bitte kurz warten.','auth/operation-not-allowed':'Anmeldung per E-Mail ist in Firebase noch nicht eingeschaltet.'};
 let up=false;
 function loginView(){
@@ -202,16 +238,20 @@ async function doAuth(reset){
 const myName=()=>pref.name||(me.email||'').split('@')[0]||'Ich';
 
 /* ---------- Zettel anlegen und beitreten ---------- */
+const swatches=c=>{const own=!THEMES.some(t=>t[1]===c);return`<div class="sw">${THEMES.map(([n,h])=>`<button type="button" data-act="color" data-c="${h}" style="--c:${h}" aria-label="${n}" aria-pressed="${h===c}"></button>`).join('')}<label title="Eigene Farbe" aria-pressed="${own}" style="--c:${own?c:'none'}">+<input type="color" class="free" aria-label="Eigene Farbe wählen" value="${c}"></label></div>`};
+function pickColor(el,c){if(!HEX.test(c))return;const box=el.closest('.sw'),n=!!el.closest('#nform');box.outerHTML=swatches(c);if(!n)run(F.setDoc(ent('meta'),{kind:'meta',color:c}))}
+document.addEventListener('change',e=>{if(e.target.className==='free')pickColor(e.target,e.target.value);if(e.target.id==='aDue')e.target.parentNode.classList.toggle('none',!e.target.value)});
 const newForm=()=>`<form id="nform"><label for="nName">Name des Zettels</label><input class="f" id="nName" maxlength="40" value="Einkauf" autocomplete="off">
-  <label>Eure Geschäfte</label><div class="chips">${PRESET.map(n=>`<button type="button" data-act="chip" aria-pressed="false">${n}</button>`).join('')}</div><p class="hint">Weitere Geschäfte kannst du jederzeit ergänzen.</p>
+  <label>Farbe</label>${swatches(THEMES[lists.length%THEMES.length][1])}
+  <label>Geschäfte</label><div class="chips">${PRESET.map((n,i)=>`<button type="button" data-act="chip" aria-pressed="${i<PRE_ON}">${n}</button>`).join('')}</div><p class="hint">Antippen zum An- und Abwählen. Weitere Geschäfte kannst du jederzeit ergänzen.</p>
   <p class="err" id="nErr" role="alert"></p><button class="btn full">Zettel anlegen</button></form>`;
 const joinForm=()=>`<form id="jform"><label for="jCode">Einladungscode</label><input class="f" id="jCode" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false"><p class="err" id="jErr" role="alert"></p><button class="btn sec full">Beitreten</button></form>`;
 async function createList(){
   const n=$('nName').value.trim();if(!n)return $('nErr').textContent='Bitte einen Namen eingeben.';
-  const names=[...document.querySelectorAll('#nform .chips [aria-pressed=true]')].map(b=>b.textContent),id=uid();
+  const names=[...document.querySelectorAll('#nform .chips [aria-pressed=true]')].map(b=>b.textContent),id=uid(),color=$('nform').querySelector('.free').value;
   const made=F.setDoc(team(id),{kind:'einkauf',name:n,owner:me.uid,members:[me.uid],memberNames:{[me.uid]:myName()},guests:[],created:Date.now()});
-  pref.tid=id;savePref();closeSheet();tid=null;
-  try{await made;await batch(id,names.map((name,i)=>[uid(),{kind:'store',name,pos:i,color:PAL[i%PAL.length]}]))}catch(e){fail(e)}
+  closeSheet();go(id);
+  try{await made;await batch(id,[['meta',{kind:'meta',color}],...names.map((name,i)=>[uid(),{kind:'store',name,pos:i}])])}catch(e){fail(e)}
 }
 async function join(){
   const err=t=>{const e=$('jErr');if(e)e.textContent=t},c=$('jCode').value.toUpperCase().replace(/[^A-Z0-9]/g,'');
@@ -222,7 +262,7 @@ async function join(){
     const d=s.data();
     if(d.expires.toMillis()<Date.now())return err('Der Code ist abgelaufen. Lass dir einen neuen geben.');
     if(!lists.some(t=>t.id===d.teamId))await F.updateDoc(team(d.teamId),{members:F.arrayUnion(me.uid),['memberNames.'+me.uid]:myName(),lastJoin:c});
-    pref.tid=d.teamId;savePref();closeSheet();if(lists.some(t=>t.id===d.teamId))select(d.teamId);else tid=null;toast('Willkommen bei „'+d.teamName+'“');
+    closeSheet();go(d.teamId);toast('Willkommen bei „'+d.teamName+'“');
   }catch(e){err(e?.code==='permission-denied'?'Beitreten nicht möglich. Der Code ist ungültig oder abgelaufen.':'Keine Verbindung. Bitte später nochmal versuchen.')}
 }
 async function invite(){
@@ -239,20 +279,22 @@ function known(n){const k=key(n);if(!k)return;const x=items().filter(i=>key(i.na
 $('aName').addEventListener('input',()=>{if(storeTouched||filter!=='all')return;const s=known($('aName').value);if(s!==undefined&&(s===''||stores().some(x=>x.id===s)))$('aStore').value=s});
 $('aStore').addEventListener('change',()=>{if($('aStore').value==='+'){$('aStore').value='';return storeSheet()}storeTouched=true;pref.last=$('aStore').value;savePref()});
 $('add').addEventListener('submit',e=>{
-  e.preventDefault();const n=$('aName').value.trim(),q=$('aQty').value.trim(),s=$('aStore').value;$('aName').focus();if(!n||!cur())return;
+  e.preventDefault();const n=$('aName').value.trim(),q=$('aQty').value.trim(),s=$('aStore').value,due=$('aDue').value;$('aName').focus();if(!n||!cur())return;
   const same=items().find(x=>key(x.name)===key(n)&&storeOf(x,stores())===s);
-  if(same&&!same.done&&!q)toast(same.name+' steht schon drauf');
-  else if(same)run(F.updateDoc(ent(same.id),{done:false,qty:q||same.qty||'',by:me.uid,ts:Date.now()}));
-  else run(F.setDoc(ent(uid()),{kind:'item',name:n,qty:q,store:s,done:false,by:me.uid,ts:Date.now()}));
+  if(same&&!same.done&&!q&&!due)toast(same.name+' steht schon drauf');
+  else if(same)run(F.updateDoc(ent(same.id),{done:false,qty:q||same.qty||'',due:due||(same.done?'':dueOf(same)),by:me.uid,ts:Date.now()}));
+  else run(F.setDoc(ent(uid()),{kind:'item',name:n,qty:q,store:s,due,done:false,by:me.uid,ts:Date.now()}));
   const h=hist();delete h[key(n)];h[key(n)]={n,s};const ks=Object.keys(h);if(ks.length>300)delete h[ks[0]];savePref();
-  $('aName').value=$('aQty').value='';storeTouched=false;drawHist();
+  clearAdd();drawHist();
 });
+function clearAdd(){$('aName').value=$('aQty').value=$('aDue').value='';$('aDue').parentNode.classList.add('none');storeTouched=false}
 function drawHist(){$('hist').innerHTML=tid?Object.values(hist()).reverse().slice(0,150).map(h=>`<option value="${esc(h.n)}">`).join(''):''}
 function editSheet(id){
   const x=items().find(i=>i.id===id);if(!x)return;
   openSheet(`<div class="sh"><h2>Artikel ändern</h2><button class="link" data-act="close">Schließen</button></div><form id="eform" data-id="${esc(id)}">
   <label for="eName">Artikel</label><input class="f" id="eName" maxlength="80" value="${esc(x.name)}" autocomplete="off"><label for="eQty">Menge</label><input class="f" id="eQty" maxlength="20" value="${esc(x.qty)}" autocomplete="off">
   <label for="eStore">Geschäft</label><select class="f" id="eStore">${options(storeOf(x,stores()))}</select>
+  <label for="eDue">Fällig am</label><input class="f" type="date" id="eDue" value="${dueOf(x)}"><div class="chips" style="margin-top:8px">${[['Heute',iso()],['Morgen',iso(1)],['In einer Woche',iso(7)],['Kein Datum','']].map(([n,v])=>`<button type="button" data-act="setdue" data-v="${v}">${n}</button>`).join('')}</div>
   <div class="acts"><button class="btn">Speichern</button><button class="btn red" type="button" data-act="del" data-id="${esc(id)}">Löschen</button></div></form>`);
 }
 const options=v=>`<option value="">Egal wo</option>`+stores().map(s=>`<option value="${esc(s.id)}"${s.id===v?' selected':''}>${esc(s.name)}</option>`).join('');
@@ -265,9 +307,15 @@ function storeSheet(){
 }
 function addStore(n){
   n=n.trim();if(!n)return;const ss=stores();if(ss.some(s=>key(s.name)===key(n)))return toast(n+' gibt es schon');
-  const id=uid(),used=ss.map(s=>s.color),d={kind:'store',name:n,pos:(ss.at(-1)?.pos??-1)+1,color:PAL.find(c=>!used.includes(c))||PAL[ss.length%PAL.length]};
-  run(F.setDoc(ent(id),d));docs=[...docs,{...d,id}];
+  const id=uid(),d={kind:'store',name:n,pos:(ss.at(-1)?.pos??-1)+1};
+  run(F.setDoc(ent(id),d));data[tid].docs=[...all(),{...d,id}];
   filter=id;storeTouched=false;closeSheet();render();
+}
+
+function editStore(id){
+  const s=stores().find(x=>x.id===id);if(!s)return;
+  openSheet(`<div class="sh"><h2>Geschäft ändern</h2><button class="link" data-act="menu">Zurück</button></div><form id="gform" data-id="${esc(id)}"><label for="gName">Name</label><input class="f" id="gName" maxlength="30" value="${esc(s.name)}" autocomplete="off">
+  <div class="acts"><button class="btn">Speichern</button><button class="btn red" type="button" data-act="rmstore" data-id="${esc(id)}">Entfernen</button></div><p class="hint">Beim Entfernen bleiben die Artikel auf dem Zettel, unter „Egal wo“.</p></form>`);
 }
 
 /* ---------- Menü ---------- */
@@ -276,26 +324,29 @@ function openSheet(h,k='x'){if($('sheet').hidden)back=document.activeElement;$('
 function closeSheet(){if($('sheet').hidden)return;$('sheet').hidden=true;$('sheetIn').innerHTML='';sheet='';back?.focus?.();back=null}
 $('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
-window.appBack=()=>{if(sheet){closeSheet();return true}return false};
-const storeRows=()=>stores().map((s,i,a)=>`<div class="ln"><span>${esc(s.name)}</span><button class="link" data-act="up" data-id="${esc(s.id)}" aria-label="${esc(s.name)} nach oben"${i?'':' disabled style="opacity:.3"'}>↑</button><button class="link" data-act="down" data-id="${esc(s.id)}" aria-label="${esc(s.name)} nach unten"${i<a.length-1?'':' disabled style="opacity:.3"'}>↓</button><button class="link" data-act="rmstore" data-id="${esc(s.id)}">Entfernen</button></div>`).join('')||'<p class="hint">Noch keine Geschäfte.</p>';
+window.appBack=()=>{if(sheet){closeSheet();return true}if(tid){go(null);return true}return false};
+const storeRows=()=>stores().map((s,i,a)=>`<div class="ln"><span>${esc(s.name)}</span><button class="link" data-act="up" data-id="${esc(s.id)}" aria-label="${esc(s.name)} nach oben"${i?'':' disabled style="opacity:.3"'}>↑</button><button class="link" data-act="down" data-id="${esc(s.id)}" aria-label="${esc(s.name)} nach unten"${i<a.length-1?'':' disabled style="opacity:.3"'}>↓</button><button class="link" data-act="edstore" data-id="${esc(s.id)}" aria-label="${esc(s.name)} ändern">Ändern</button></div>`).join('')||'<p class="hint">Noch keine Geschäfte.</p>';
 const memberRows=()=>{const t=cur();return t.members.map(u=>`<div class="ln"><span>${esc(memberName(u)||'Mitglied')}${u===me.uid?' (du)':''}</span>${t.owner===me.uid&&u!==me.uid?`<button class="link" data-act="rmmember" data-u="${esc(u)}">Entfernen</button>`:''}</div>`).join('')};
 function menuSheet(){
   const t=cur(),own=t.owner===me.uid;
   openSheet(`<div class="sh"><h2>${esc(t.name)}</h2><button class="link" data-act="close">Schließen</button></div>
   <h3>Gemeinsam einkaufen</h3><div id="mMem">${memberRows()}</div><div id="inv"><div class="acts"><button class="btn" data-act="invite">Einladungscode erstellen</button></div></div>
+  <h3>Farbe</h3>${swatches(colorOf(t.id))}
   <h3>Geschäfte</h3><p class="hint">Die Reihenfolge gilt auch für den Zettel.</p><div id="mSto">${storeRows()}</div><div class="acts"><button class="btn sec" data-act="newstore">Geschäft hinzufügen</button></div>
   <h3>Zettel</h3><form class="in" id="rform"><input class="f" id="rName" aria-label="Name des Zettels" maxlength="40" value="${esc(t.name)}" autocomplete="off"><button class="btn sec">Umbenennen</button></form>
-  <div class="acts"><button class="btn sec" data-act="new">Weiterer Zettel</button><button class="btn sec" data-act="joinsheet">Mit Code beitreten</button><button class="btn red" data-act="${own?'dellist':'leave'}">${own?'Zettel löschen':'Zettel verlassen'}</button></div>
-  <h3>Konto</h3><p class="hint">${esc(me.email)}</p><form class="in" id="mform"><input class="f" id="mName" aria-label="Dein Name" maxlength="30" value="${esc(memberName(me.uid))}" autocomplete="name"><button class="btn sec">Name ändern</button></form>
-  <div class="acts"><button class="btn sec" data-act="logout">Abmelden</button></div>`,'menu');
+  <div class="acts"><button class="btn red" data-act="${own?'dellist':'leave'}">${own?'Zettel löschen':'Zettel verlassen'}</button></div>
+`,'menu');
 }
+const accountSheet=()=>openSheet(`<div class="sh"><h2>Konto</h2><button class="link" data-act="close">Schließen</button></div><p class="hint">${esc(me.email)}</p><form id="mform"><label for="mName">Dein Name auf den Zetteln</label><div class="in" style="margin:0"><input class="f" id="mName" maxlength="30" value="${esc(pref.name||lists.map(t=>t.memberNames?.[me.uid]).find(Boolean)||myName())}" autocomplete="name"><button class="btn sec">Speichern</button></div></form>
+  <div class="acts"><button class="btn sec" data-act="logout">Abmelden</button></div>`);
 
 /* ---------- Aktionen ---------- */
 function arm(b,t){if(b.dataset.armed)return true;b.dataset.armed=1;const o=b.textContent;b.textContent=t;setTimeout(()=>{delete b.dataset.armed;b.textContent=o},3500);return false}
 const press=b=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');
 function move(id,d){const s=stores(),i=s.findIndex(x=>x.id===id),j=i+d;if(i<0||j<0||j>=s.length)return;[s[i],s[j]]=[s[j],s[i]];run(batch(tid,s.map((x,p)=>[x.id,{...bare(x),pos:p}])))}
 const ACT={
-  close:closeSheet,menu:menuSheet,invite,newstore:storeSheet,reload:()=>location.reload(),chip:press,
+  close:closeSheet,menu:menuSheet,account:accountSheet,home:()=>go(null),open:b=>go(b.dataset.id),color:b=>pickColor(b,b.dataset.c),setdue:b=>{$('eDue').value=b.dataset.v},edstore:b=>editStore(b.dataset.id),
+  group(b){pref.group=b.dataset.v;savePref();render()},invite,newstore:storeSheet,reload:()=>location.reload(),chip:press,
   mode(){up=!up;loginView()},reset:()=>doAuth(true),preset:b=>addStore(b.textContent),
   new:()=>openSheet(`<div class="sh"><h2>Neuer Zettel</h2><button class="link" data-act="close">Schließen</button></div>${newForm()}`),
   joinsheet:()=>openSheet(`<div class="sh"><h2>Mit Code beitreten</h2><button class="link" data-act="close">Schließen</button></div>${joinForm()}`),
@@ -305,10 +356,10 @@ const ACT={
   del(b){const x=items().find(i=>i.id===b.dataset.id),t=tid;closeSheet();if(!x)return;run(F.deleteDoc(ent(x.id)));toast('Gelöscht',()=>run(F.setDoc(ent(x.id,t),bare(x))))},
   clear(){const ss=stores(),d=items().filter(x=>x.done&&(filter==='all'||storeOf(x,ss)===filter)),t=tid;run(batch(t,d.map(x=>[x.id])));toast(d.length+' Artikel entfernt',()=>run(batch(t,d.map(x=>[x.id,bare(x)]))))},
   up:b=>move(b.dataset.id,-1),down:b=>move(b.dataset.id,1),
-  rmstore(b){if(!arm(b,'Sicher?'))return;const id=b.dataset.id;if(filter===id)filter='all';run(batch(tid,[[id],...items().filter(x=>x.store===id).map(x=>[x.id,{...bare(x),store:''}])]))},
+  rmstore(b){if(!arm(b,'Sicher?'))return;const id=b.dataset.id;if(filter===id)filter='all';closeSheet();run(batch(tid,[[id],...items().filter(x=>x.store===id).map(x=>[x.id,{...bare(x),store:''}])]))},
   rmmember(b){if(!arm(b,'Sicher?'))return;const u=b.dataset.u;run(F.updateDoc(team(),{members:F.arrayRemove(u),['memberNames.'+u]:F.deleteField()}))},
-  leave(b){if(!arm(b,'Wirklich verlassen?'))return;const t=tid;closeSheet();run(F.updateDoc(team(t),{members:F.arrayRemove(me.uid),['memberNames.'+me.uid]:F.deleteField()}))},
-  dellist(b){if(!arm(b,'Für alle löschen?'))return;const t=tid,ids=docs.map(x=>[x.id]);closeSheet();run((async()=>{await batch(t,ids);await F.deleteDoc(team(t))})())},
+  leave(b){if(!arm(b,'Wirklich verlassen?'))return;const t=tid;closeSheet();go(null);run(F.updateDoc(team(t),{members:F.arrayRemove(me.uid),['memberNames.'+me.uid]:F.deleteField()}))},
+  dellist(b){if(!arm(b,'Für alle löschen?'))return;const t=tid,ids=all().map(x=>[x.id]);closeSheet();go(null);run((async()=>{await batch(t,ids);await F.deleteDoc(team(t))})())},
   async copy(b){const t='Komm auf unseren Einkaufszettel „'+cur().name+'“: https://jacqueline1606.github.io/Jagd-Aufwand-App/ – anmelden und Code '+b.dataset.v+' eingeben.';try{await navigator.clipboard.writeText(t);toast('Einladung kopiert')}catch(e){toast('Kopieren geht hier nicht. Bitte Code abschreiben.')}},
   logout(b){if(arm(b,'Wirklich abmelden?'))run(F.signOut(FA))}
 };
@@ -316,40 +367,55 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
 document.addEventListener('submit',e=>{
   e.preventDefault();const id=e.target.id;
   if(id==='lform')doAuth();else if(id==='nform')createList();else if(id==='jform')join();else if(id==='sform')addStore($('sName').value);
-  else if(id==='eform'){const n=$('eName').value.trim();if(!n)return;run(F.updateDoc(ent(e.target.dataset.id),{name:n,qty:$('eQty').value.trim(),store:$('eStore').value}));closeSheet()}
+  else if(id==='eform'){const n=$('eName').value.trim();if(!n)return;run(F.updateDoc(ent(e.target.dataset.id),{name:n,qty:$('eQty').value.trim(),store:$('eStore').value,due:$('eDue').value}));closeSheet()}
+  else if(id==='gform'){const n=$('gName').value.trim();if(!n)return;run(F.updateDoc(ent(e.target.dataset.id),{name:n}));menuSheet()}
   else if(id==='rform'){const n=$('rName').value.trim();if(n){run(F.updateDoc(team(),{name:n,updated:Date.now()}));toast('Umbenannt')}}
-  else if(id==='mform'){const n=$('mName').value.trim();if(n){pref.name=n;savePref();run(F.updateDoc(team(),{['memberNames.'+me.uid]:n,updated:Date.now()}));toast('Name geändert')}}
+  else if(id==='mform'){const n=$('mName').value.trim();if(n){pref.name=n;savePref();for(const t of lists)run(F.updateDoc(team(t.id),{['memberNames.'+me.uid]:n,updated:Date.now()}));closeSheet();toast('Name geändert')}}
 });
-$('lists').addEventListener('change',e=>select(e.target.value));
 
 /* ---------- Ansicht ---------- */
 function put(el,h){if(el._h!==h){el._h=h;el.innerHTML=h;return true}}
-function row(x){
-  const by=x.done?(x.doneBy&&x.doneBy!==me.uid?memberName(x.doneBy)&&'Abgehakt von '+memberName(x.doneBy):''):(x.by!==me.uid&&memberName(x.by)?'Von '+memberName(x.by):'');
-  return`<li class="it${x.done?' done':''}"><button class="tick" role="checkbox" aria-checked="${!!x.done}" data-act="tick" data-id="${esc(x.id)}"><span class="box">${TICK}</span><span class="nm"><b>${esc(x.name)}</b>${x.qty?`<i>${esc(x.qty)}</i>`:''}${by?`<small>${esc(by)}</small>`:''}</span></button><button class="ed" data-act="edit" data-id="${esc(x.id)}" aria-label="${esc(x.name)} ändern">⋯</button></li>`;
+function row(x,where){
+  const by=x.done?(x.doneBy&&x.doneBy!==me.uid?memberName(x.doneBy)&&'Abgehakt von '+memberName(x.doneBy):''):(x.by!==me.uid&&memberName(x.by)?'Von '+memberName(x.by):''),d=dueOf(x),sub=[d&&`<span class="d${!x.done&&d<iso()?' late':''}">${dueText(d)}</span>`,esc(where||''),esc(by)].filter(Boolean).join(' · ');
+  return`<li class="it${x.done?' done':''}"><button class="tick" role="checkbox" aria-checked="${!!x.done}" data-act="tick" data-id="${esc(x.id)}"><span class="box">${TICK}</span><span class="nm"><b>${esc(x.name)}</b>${x.qty?`<i>${esc(x.qty)}</i>`:''}${sub?`<small>${sub}</small>`:''}</span></button><button class="ed" data-act="edit" data-id="${esc(x.id)}" aria-label="${esc(x.name)} ändern">⋯</button></li>`;
+}
+const openN=l=>l.filter(x=>!x.done).length;
+const byState=(a,b)=>!!a.done-!!b.done||(a.done?(b.doneAt||0)-(a.doneAt||0):byDue(a,b));
+function card(t){
+  const o=items(t.id).filter(x=>!x.done).sort(byDue),next=o.find(dueOf),n=t.members.length;
+  return`<button data-act="open" data-id="${esc(t.id)}" style="${theme(colorOf(t.id))}"><h2>${esc(t.name)}</h2><p class="pre">${data[t.id]?.docs?esc(o.slice(0,6).map(x=>x.name).join(', '))||'Nichts offen':'Wird geladen …'}</p><span class="ft"><span>${o.length} offen</span>${next?`<span>${dueText(dueOf(next))}</span>`:''}${n>1?`<span>${n} Personen</span>`:''}</span></button>`;
 }
 function render(){
   if(listsErr||!me)return;
-  if(!cur()){if(listsLoaded)gate(`<h1>Los geht’s</h1><p>Lege euren ersten Zettel an oder tritt mit einem Code bei.</p>${newForm()}<h2>Eingeladen worden?</h2>${joinForm()}<div class="acts"><button class="link" data-act="logout">Abmelden</button></div>`);closeSheet();return}
-  if(!$('gate').hidden){$('gate').hidden=true;gateHtml='';$('gate').firstElementChild.innerHTML=''}$('app').hidden=false;
-  const t=cur(),ss=stores(),all=items();
+  if(!lists.length){if(listsLoaded){tid=null;if(sheet)closeSheet();gate(`<h1>Los geht’s</h1><p>Lege euren ersten Zettel an oder tritt mit einem Code bei.</p>${newForm()}<h2>Eingeladen worden?</h2>${joinForm()}<div class="acts"><button class="link" data-act="logout">Abmelden</button></div>`)}return}
+  if(!$('gate').hidden){$('gate').hidden=true;gateHtml='';$('gate').firstElementChild.innerHTML=''}
+  const want=lists.some(l=>l.id===route())?route():null;
+  if(want!==tid){tid=want;filter='all';clearAdd()}
+  $('home').hidden=!!tid;$('app').hidden=!tid;
+  if(!tid){$('tc').content=getComputedStyle(document.body).backgroundColor;put($('cards'),lists.map(card).join(''));return}
+  const t=cur(),ss=stores(),its=items(),col=colorOf(tid);$('app').style.cssText=theme(col);$('tc').content=col;
   if(filter!=='all'&&filter!==''&&!ss.some(s=>s.id===filter))filter='all';
-  $('title').hidden=lists.length>1;$('title').textContent=t.name;$('lists').hidden=lists.length<2;
-  if(put($('lists'),lists.map(l=>`<option value="${esc(l.id)}">${esc(l.name)}</option>`).join(''))||$('lists').value!==tid)$('lists').value=tid;
-  const groups=[...ss,{id:'',name:'Egal wo',color:'var(--mute)'}].map(s=>({s,l:all.filter(x=>storeOf(x,ss)===s.id)}));
-  const open=l=>l.filter(x=>!x.done).length,n=k=>k?` ${k}`:'';
+  $('title').textContent=t.name;
+  const groups=[...ss,{id:'',name:'Egal wo'}].map(s=>({id:s.id,name:s.name,l:its.filter(x=>storeOf(x,ss)===s.id)}));
   const loose=groups.at(-1).l.length;if(filter===''&&!loose)filter='all';
-  const tab=(id,name,k)=>`<button data-act="filter" data-id="${esc(id)}" aria-pressed="${filter===id}">${esc(name)}${n(k)}</button>`;
+  const tab=(id,name,k)=>`<button data-act="filter" data-id="${esc(id)}" aria-pressed="${filter===id}">${esc(name)}${k?' '+k:''}</button>`;
   const tabs=$('tabs'),sx=tabs.scrollLeft;
-  if(put(tabs,tab('all','Alle',open(all))+groups.filter(g=>g.s.id||loose).map(g=>tab(g.s.id,g.s.name,open(g.l))).join('')+'<button class="plus" data-act="newstore">+ Geschäft</button>')){tabs.scrollLeft=sx;const p=tabs.querySelector('[aria-pressed=true]');if(p&&(p.offsetLeft-tabs.offsetLeft<sx||p.offsetLeft-tabs.offsetLeft+p.offsetWidth>sx+tabs.clientWidth))tabs.scrollLeft=p.offsetLeft-tabs.offsetLeft-20}
+  if(put(tabs,tab('all','Alle',openN(its))+groups.filter(g=>g.id||loose).map(g=>tab(g.id,g.name,openN(g.l))).join('')+'<button class="plus" data-act="newstore">+ Geschäft</button>')){tabs.scrollLeft=sx;const p=tabs.querySelector('[aria-pressed=true]');if(p&&(p.offsetLeft-tabs.offsetLeft<sx||p.offsetLeft-tabs.offsetLeft+p.offsetWidth>sx+tabs.clientWidth))tabs.scrollLeft=p.offsetLeft-tabs.offsetLeft-20}
   const sel=$('aStore'),old=sel.value;put(sel,options()+'<option value="+">+ Neues Geschäft …</option>');
-  const has=v=>v===''||ss.some(s=>s.id===v),want=filter!=='all'&&!storeTouched?filter:storeTouched||$('aName').value?old:pref.last;
-  sel.value=has(want??'')?want??'':'';
-  const show=groups.filter(g=>g.l.length&&(filter==='all'||g.s.id===filter));
-  const sorted=l=>[...l].sort((a,b)=>!!a.done-!!b.done||(a.done?(b.doneAt||0)-(a.doneAt||0):(a.ts||0)-(b.ts||0)));
-  const ticked=show.reduce((a,g)=>a+g.l.length-open(g.l),0);
-  put($('list'),entriesErr?`<div class="empty"><h2>Zettel nicht erreichbar</h2><p>${NOPERM}</p><button class="btn clear" data-act="reload">Nochmal versuchen</button></div>`:
-    show.length?show.map(g=>`<section style="--c:${/^#[0-9a-f]{6}$/i.test(g.s.color)?g.s.color:'var(--mute)'}"><h2>${esc(g.s.name)}<span>${open(g.l)?open(g.l)+' offen':'Alles erledigt'}</span></h2><ul>${sorted(g.l).map(row).join('')}</ul></section>`).join('')+(ticked?`<button class="btn sec full clear" data-act="clear">${ticked} abgehakte entfernen</button>`:'')
+  const has=v=>v===''||ss.some(s=>s.id===v),wish=filter!=='all'&&!storeTouched?filter:storeTouched||$('aName').value?old:pref.last;
+  sel.value=has(wish??'')?wish??'':'';
+  const due=pref.group==='due',shown=groups.filter(g=>filter==='all'||g.id===filter);
+  let show=shown;
+  if(due){
+    // Offenes nach Datum gruppieren, Erledigtes gesammelt ans Ende
+    const m=new Map(),nm=Object.fromEntries(ss.map(s=>[s.id,s.name]));
+    for(const x of shown.flatMap(g=>g.l).sort(byState)){const d=dueOf(x),k=x.done?'Erledigt':!d?'Ohne Datum':d<iso()?'Überfällig':dueText(d);if(!m.has(k))m.set(k,[]);m.get(k).push({...x,where:nm[x.store]})}
+    show=[...m].map(([name,l])=>({name,l}));
+  }
+  show=show.filter(g=>g.l.length);const ticked=show.reduce((a,g)=>a+g.l.length-openN(g.l),0);
+  const seg=`<div class="seg" role="group" aria-label="Zettel ordnen"><button data-act="group" data-v="store" aria-pressed="${!due}">Nach Geschäft</button><button data-act="group" data-v="due" aria-pressed="${due}">Nach Fälligkeit</button></div>`;
+  put($('list'),data[tid].err?`<div class="empty"><h2>Zettel nicht erreichbar</h2><p>${NOPERM}</p><button class="btn clear" data-act="reload">Nochmal versuchen</button></div>`:
+    show.length?seg+show.map(g=>`<section><h2>${esc(g.name)}<span>${openN(g.l)?openN(g.l)+' offen':'Alles erledigt'}</span></h2><ul>${[...g.l].sort(byState).map(x=>row(x,x.where)).join('')}</ul></section>`).join('')+(ticked?`<button class="btn sec full clear" data-act="clear">${ticked} abgehakte entfernen</button>`:'')
     :'<div class="empty"><h2>Nichts auf dem Zettel</h2><p>Oben eintragen, was fehlt.</p></div>');
   if($('hist')._t!==tid){$('hist')._t=tid;drawHist()}
   if(sheet==='menu'){put($('mMem'),memberRows());put($('mSto'),storeRows())}

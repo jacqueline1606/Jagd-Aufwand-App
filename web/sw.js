@@ -1,6 +1,6 @@
 // Offline-Unterstützung: Die App startet auch im Laden ohne Empfang.
 // Seite: zuerst Netz (max. 2,5 s), sonst Zwischenspeicher. Übrige Dateien: Zwischenspeicher, im Hintergrund aktualisiert.
-const CACHE = 'einkaufszettel-v2';
+const CACHE = 'einkaufszettel-v3';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 const OPTIONAL = ['./fb/firebase-app.js', './fb/firebase-auth.js', './fb/firebase-firestore.js'];
 // Nur eigene alte Zwischenspeicher löschen: Auf derselben Adresse laufen weitere Apps (z. B. Wildvorrat).

@@ -3,10 +3,13 @@
 Gemeinsamer Einkaufszettel für iPhone und Android: Artikel eintragen, nach Geschäften sortieren, abhaken. Alle Mitglieder sehen Änderungen sofort.
 
 - **Anmelden:** mit E-Mail und Passwort (Pflicht). Das Wildvorrat-Konto gilt auch hier.
-- **Teilen:** „Teilen & mehr“ → „Einladungscode erstellen“. Der Code hat 6 Zeichen und gilt 7 Tage.
-- **Geschäfte:** Der Zettel ist nach Geschäften gegliedert, Reihenfolge änderbar. Oben lässt sich auf ein Geschäft filtern. Die App merkt sich, wo ein Artikel zuletzt gekauft wurde.
+- **Startseite:** Übersicht aller Zettel mit offenen Artikeln und nächster Fälligkeit. Antippen öffnet den Zettel.
+- **Teilen:** Zettel öffnen → „Menü“ → „Einladungscode erstellen“. Der Code hat 6 Zeichen und gilt 7 Tage.
+- **Farbe:** Jeder Zettel hat eine eigene, frei wählbare Farbe (gilt für alle Mitglieder). Der Rest der App ist schwarz/weiß/grau.
+- **Geschäfte:** Allgemein vorbelegt (Lebensmittel, Drogerie, Baumarkt …), umbenennbar, Reihenfolge änderbar. Oben lässt sich auf ein Geschäft filtern.
+- **Fälligkeit:** Optionales Datum je Artikel. Sortiert wird immer nach Fälligkeit, gegliedert wahlweise nach Geschäft oder nach Datum.
 - **Abhaken:** Abgehaktes rutscht nach unten und lässt sich gesammelt entfernen (mit „Rückgängig“).
-- **Mehrere Zettel** und **Offline-Betrieb:** Änderungen ohne Empfang werden später übertragen.
+- **Offline-Betrieb:** Änderungen ohne Empfang werden später übertragen.
 
 ## iPhone (Web-App)
 
@@ -22,8 +25,9 @@ Projekt `vorratskammer-5f669` (gemeinsam mit Wildvorrat). Der Einkaufszettel nut
 
 ```
 teams/{id}               kind:'einkauf', name, owner, members[], memberNames{uid: Name}, created
-teams/{id}/entries/{id}  kind:'store': name, pos, color
-                         kind:'item':  name, qty, store, done, doneAt, doneBy, by, ts
+teams/{id}/entries/{id}  kind:'store': name, pos
+                         kind:'meta' (ID meta): color
+                         kind:'item':  name, qty, store, due (JJJJ-MM-TT), done, doneAt, doneBy, by, ts
 teamInvites/{CODE}       kind:'einkauf', teamId, teamName, by, expires
 ```
 
