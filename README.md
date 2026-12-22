@@ -3,7 +3,7 @@
 Gemeinsamer Einkaufszettel für iPhone und Android: Artikel eintragen, nach Geschäften sortieren, abhaken. Alle Mitglieder sehen Änderungen sofort.
 
 - **Anmelden:** mit E-Mail und Passwort (Pflicht). Das Wildvorrat-Konto gilt auch hier.
-- **Startseite:** Übersicht aller Zettel mit offenen Artikeln und nächster Fälligkeit. Antippen öffnet den Zettel.
+- **Startseite:** Übersicht aller Zettel mit offenen Artikeln und nächster Fälligkeit. Antippen öffnet den Zettel. Ohne eigenen Namen (gespeichert als `Einkauf`) heißt er nach den Geschäften, für die etwas draufsteht.
 - **Teilen:** Zettel öffnen → „Menü“ → „Einladungscode erstellen“. Der Code hat 6 Zeichen und gilt 7 Tage.
 - **Farbe:** Jeder Zettel hat eine eigene, frei wählbare Farbe (gilt für alle Mitglieder). Der Rest der App ist schwarz/weiß/grau.
 - **Geschäfte:** Allgemein vorbelegt (Lebensmittel, Drogerie, Baumarkt …), umbenennbar, Reihenfolge änderbar. Oben lässt sich auf ein Geschäft filtern.
