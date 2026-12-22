@@ -6,7 +6,7 @@ Gemeinsamer Einkaufszettel für iPhone und Android: Artikel eintragen, nach Gesc
 - **Startseite:** Übersicht aller Zettel mit offenen Artikeln und nächster Fälligkeit. Antippen öffnet den Zettel. Ohne eigenen Namen (gespeichert als `Einkauf`) heißt er nach den Geschäften, für die etwas draufsteht.
 - **Teilen:** Zettel öffnen → „Menü“ → „Einladungscode erstellen“. Der Code hat 6 Zeichen und gilt 7 Tage.
 - **Farbe:** Jeder Zettel hat eine eigene, frei wählbare Farbe (gilt für alle Mitglieder). Der Rest der App ist schwarz/weiß/grau.
-- **Geschäfte:** Allgemein vorbelegt (Lebensmittel, Drogerie, Baumarkt …), umbenennbar, Reihenfolge änderbar. Oben lässt sich auf ein Geschäft filtern.
+- **Geschäfte:** Allgemein vorbelegt (Lebensmittel, Drogerie, Baumarkt …), mit Symbol je Rubrik; bestimmte Läden (REWE, dm …) bekommen ein Zeichen mit Anfangsbuchstaben. Umbenennbar, Reihenfolge änderbar. Oben lässt sich auf ein Geschäft filtern.
 - **Fälligkeit:** Optionales Datum je Artikel. Sortiert wird immer nach Fälligkeit, gegliedert wahlweise nach Geschäft oder nach Datum.
 - **Abhaken:** Abgehaktes rutscht nach unten und lässt sich gesammelt entfernen (mit „Rückgängig“).
 - **Offline-Betrieb:** Änderungen ohne Empfang werden später übertragen.
