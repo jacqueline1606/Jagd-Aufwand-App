@@ -47,6 +47,7 @@ header :focus-visible{outline-color:var(--on)}
 #tabs .plus{border-style:dashed}
 main{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 section h2{display:flex;align-items:center;gap:10px;font-size:22px;padding:26px 0 8px;border-bottom:3px solid var(--ink)}
+section h3{font-size:15px;font-weight:600;color:var(--mute);margin:0;padding:14px 0 2px}
 section h2 span{margin-left:auto;font-size:15px;font-weight:500;color:var(--mute);letter-spacing:0}
 ul{list-style:none;margin:0;padding:0}
 .it{display:flex;border-bottom:1px solid var(--line)}
@@ -154,6 +155,141 @@ const svg=d=>`<i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d=
 function icon(n){const k=String(n).toLocaleLowerCase('de'),c=CATS.find(c=>c[1].test(k));return c?svg(c[2]):`<i class="ic ab" aria-hidden="true">${esc([...String(n).trim()][0]?.toLocaleUpperCase('de')||'?')}</i>`}
 const ANY=svg('M3 12l9-9h8v8l-9 9zM16 7v.5');
 const chips=(l,f)=>`<div class="chips">${l.map(f).join('')}</div>`;
+// Rubriken je Art von Geschäft, in Laufreihenfolge: „Rubrik: Stichwörter“
+const DEPTS={
+Lebensmittel:`Obst & Gemüse: obst gemüse apfel banane birne orange mandarine clementine zitrone limette traube weintraube kiwi mango ananas melone erdbeere himbeere blaubeere heidelbeere beere pfirsich nektarine pflaume kirsche avocado granatapfel tomate gurke paprika salat kopfsalat eisbergsalat feldsalat rucola zwiebel knoblauch kartoffel süßkartoffel möhre karotte brokkoli blumenkohl kohl rotkohl kohlrabi lauch porree sellerie spinat zucchini aubergine kürbis champignon pilz radieschen rettich ingwer spargel fenchel mais bohne rosenkohl kräuter basilikum petersilie schnittlauch koriander dill minze suppengrün rotebete
+Brot & Backwaren: brot toast toastbrot brötchen baguette croissant brezel kuchen toastbrötchen aufbackbrötchen knäckebrot zwieback wrap tortilla fladenbrot burgerbrötchen
+Fleisch & Wurst: fleisch hackfleisch hack rind rindfleisch schwein steak schnitzel kotelett filet gulasch braten rouladen hähnchen huhn hühnchen pute geflügel ente gans lamm wurst würstchen bratwurst wiener salami schinken speck bacon aufschnitt leberwurst mett bockwurst
+Fisch: fisch lachs räucherlachs forelle garnele shrimps hering matjes kabeljau
+Kühltheke: milch hafermilch butter margarine käse frischkäse mozzarella feta gouda emmentaler camembert edamer cheddar gorgonzola halloumi parmesan reibekäse quark joghurt jogurt skyr sahne schmand sauerrahm saure creme cremefraiche buttermilch kefir ei eier pudding tofu hefe blätterteig pizzateig tortellini gnocchi maultaschen hummus
+Tiefkühl: tiefkühl tk eis eiscreme speiseeis tiefkühlpizza pizza pommes fischstäbchen rahmspinat eiswürfel kroketten
+Backen: mehl zucker puderzucker vanillezucker backpulver natron trockenhefe backpapier kakao kuvertüre mandel haselnuss walnuss nüsse rosinen speisestärke stärke streusel marzipan gelatine backmischung grieß paniermehl kokosraspel tortenguss backaroma vanille
+Nudeln, Reis & Konserven: nudel spaghetti pasta penne lasagne lasagneplatten reis linsen kichererbsen kidneybohnen couscous bulgur konserve dose tomatenmark kokosmilch thunfisch erbsen suppe brühe dosentomaten sauerkraut gewürzgurke oliven kartoffelpüree knödel klöße
+Gewürze, Öl & Soßen: salz pfeffer gewürz öl olivenöl rapsöl essig senf ketchup mayo mayonnaise soße sauce pesto curry paprikapulver zimt sojasoße dressing oregano muskat
+Frühstück & Aufstrich: müsli cornflakes haferflocken marmelade konfitüre honig nutella nussnougatcreme erdnussbutter aufstrich
+Süßes & Snacks: schokolade gummibärchen keks chips salzstangen bonbon kaugummi süßigkeiten süßes erdnüsse riegel lebkuchen plätzchen cracker popcorn pralinen lakritz
+Kaffee & Tee: kaffee kaffeebohnen espresso kaffeepads kaffeekapseln tee kaffeefilter
+Getränke: wasser mineralwasser saft apfelsaft orangensaft cola limo limonade bier wein sekt schorle sirup energydrink eistee getränk
+Drogerie & Haushalt: klopapier toilettenpapier küchenrolle taschentücher spülmittel spülmaschinentabs waschmittel weichspüler müllbeutel müllsäcke alufolie frischhaltefolie gefrierbeutel seife duschgel shampoo zahnpasta zahnbürste deo schwamm putzmittel batterien kerzen serviette feuerzeug
+Baby: windel babybrei babynahrung feuchttücher
+Tier: katzenfutter hundefutter katzenstreu leckerli vogelfutter`,
+Getränke:`Wasser: wasser mineralwasser sprudel tafelwasser
+Saft & Schorle: saft schorle nektar smoothie sirup apfelsaft
+Limo & Cola: cola limo limonade fanta sprite spezi eistee energydrink bitterlemon tonic
+Bier: bier pils weizen weißbier radler helles malzbier alt kölsch
+Wein & Sekt: wein rotwein weißwein rosé sekt prosecco champagner glühwein
+Spirituosen: schnaps korn vodka wodka gin rum whisky whiskey likör aperol
+Snacks: chips erdnüsse salzstangen eiswürfel`,
+Drogerie:`Haare: shampoo spülung haarkur haarspray haargel haarfarbe haargummi bürste kamm haarbürste
+Gesicht & Kosmetik: gesichtscreme mascara makeup lippenstift lippenpflege nagellack nagellackentferner wattepads abschminktücher puder parfüm kajal
+Körper & Dusche: duschgel seife deo bodylotion creme handcreme sonnencreme badezusatz körperlotion
+Zähne: zahnpasta zahnbürste zahnseide mundspülung mundwasser
+Rasur: rasierer rasierklingen rasierschaum rasiergel aftershave klingen
+Hygiene & Papier: klopapier toilettenpapier taschentücher küchenrolle tampons binden slipeinlagen wattestäbchen watte feuchttücher kondome
+Gesundheit: vitamine magnesium pflaster nasenspray hustenbonbons aspirin asprin ibuprofen tablette zink fieberthermometer nahrungsergänzung
+Baby: windel babybrei schnuller babynahrung babyöl
+Wäsche & Putzen: waschmittel weichspüler fleckenentferner spülmittel spülmaschinentabs tabs putzmittel reiniger badreiniger glasreiniger entkalker schwamm putzlappen essigreiniger klarspüler
+Haushalt: müllbeutel alufolie frischhaltefolie gefrierbeutel batterien kerzen backpapier staubsaugerbeutel glühbirne
+Lebensmittel & Snacks: müsli tee riegel nüsse gummibärchen schokolade haferflocken reiswaffeln
+Tier: katzenfutter hundefutter katzenstreu leckerli`,
+Bäcker:`Brot: brot toast baguette toastbrot ciabatta
+Brötchen: brötchen semmel laugenstange brezel croissant laugengebäck
+Süße Teilchen: teilchen berliner krapfen schnecke puddingbrezel plunder franzbrötchen muffin donut hörnchen
+Kuchen & Torten: kuchen torte plätzchen stollen strudel
+Herzhaftes: belegt pizza sandwich quiche flammkuchen
+Getränke: kaffee kakao tee`,
+Metzger:`Rind: rind rindfleisch roulade tafelspitz rinderbraten suppenfleisch beinscheibe entrecote rumpsteak steak
+Schwein: schwein schnitzel kotelett schweinebraten nackensteak kassler schweinefilet eisbein krustenbraten
+Geflügel: hähnchen huhn pute ente gans geflügel hähnchenbrust putenschnitzel suppenhuhn
+Wild & Lamm: wild reh hirsch wildschwein hase lamm rehrücken
+Hackfleisch: hack hackfleisch gehacktes mett tatar frikadelle
+Wurst & Aufschnitt: wurst salami schinken aufschnitt leberwurst blutwurst fleischwurst lyoner speck leberkäse mortadella
+Zum Grillen: bratwurst grillfleisch spieße rippchen spareribs grillwurst cevapcici
+Salate & Fertiges: salat kartoffelsalat nudelsalat krautsalat gulasch suppe`,
+Baumarkt:`Schrauben & Eisenwaren: schraube dübel nagel mutter unterlegscheibe haken winkel scharnier kette schloss gewindestange beschlag kabelbinder draht
+Werkzeug: hammer zange säge bohrer bohrmaschine akkuschrauber schraubendreher schraubenzieher schraubenschlüssel wasserwaage zollstock cuttermesser bit schleifpapier sägeblatt werkzeug maßband leiter trennscheibe
+Farben & Tapeten: farbe wandfarbe lack lasur pinsel farbrolle tapete kleister malerkrepp abdeckfolie grundierung spachtel spachtelmasse holzschutz
+Kleber & Dichtstoffe: silikon acryl kleber leim montagekleber bauschaum klebeband panzertape sekundenkleber
+Holz & Platten: holz brett latte dachlatte osb platte spanplatte sperrholz kantholz leiste balken
+Elektro & Licht: lampe glühbirne led kabel steckdose schalter verlängerungskabel mehrfachstecker sicherung batterien leuchtmittel lüsterklemme bewegungsmelder
+Bad & Sanitär: wasserhahn armatur siphon dichtung duschkopf wc abfluss rohr duschschlauch
+Boden & Fliesen: fliese laminat parkett vinyl teppich fugenmasse fliesenkleber fußleiste fuge
+Baustoffe: zement beton mörtel gips sand kies stein ziegel dämmung estrich putz rigips styropor
+Garten: erde blumenerde dünger rinde pinienrinde rindenmulch pflanze gartenschlauch schaufel spaten zaun zaunpfosten grill grillkohle rasensamen streusalz schneeschieber
+Arbeitsschutz: handschuhe arbeitshandschuhe schutzbrille atemmaske gehörschutz helm`,
+Wochenmarkt:`Obst: obst apfel birne banane orange beere erdbeere himbeere kirsche pflaume traube melone zitrone pfirsich quitte
+Gemüse: gemüse tomate gurke paprika salat kartoffel möhre zwiebel kohl kürbis spargel spinat pilz lauch bohne zucchini radieschen knoblauch
+Kräuter & Blumen: kräuter blumen basilikum petersilie schnittlauch strauß tulpe rose
+Eier, Milch & Käse: ei eier käse milch butter quark joghurt
+Fleisch & Wurst: fleisch wurst schinken salami huhn hähnchen
+Fisch: fisch lachs forelle matjes
+Brot: brot brötchen kuchen
+Honig & Feinkost: honig marmelade oliven öl antipasti pesto`,
+Apotheke:`Erkältung: nasenspray hustensaft hustenbonbons halstabletten erkältung erkältungsbad inhalation lutschtabletten salbeibonbons hustenlöser
+Schmerzen & Fieber: aspirin asprin ibuprofen paracetamol schmerztabletten schmerzgel fieberthermometer fiebersaft thomapyrin wärmepflaster
+Magen & Darm: kohletabletten iberogast durchfall sodbrennen abführmittel magentabletten elektrolyte
+Haut & Wunden: pflaster salbe wundsalbe creme desinfektion verband mullbinde kompressen wundspray sonnencreme
+Vitamine: vitamin magnesium zink eisen calcium folsäure vitamintabletten
+Rezept: rezept
+Baby: windel schnuller babynahrung
+Hilfsmittel: maske bandage blutdruckmessgerät augentropfen ohrstöpsel kontaktlinsen spritzen schnelltest`,
+Gartenmarkt:`Pflanzen: pflanze blume strauch baum rose hecke staude tulpe obstbaum weihnachtsbaum weihnachtsstern orchidee geranie stiefmütterchen heckenpflanze lavendel
+Samen & Zwiebeln: samen saatgut blumenzwiebel tulpenzwiebeln rasensamen steckzwiebel saatkartoffeln
+Erde & Rinde: erde blumenerde torf rinde pinienrinde rindenmulch mulch kompost kies hackschnitzel
+Dünger & Schutz: dünger schneckenkorn unkraut unkrautvernichter rasendünger kalk pflanzenschutz
+Töpfe: topf blumentopf blumenkasten übertopf kübel untersetzer
+Geräte: spaten schaufel harke rechen gartenschere astschere schubkarre rasenmäher handschuhe gartenhandschuhe besen
+Bewässerung: gartenschlauch schlauch gießkanne sprinkler regentonne brause
+Zaun & Deko: zaun pfosten draht deko laterne kerzen grill grillkohle
+Tiere: vogelfutter meisenknödel nistkasten hühnerfutter futter`,
+Tierbedarf:`Hund: hund hundefutter hundeleine leine halsband kauknochen hundebett kotbeutel
+Katze: katze katzenfutter katzenstreu streu kratzbaum
+Geflügel & Vögel: huhn hühnerfutter legemehl wachtelfutter vogelfutter körnerfutter körner muschelgrit grit taube küken kükenstarter meisenknödel
+Greifvogel: eintagsküken geschüh falknerhandschuh bell langfessel haube
+Kleintiere: kaninchen kaninchenfutter heu meerschweinchen hamster einstreu stroh
+Fisch & Aquarium: fischfutter aquarium filter
+Pferd: pferd pferdefutter möhre hafer mineralfutter
+Pflege & Gesundheit: zeckenmittel wurmkur bürste shampoo flohmittel`,
+Möbel:`Wohnzimmer: sofa couch sessel couchtisch regal bücherregal
+Schlafzimmer: bett matratze lattenrost kleiderschrank nachttisch kommode
+Küche & Esszimmer: tisch esstisch stuhl geschirr teller tasse glas topf pfanne besteck
+Bad: badregal handtuch duschvorhang spiegel
+Textilien: kissen decke bettwäsche vorhang gardine teppich spannbettlaken
+Licht: lampe glühbirne led stehlampe
+Deko & Aufbewahrung: kerze vase bilderrahmen kiste box korb`,
+Elektronik:`Kabel & Adapter: kabel ladekabel adapter hdmi netzteil ladegerät usbkabel stecker
+Handy & Zubehör: handy handyhülle hülle powerbank schutzfolie smartphone
+Computer: laptop maus tastatur usbstick festplatte drucker druckerpatrone patrone toner monitor speicherkarte
+TV & Audio: fernseher kopfhörer lautsprecher fernbedienung
+Haushaltsgeräte: staubsauger wasserkocher toaster mixer kaffeemaschine waschmaschine kühlschrank föhn
+Batterien & Licht: batterie akku lampe led glühbirne`,
+Kleidung:`Oberteile: tshirt shirt pullover hemd bluse top hoodie strickjacke
+Hosen & Röcke: hose jeans rock kleid shorts leggings
+Jacken: jacke mantel weste regenjacke
+Unterwäsche & Socken: socken unterwäsche unterhose bh strumpfhose schlafanzug
+Schuhe: schuh stiefel gummistiefel sneaker hausschuhe sandalen
+Zubehör: mütze schal handschuhe gürtel tasche hut`};
+const OTHER='Sonstiges';
+const TYPE=[['Lebensmittel',/^(rewe|edeka|aldi|lidl|kaufland|penny|netto|norma|globus|tegut|marktkauf|famila|combi|hit|nahkauf|real)\b/],['Drogerie',/^(dm|rossmann|müller|budni)\b/],['Baumarkt',/^(obi|bauhaus|hornbach|toom|hagebau|hellweg|globus baumarkt|raiffeisen)\b/],['Tierbedarf',/^(fressnapf|futterhaus)\b/],['Gartenmarkt',/^(dehner|pflanzen kölle)\b/],['Möbel',/^(ikea|poco|roller|xxxlutz|höffner)\b/],['Elektronik',/^(media ?markt|saturn|expert|euronics)\b/]];
+// Wortstamm grob vereinheitlichen, damit Einzahl/Mehrzahl und Umlaute zusammenpassen
+const flat=w=>w.replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ß/g,'ss');
+const stem=w=>{w=flat(w);return w.length>4?w.replace(/(en|er|e|n|s)$/,''):w};
+const split=t=>t.toLocaleLowerCase('de').replace(/-/g,'').split(/[^a-zäöüß]+/).filter(Boolean),words=t=>split(t).map(stem);
+const RULES=Object.fromEntries(Object.entries(DEPTS).map(([k,v])=>[k,v.split('\n').map(l=>{const i=l.indexOf(':');return{n:l.slice(0,i),w:words(l.slice(i+1))}})]));
+// Unbekannte Läden, Online und „Egal wo“: alle Rubriken kommen in Frage
+RULES['']=[];for(const l of Object.values(RULES))for(const d of l){const x=RULES[''].find(y=>y.n===d.n);x?x.w=[...x.w,...d.w]:RULES[''].push({...d})}
+function typeOf(name){const k=String(name||'').toLocaleLowerCase('de');const t=TYPE.find(x=>x[1].test(k))?.[0]||CATS.find(c=>c[1].test(k))?.[0]||'';return RULES[t]?t:''}
+// Im Deutschen entscheidet das Wortende: Apfelsaft → Saft, Milchschokolade → Schokolade
+const memo={};
+function guess(name,type){
+  const k=type+'|'+name;if(k in memo)return memo[k];let best=0,out=OTHER;
+  for(const o of split(name)){const w=stem(o),f=flat(o);for(const d of RULES[type])for(const x of d.w){
+    const p=w===x?1000:x.length>2&&(w.endsWith(x)||f.endsWith(x))?500:x.length>3&&w.startsWith(x)?100:x.length>4&&w.includes(x)?10:0;
+    if(p&&p+x.length>best){best=p+x.length;out=d.n}}}
+  return memo[k]=out;
+}
+const storeName=id=>stores().find(s=>s.id===id)?.name||'';
+const deptOf=(x,type)=>x.dept||guess(x.name,type);
 const TICK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5 9-12"/></svg>';
 const inApp=location.hostname==='appassets.androidplatform.net';
 
@@ -320,8 +456,8 @@ $('add').addEventListener('submit',e=>{
   const same=items().find(x=>key(x.name)===key(n)&&storeOf(x,stores())===s);
   if(same&&!same.done&&!q&&!due)toast(same.name+' steht schon drauf');
   else if(same)run(F.updateDoc(ent(same.id),{done:false,qty:q||same.qty||'',due:due||(same.done?'':dueOf(same)),by:me.uid,ts:Date.now()}));
-  else run(F.setDoc(ent(uid()),{kind:'item',name:n,qty:q,store:s,due,done:false,by:me.uid,ts:Date.now()}));
-  const h=hist();delete h[key(n)];h[key(n)]={n,s};const ks=Object.keys(h);if(ks.length>300)delete h[ks[0]];savePref();
+  else run(F.setDoc(ent(uid()),{kind:'item',name:n,qty:q,store:s,due,dept:(o=>o&&o.d&&typeOf(storeName(o.s))===typeOf(storeName(s))?o.d:'')(hist()[key(n)]),done:false,by:me.uid,ts:Date.now()}));
+  const h=hist(),o=h[key(n)];delete h[key(n)];h[key(n)]={n,s,...(o?.d?{d:o.d}:{})};const ks=Object.keys(h);if(ks.length>300)delete h[ks[0]];savePref();
   clearAdd();drawHist();
 });
 function clearAdd(){$('aName').value=$('aQty').value=$('aDue').value='';$('aDue').parentNode.classList.add('none');storeTouched=false}
@@ -331,16 +467,24 @@ function editSheet(id){
   openSheet(`<div class="sh"><h2>Artikel ändern</h2><button class="link" data-act="close">Schließen</button></div><form id="eform" data-id="${esc(id)}">
   <label for="eName">Artikel</label><input class="f" id="eName" maxlength="80" value="${esc(x.name)}" autocomplete="off"><label for="eQty">Menge</label><input class="f" id="eQty" maxlength="20" value="${esc(x.qty)}" autocomplete="off">
   <label for="eStore">Geschäft</label><select class="f" id="eStore">${options(storeOf(x,stores()))}</select>
+  <label for="eDept">Rubrik</label><select class="f" id="eDept"></select><input class="f" id="eOwn" aria-label="Eigene Rubrik" placeholder="Eigene Rubrik" maxlength="30" autocomplete="off" style="margin-top:8px" hidden>
   <label for="eDue">Fällig am</label><input class="f" type="date" id="eDue" value="${dueOf(x)}"><div class="chips" style="margin-top:8px">${[['Heute',iso()],['Morgen',iso(1)],['In einer Woche',iso(7)],['Kein Datum','']].map(([n,v])=>`<button type="button" data-act="setdue" data-v="${v}">${n}</button>`).join('')}</div>
   <div class="acts"><button class="btn">Speichern</button><button class="btn red" type="button" data-act="del" data-id="${esc(id)}">Löschen</button></div></form>`);
+  deptOptions(x.dept||'');
 }
+function deptOptions(v){
+  const type=typeOf(storeName($('eStore').value)),std=RULES[type].map(d=>d.n),own=[...new Set([...items().map(x=>x.dept),v])].filter(n=>n&&n!==OTHER&&!RULES[''].some(d=>d.n===n)).sort((a,b)=>a.localeCompare(b,'de'));
+  if(v&&![...std,...own,OTHER].includes(v))v='';
+  $('eDept').innerHTML=`<option value="">Automatisch: ${esc(guess($('eName').value,type))}</option>`+[...std,...own,OTHER].map(n=>`<option${n===v?' selected':''}>${esc(n)}</option>`).join('')+'<option value="+">Eigene Rubrik …</option>';$('eOwn').hidden=true;
+}
+document.addEventListener('change',e=>{const i=e.target.id;if(i==='eDept'){$('eOwn').hidden=e.target.value!=='+';if(e.target.value==='+')$('eOwn').focus()}else if((i==='eStore'||i==='eName')&&$('eDept').value!=='+')deptOptions($('eDept').value)});
 const options=v=>`<option value="">Egal wo</option>`+stores().map(s=>`<option value="${esc(s.id)}"${s.id===v?' selected':''}>${esc(s.name)}</option>`).join('');
 
 /* ---------- Geschäfte ---------- */
 function storeSheet(){
   const have=new Set(stores().map(s=>key(s.name)));
   openSheet(`<div class="sh"><h2>Neues Geschäft</h2><button class="link" data-act="close">Schließen</button></div><form id="sform"><label for="sName">Name</label><div class="in" style="margin:0"><input class="f" id="sName" maxlength="30" autocomplete="off"><button class="btn">Anlegen</button></div></form>
-  ${[['Rubriken',PRESET],['Bestimmte Läden',BRANDS]].map(([t,l])=>`<label>${t}</label>`+chips(l.filter(n=>!have.has(key(n))),n=>`<button data-act="preset" data-n="${n}">${icon(n)}${n}</button>`)).join('')}`);$('sName').focus();
+  ${[['Allgemein',PRESET],['Bestimmte Läden',BRANDS]].map(([t,l])=>`<label>${t}</label>`+chips(l.filter(n=>!have.has(key(n))),n=>`<button data-act="preset" data-n="${n}">${icon(n)}${n}</button>`)).join('')}`);$('sName').focus();
 }
 function addStore(n){
   n=n.trim();if(!n)return;const ss=stores();if(ss.some(s=>key(s.name)===key(n)))return toast(n+' gibt es schon');
@@ -383,7 +527,7 @@ const press=b=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='t
 function move(id,d){const s=stores(),i=s.findIndex(x=>x.id===id),j=i+d;if(i<0||j<0||j>=s.length)return;[s[i],s[j]]=[s[j],s[i]];run(batch(tid,s.map((x,p)=>[x.id,{...bare(x),pos:p}])))}
 const ACT={
   close:closeSheet,menu:menuSheet,account:accountSheet,home:()=>go(null),open:b=>go(b.dataset.id),color:b=>pickColor(b,b.dataset.c),setdue:b=>{$('eDue').value=b.dataset.v},edstore:b=>editStore(b.dataset.id),
-  group(b){pref.group=b.dataset.v;savePref();render()},invite,newstore:storeSheet,reload:()=>location.reload(),chip:press,
+  group(b){(pref.sort||(pref.sort={}))[tid]=b.dataset.v;savePref();render()},invite,newstore:storeSheet,reload:()=>location.reload(),chip:press,
   mode(){up=!up;loginView()},reset:()=>doAuth(true),preset:b=>addStore(b.dataset.n),
   new:()=>openSheet(`<div class="sh"><h2>Neuer Zettel</h2><button class="link" data-act="close">Schließen</button></div>${newForm()}`),
   joinsheet:()=>openSheet(`<div class="sh"><h2>Mit Code beitreten</h2><button class="link" data-act="close">Schließen</button></div>${joinForm()}`),
@@ -404,7 +548,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
 document.addEventListener('submit',e=>{
   e.preventDefault();const id=e.target.id;
   if(id==='lform')doAuth();else if(id==='nform')createList();else if(id==='jform')join();else if(id==='sform')addStore($('sName').value);
-  else if(id==='eform'){const n=$('eName').value.trim();if(!n)return;run(F.updateDoc(ent(e.target.dataset.id),{name:n,qty:$('eQty').value.trim(),store:$('eStore').value,due:$('eDue').value}));closeSheet()}
+  else if(id==='eform'){const n=$('eName').value.trim();if(!n)return;const d=$('eDept').value==='+'?$('eOwn').value.trim():$('eDept').value,h=hist();h[key(n)]={n,s:$('eStore').value,...(d?{d}:{})};savePref();run(F.updateDoc(ent(e.target.dataset.id),{name:n,dept:d,qty:$('eQty').value.trim(),store:$('eStore').value,due:$('eDue').value}));closeSheet()}
   else if(id==='gform'){const n=$('gName').value.trim();if(!n)return;run(F.updateDoc(ent(e.target.dataset.id),{name:n}));menuSheet()}
   else if(id==='rform'){run(F.updateDoc(team(),{name:$('rName').value.trim()||AUTO,updated:Date.now()}));closeSheet();toast('Name gespeichert')}
   else if(id==='mform'){const n=$('mName').value.trim();if(n){pref.name=n;savePref();for(const t of lists)run(F.updateDoc(team(t.id),{['memberNames.'+me.uid]:n,updated:Date.now()}));closeSheet();toast('Name geändert')}}
@@ -415,6 +559,14 @@ function put(el,h){if(el._h!==h){el._h=h;el.innerHTML=h;return true}}
 function row(x,where){
   const by=x.done?(x.doneBy&&x.doneBy!==me.uid?memberName(x.doneBy)&&'Abgehakt von '+memberName(x.doneBy):''):(x.by!==me.uid&&memberName(x.by)?'Von '+memberName(x.by):''),d=dueOf(x),sub=[d&&`<span class="d${!x.done&&d<iso()?' late':''}">${dueText(d)}</span>`,esc(where||''),esc(by)].filter(Boolean).join(' · ');
   return`<li class="it${x.done?' done':''}"><button class="tick" role="checkbox" aria-checked="${!!x.done}" data-act="tick" data-id="${esc(x.id)}"><span class="box">${TICK}</span><span class="nm"><b>${esc(x.name)}</b>${x.qty?`<i>${esc(x.qty)}</i>`:''}${sub?`<small>${sub}</small>`:''}</span></button><button class="ed" data-act="edit" data-id="${esc(x.id)}" aria-label="${esc(x.name)} ändern">⋯</button></li>`;
+}
+// Innerhalb eines Geschäfts nach Rubriken gliedern, darin nach Fälligkeit; Erledigtes ans Ende
+function byDept(g){
+  const type=typeOf(g.id?g.name:''),order=RULES[type].map(d=>d.n),m=new Map(),done=g.l.filter(x=>x.done).sort(byState);
+  for(const x of g.l.filter(x=>!x.done).sort(byDue)){const d=deptOf(x,type);if(!m.has(d))m.set(d,[]);m.get(d).push(x)}
+  const pos=n=>n===OTHER?999:order.includes(n)?order.indexOf(n):900,part=(n,l)=>`<h3>${esc(n)}</h3><ul>${l.map(x=>row(x)).join('')}</ul>`;
+  const l=[...m].sort((a,b)=>pos(a[0])-pos(b[0])||a[0].localeCompare(b[0],'de'));
+  return l.map(([n,i])=>l.length===1&&n===OTHER?`<ul>${i.map(x=>row(x)).join('')}</ul>`:part(n,i)).join('')+(done.length?part('Erledigt',done):'');
 }
 const openN=l=>l.filter(x=>!x.done).length;
 const byState=(a,b)=>!!a.done-!!b.done||(a.done?(b.doneAt||0)-(a.doneAt||0):byDue(a,b));
@@ -441,7 +593,7 @@ function render(){
   const sel=$('aStore'),old=sel.value;put(sel,options()+'<option value="+">+ Neues Geschäft …</option>');
   const has=v=>v===''||ss.some(s=>s.id===v),wish=filter!=='all'&&!storeTouched?filter:storeTouched||$('aName').value?old:pref.last;
   sel.value=has(wish??'')?wish??'':'';
-  const due=pref.group==='due',shown=groups.filter(g=>filter==='all'||g.id===filter);
+  const due=(pref.sort?.[tid]||pref.group)==='due',shown=groups.filter(g=>filter==='all'||g.id===filter);
   let show=shown;
   if(due){
     // Offenes nach Datum gruppieren, Erledigtes gesammelt ans Ende
@@ -450,9 +602,9 @@ function render(){
     show=[...m].map(([name,l])=>({name,l}));
   }
   show=show.filter(g=>g.l.length);const ticked=show.reduce((a,g)=>a+g.l.length-openN(g.l),0);
-  const seg=`<div class="seg" role="group" aria-label="Zettel ordnen"><button data-act="group" data-v="store" aria-pressed="${!due}">Nach Geschäft</button><button data-act="group" data-v="due" aria-pressed="${due}">Nach Fälligkeit</button></div>`;
+  const seg=`<div class="seg" role="group" aria-label="Zettel sortieren"><button data-act="group" data-v="dept" aria-pressed="${!due}">Nach Rubrik</button><button data-act="group" data-v="due" aria-pressed="${due}">Nach Fälligkeit</button></div>`;
   put($('list'),data[tid].err?`<div class="empty"><h2>Zettel nicht erreichbar</h2><p>${NOPERM}</p><button class="btn clear" data-act="reload">Nochmal versuchen</button></div>`:
-    show.length?seg+show.map(g=>`<section><h2>${due?'':g.id?icon(g.name):ANY}<strong>${esc(g.name)}</strong><span>${openN(g.l)?openN(g.l)+' offen':'Alles erledigt'}</span></h2><ul>${[...g.l].sort(byState).map(x=>row(x,x.where)).join('')}</ul></section>`).join('')+(ticked?`<button class="btn sec full clear" data-act="clear">${ticked} abgehakte entfernen</button>`:'')
+    show.length?seg+show.map(g=>`<section><h2>${due?'':g.id?icon(g.name):ANY}<strong>${esc(g.name)}</strong><span>${openN(g.l)?openN(g.l)+' offen':'Alles erledigt'}</span></h2>${due?`<ul>${[...g.l].sort(byState).map(x=>row(x,x.where)).join('')}</ul>`:byDept(g)}</section>`).join('')+(ticked?`<button class="btn sec full clear" data-act="clear">${ticked} abgehakte entfernen</button>`:'')
     :'<div class="empty"><h2>Nichts auf dem Zettel</h2><p>Oben eintragen, was fehlt.</p></div>');
   if($('hist')._t!==tid){$('hist')._t=tid;drawHist()}
   if(sheet==='menu'){put($('mMem'),memberRows());put($('mSto'),storeRows())}

@@ -7,7 +7,8 @@ Gemeinsamer Einkaufszettel für iPhone und Android: Artikel eintragen, nach Gesc
 - **Teilen:** Zettel öffnen → „Menü“ → „Einladungscode erstellen“. Der Code hat 6 Zeichen und gilt 7 Tage.
 - **Farbe:** Jeder Zettel hat eine eigene, frei wählbare Farbe (gilt für alle Mitglieder). Der Rest der App ist schwarz/weiß/grau.
 - **Geschäfte:** Allgemein vorbelegt (Lebensmittel, Drogerie, Baumarkt …), mit Symbol je Rubrik; bestimmte Läden (REWE, dm …) bekommen ein Zeichen mit Anfangsbuchstaben. Umbenennbar, Reihenfolge änderbar. Oben lässt sich auf ein Geschäft filtern.
-- **Fälligkeit:** Optionales Datum je Artikel. Sortiert wird immer nach Fälligkeit, gegliedert wahlweise nach Geschäft oder nach Datum.
+- **Fälligkeit:** Optionales Datum je Artikel. 
+- **Sortierung je Zettel:** „Nach Rubrik“ (Geschäft → Kühltheke, Backen, Getränke …) oder „Nach Fälligkeit“. Die Auswahl gilt je Zettel und Gerät. Die Rubrik erkennt die App am Artikelnamen (Stichwörter in `DEPTS` in `web/index.html`), sie lässt sich je Artikel ändern.
 - **Abhaken:** Abgehaktes rutscht nach unten und lässt sich gesammelt entfernen (mit „Rückgängig“).
 - **Offline-Betrieb:** Änderungen ohne Empfang werden später übertragen.
 
@@ -27,7 +28,7 @@ Projekt `vorratskammer-5f669` (gemeinsam mit Wildvorrat). Der Einkaufszettel nut
 teams/{id}               kind:'einkauf', name, owner, members[], memberNames{uid: Name}, created
 teams/{id}/entries/{id}  kind:'store': name, pos
                          kind:'meta' (ID meta): color
-                         kind:'item':  name, qty, store, due (JJJJ-MM-TT), done, doneAt, doneBy, by, ts
+                         kind:'item':  name, qty, store, due (JJJJ-MM-TT), dept (leer = automatisch), done, doneAt, doneBy, by, ts
 teamInvites/{CODE}       kind:'einkauf', teamId, teamName, by, expires
 ```
 
