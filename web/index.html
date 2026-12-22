@@ -31,23 +31,18 @@ header :focus-visible{outline-color:var(--on)}
 .top h1,.top h1:only-child{flex:1;font-size:24px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .top button{border:2px solid var(--on);background:none;border-radius:8px;min-height:44px;padding:0 14px;font-weight:600}
 .st{font-size:14px}
-#add{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:8px;padding-block:8px}
-#add input,#add select{background:#fff;color:#111;border:0;border-radius:8px;min-height:46px;padding:0 12px;width:100%;color-scheme:light}
+#add{display:grid;gap:8px;padding-block:8px 14px}
+#add input{background:#fff;color:#111;border:0;border-radius:8px;min-height:46px;padding:0 12px;width:100%;color-scheme:light}
 #add ::placeholder{color:#666}
-#add .row{grid-column:1/-1;display:flex;gap:8px}#add .row select{flex:1}
+#add .row{display:flex;gap:8px}#aQty{flex:1}
 #add button{flex:none;width:54px;background:var(--on);color:var(--tag);border:0;border-radius:8px;min-height:46px;display:grid;place-items:center}
 #add button svg{width:24px;height:24px;stroke:currentColor;stroke-width:3.2;stroke-linecap:round}
 .due{position:relative;flex:none;width:146px;margin:0;font-weight:400;font-size:16px}
 .due input{-webkit-appearance:none;appearance:none;height:46px;text-align:left}
 #add .due.none input:not(:focus){color:transparent}.due.none::after{content:"Fällig";position:absolute;left:12px;top:11px;color:#666;pointer-events:none}.due.none:focus-within::after{content:none}
-#tabs{display:flex;gap:6px;overflow-x:auto;padding-block:4px 12px;scrollbar-width:none}
-#tabs::-webkit-scrollbar{display:none}
-#tabs button{flex:none;border:2px solid var(--on);background:none;border-radius:22px;min-height:44px;padding:0 14px;font-weight:600}
-#tabs button[aria-pressed=true]{background:var(--on);color:var(--tag)}
-#tabs .plus{border-style:dashed}
 main{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 section h2{display:flex;align-items:center;gap:10px;font-size:22px;padding:26px 0 8px;border-bottom:3px solid var(--ink)}
-section h3{font-size:15px;font-weight:600;color:var(--mute);margin:0;padding:14px 0 2px}
+.note{background:var(--soft);border-radius:10px;padding:14px 16px;margin-top:16px}.note .btn{margin-top:10px}
 section h2 span{margin-left:auto;font-size:15px;font-weight:500;color:var(--mute);letter-spacing:0}
 ul{list-style:none;margin:0;padding:0}
 .it{display:flex;border-bottom:1px solid var(--line)}
@@ -85,7 +80,7 @@ label{display:block;font-weight:600;font-size:15px;margin:14px 0 5px}
 .ic{flex:none;display:inline-grid;place-items:center;width:1.25em;height:1.25em;font-style:normal;vertical-align:-.25em}
 .ic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ab{border:.11em solid currentColor;border-radius:.3em}.ab::first-letter{font-size:.78em}.ab{font-weight:800;line-height:1}
-.chips button,#tabs button{display:inline-flex;align-items:center;gap:7px}.ln .ic{font-size:20px}#cards h2 .ic{margin-right:.3em;vertical-align:middle;position:relative;top:-.08em}
+.chips button{display:inline-flex;align-items:center;gap:7px}.ln .ic{font-size:20px}#title .ic,#cards h2 .ic{margin:0 .3em 0 1px;vertical-align:middle;position:relative;top:-.08em}
 .sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px}
 .sw button,.sw label{height:46px;border-radius:8px;border:0;background:var(--c);margin:0;position:relative}
 .sw [aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink)}
@@ -101,7 +96,7 @@ label{display:block;font-weight:600;font-size:15px;margin:14px 0 5px}
 .code{font-size:40px;font-weight:800;letter-spacing:.14em;text-align:center;padding:16px 0;background:var(--tag);color:var(--on);border-radius:8px;margin-top:12px}
 #toast{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);border-radius:8px;padding:6px 16px;min-height:48px;display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100vw - 32px)}
 #toast button{background:none;border:0;font-weight:800;text-decoration:underline;min-height:44px}
-@media(min-width:620px){#add{grid-template-columns:minmax(0,1fr) 90px minmax(0,370px)}#add .row{grid-column:auto}}
+@media(min-width:620px){#add{grid-template-columns:minmax(0,1fr) 330px}}
 @media(max-height:480px){header{position:static}}
 </style>
 </head>
@@ -109,7 +104,7 @@ label{display:block;font-weight:600;font-size:15px;margin:14px 0 5px}
 <div id="gate"><div class="slip"><h1>Einkaufszettel</h1><p>Wird geladen …</p></div></div>
 <div id="home" hidden>
 <header><div class="wrap"><div class="top"><h1>Einkaufszettel</h1><button data-act="account">Konto</button></div><div class="st" role="status"></div></div></header>
-<main class="wrap"><div id="cards"></div><div class="acts" style="margin:0"><button class="btn" data-act="new">Neuer Zettel</button><button class="btn sec" data-act="joinsheet">Mit Code beitreten</button></div></main>
+<main class="wrap"><div id="notes"></div><div id="cards"></div><div class="acts" style="margin:0"><button class="btn" data-act="new">Neuer Zettel</button><button class="btn sec" data-act="joinsheet">Mit Code beitreten</button></div></main>
 </div>
 <div id="app" hidden>
 <header><div class="wrap">
@@ -117,10 +112,8 @@ label{display:block;font-weight:600;font-size:15px;margin:14px 0 5px}
   <div class="st" role="status"></div>
   <form id="add" autocomplete="off">
     <input id="aName" aria-label="Artikel" placeholder="Was fehlt?" maxlength="80" list="hist" enterkeyhint="done">
-    <input id="aQty" aria-label="Menge" placeholder="Menge" maxlength="20" enterkeyhint="done">
-    <div class="row"><select id="aStore" aria-label="Geschäft"></select><label class="due none"><input type="date" id="aDue" aria-label="Fällig am"></label><button aria-label="Hinzufügen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button></div>
+    <div class="row"><input id="aQty" aria-label="Menge" placeholder="Menge" maxlength="20" enterkeyhint="done"><label class="due none"><input type="date" id="aDue" aria-label="Fällig am"></label><button aria-label="Hinzufügen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button></div>
   </form><datalist id="hist"></datalist>
-  <div id="tabs" role="group" aria-label="Nach Geschäft filtern"></div>
 </div></header>
 <main class="wrap" id="list"></main>
 </div>
@@ -148,12 +141,11 @@ const CATS=[
  ['Elektronik',/elektr|technik|computer/,'M8 3v5M16 3v5M5 8h14v3a7 7 0 0 1-14 0zM12 18v4'],
  ['Kleidung',/kleid|mode|schuh/,'M8 3 2 7l3 5 2-1v10h10V11l2 1 3-5-6-4c-1 3-7 3-8 0z'],
  ['Online',/online|internet|versand/,'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10']];
-const PRESET=CATS.map(c=>c[0]),PRE_ON=6;
+const PRESET=CATS.map(c=>c[0]);
 const BRANDS=['REWE','EDEKA','ALDI','Lidl','Kaufland','PENNY','Netto','dm','Rossmann','Müller','OBI','BAUHAUS','Hornbach','toom'];
 const svg=d=>`<i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${d}"/></svg></i>`;
 // Passende Rubrik → Symbol, sonst neutrales Zeichen mit Anfangsbuchstaben
 function icon(n){const k=String(n).toLocaleLowerCase('de'),c=CATS.find(c=>c[1].test(k));return c?svg(c[2]):`<i class="ic ab" aria-hidden="true">${esc([...String(n).trim()][0]?.toLocaleUpperCase('de')||'?')}</i>`}
-const ANY=svg('M3 12l9-9h8v8l-9 9zM16 7v.5');
 const chips=(l,f)=>`<div class="chips">${l.map(f).join('')}</div>`;
 // Rubriken je Art von Geschäft, in Laufreihenfolge: „Rubrik: Stichwörter“
 const DEPTS={
@@ -289,7 +281,7 @@ function guess(name,type){
   return memo[k]=out;
 }
 const storeName=id=>stores().find(s=>s.id===id)?.name||'';
-const deptOf=(x,type)=>x.dept||guess(x.name,type);
+const deptOf=x=>x.dept||guess(x.name,itemType(x));
 const TICK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5 9-12"/></svg>';
 const inApp=location.hostname==='appassets.androidplatform.net';
 
@@ -299,28 +291,35 @@ try{pref=JSON.parse(localStorage.getItem(PK)||'{}')||{}}catch(e){}
 const savePref=()=>{try{localStorage.setItem(PK,JSON.stringify(pref))}catch(e){}};
 
 /* ---------- Zustand ---------- */
-let F=null,FA,FS,me=null,lists=[],listsLoaded=false,listsErr=false,tid=null,filter='all',storeTouched=false;
+let F=null,FA,FS,me=null,lists=[],listsLoaded=false,listsErr=false,tid=null;
 // Je Zettel ein Datenstrom, damit die Übersicht Anzahl, Fälligkeit und Farbe kennt: {docs, err, retry, stop}
 const data={};
 const cur=()=>lists.find(t=>t.id===tid),all=(t=tid)=>data[t]?.docs||[];
 const stores=()=>all().filter(d=>d.kind==='store').sort((a,b)=>(a.pos||0)-(b.pos||0)||String(a.name).localeCompare(b.name,'de'));
 const items=t=>all(t).filter(d=>d.kind==='item');
-const storeOf=(x,ss)=>ss.some(s=>s.id===x.store)?x.store:'';
 const memberName=u=>cur()?.memberNames?.[u]||'';
 const key=s=>s.trim().toLocaleLowerCase('de');
 
-// Ohne eigenen Namen (gespeichert als „Einkauf“) heißt ein Zettel nach den Geschäften, für die etwas draufsteht
-const AUTO='Einkauf',ownName=t=>{const n=(t.name||'').trim();return n===AUTO?'':n};
-function titleOf(t,html){
-  if(ownName(t))return html?esc(ownName(t)):ownName(t);
-  const ss=all(t.id).filter(d=>d.kind==='store').sort((a,b)=>(a.pos||0)-(b.pos||0)),its=items(t.id),open=its.filter(x=>!x.done),l=open.length?open:its;
-  if(!l.length)return'Leerer Zettel';
-  const n=ss.filter(s=>l.some(x=>x.store===s.id)).map(s=>s.name);
-  if(html&&n.length)return n.slice(0,3).map(x=>icon(x)+esc(x)).join(', ')+(n.length>3?' +'+(n.length-3):'');
-  return n.length?n.slice(0,3).join(', ')+(n.length>3?' +'+(n.length-3):''):'Ohne Geschäft';
+// Ein Zettel gehört zu genau einem Geschäft (meta.store). Zettel aus älteren Versionen konnten mehrere enthalten:
+// Steht nur eines drauf, gilt dieses; bei mehreren (mixed) bietet die App das Aufteilen an.
+const metaOf=t=>all(t).find(d=>d.kind==='meta')||{};
+function shop(t){
+  const m=metaOf(t).store;if(m)return{name:m,mixed:false,names:[m]};
+  const its=items(t),names=all(t).filter(d=>d.kind==='store'&&its.some(x=>x.store===d.id)).sort((a,b)=>(a.pos||0)-(b.pos||0)).map(s=>s.name);
+  return{name:names.length===1?names[0]:'',mixed:names.length>1,names};
 }
+const setMeta=(p,t=tid)=>{const{id,...m}=metaOf(t);return F.setDoc(ent('meta',t),{...m,kind:'meta',...p})};
+// Der Zettel heißt immer wie sein Geschäft; der gespeicherte Name zählt nur bei alten Zetteln ohne Geschäft
+const AUTO='Einkauf',ownName=t=>{const n=(t.name||'').trim();return n===AUTO?'':n};
+const titleOf=t=>shop(t.id).names.join(', ')||ownName(t)||'Ohne Geschäft';
+const titleHtml=t=>{const n=shop(t.id).name;return(n?icon(n):'')+esc(titleOf(t))};
+const rank=t=>{const n=shop(t.id).name,i=CATS.findIndex(c=>c[0]===typeOf(n));return[!n?99:i<0?50:i,n]};
+const sorted=()=>[...lists].sort((a,b)=>{const x=rank(a),y=rank(b);return x[0]-y[0]||x[1].localeCompare(y[1],'de')||(a.created||0)-(b.created||0)});
+const itemType=x=>{const s=shop(tid);return typeOf(s.mixed?storeName(x.store):s.name)};
+// Personen, mit denen schon andere Zettel geteilt sind
+const people=()=>{const m=new Map();for(const t of lists)for(const u of t.members)if(u!==me.uid)m.set(u,t.memberNames?.[u]||m.get(u)||'Mitglied');return[...m]};
 const HEX=/^#[0-9a-f]{6}$/i;
-const colorOf=t=>{const c=all(t).find(d=>d.id==='meta')?.color;return HEX.test(c)?c:THEMES[0][1]};
+const colorOf=t=>{const c=metaOf(t).color;return HEX.test(c)?c:THEMES[0][1]};
 const inkOn=c=>{const[r,g,b]=[1,3,5].map(i=>{const v=parseInt(c.slice(i,i+2),16)/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b>.2?'#111111':'#ffffff'};
 const theme=c=>`--tag:${c};--on:${inkOn(c)}`;
 
@@ -411,20 +410,43 @@ const myName=()=>pref.name||(me.email||'').split('@')[0]||'Ich';
 
 /* ---------- Zettel anlegen und beitreten ---------- */
 const swatches=c=>{const own=!THEMES.some(t=>t[1]===c);return`<div class="sw">${THEMES.map(([n,h])=>`<button type="button" data-act="color" data-c="${h}" style="--c:${h}" aria-label="${n}" aria-pressed="${h===c}"></button>`).join('')}<label title="Eigene Farbe" aria-pressed="${own}" style="--c:${own?c:'none'}">+<input type="color" class="free" aria-label="Eigene Farbe wählen" value="${c}"></label></div>`};
-function pickColor(el,c){if(!HEX.test(c))return;const box=el.closest('.sw'),n=!!el.closest('#nform');box.outerHTML=swatches(c);if(!n)run(F.setDoc(ent('meta'),{kind:'meta',color:c}))}
+function pickColor(el,c){if(!HEX.test(c))return;const box=el.closest('.sw'),n=!!el.closest('#nform');box.outerHTML=swatches(c);if(!n)run(setMeta({color:c}))}
 document.addEventListener('change',e=>{if(e.target.className==='free')pickColor(e.target,e.target.value);if(e.target.id==='aDue')e.target.parentNode.classList.toggle('none',!e.target.value)});
-const newForm=()=>`<form id="nform"><label for="nName">Name (freiwillig)</label><input class="f" id="nName" maxlength="40" placeholder="z. B. Grillabend" autocomplete="off"><p class="hint">Ohne Namen heißt der Zettel nach den Geschäften, für die etwas draufsteht.</p>
+const shopPick=v=>`${[['Allgemein',PRESET],['Bestimmte Läden',BRANDS]].map(([t,l])=>`<label>${t}</label>`+chips(l,n=>`<button type="button" data-act="shop" data-n="${n}" aria-pressed="${n===v}">${icon(n)}${n}</button>`)).join('')}<label for="nShop">Anderes Geschäft</label><input class="f" id="nShop" maxlength="30" autocomplete="off" value="${v&&![...PRESET,...BRANDS].includes(v)?esc(v):''}">`;
+const shopVal=()=>$('nShop').value.trim()||$('nShop').closest('form').querySelector('[data-act=shop][aria-pressed=true]')?.dataset.n||'';
+document.addEventListener('input',e=>{if(e.target.id==='nShop'&&e.target.value.trim())for(const b of document.querySelectorAll('[data-act=shop]'))b.setAttribute('aria-pressed',false)});
+const newForm=()=>{const ps=people();return`<form id="nform"><p class="hint">Für welches Geschäft ist der Zettel?</p>${shopPick('')}
   <label>Farbe</label>${swatches(THEMES[lists.length%THEMES.length][1])}
-  <label>Geschäfte</label>${chips(PRESET,(n,i)=>`<button type="button" data-act="chip" data-n="${n}" aria-pressed="${i<PRE_ON}">${icon(n)}${n}</button>`)}
-  <label>Bestimmte Läden</label>${chips(BRANDS,n=>`<button type="button" data-act="chip" data-n="${n}" aria-pressed="false">${icon(n)}${n}</button>`)}<p class="hint">Antippen zum An- und Abwählen. Weitere Geschäfte kannst du jederzeit ergänzen.</p>
-  <button class="btn full" style="margin-top:20px">Zettel anlegen</button></form>`;
+  ${ps.length?'<label>Teilen mit</label>'+chips(ps,([u,n])=>`<button type="button" data-act="chip" data-u="${esc(u)}" aria-pressed="false">${esc(n)}</button>`):''}
+  <p class="err" id="nErr" role="alert"></p><button class="btn full">Zettel anlegen</button></form>`};
 const joinForm=()=>`<form id="jform"><label for="jCode">Einladungscode</label><input class="f" id="jCode" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false"><p class="err" id="jErr" role="alert"></p><button class="btn sec full">Beitreten</button></form>`;
+async function makeList(id,store,color,share,entries=[]){
+  // Anlegen geht laut Regeln nur mit sich selbst als Mitglied, weitere Personen kommen direkt danach dazu
+  await F.setDoc(team(id),{kind:'einkauf',name:store,owner:me.uid,members:[me.uid],memberNames:{[me.uid]:myName()},guests:[],created:Date.now()});
+  await batch(id,[['meta',{kind:'meta',color,store}],...entries]);
+  if(share.length)await F.updateDoc(team(id),{members:[me.uid,...share.map(x=>x[0])],memberNames:Object.fromEntries([[me.uid,myName()],...share]),updated:Date.now()});
+}
 async function createList(){
-  const n=$('nName').value.trim()||AUTO;
-  const names=[...document.querySelectorAll('#nform .chips [aria-pressed=true]')].map(b=>b.dataset.n),id=uid(),color=$('nform').querySelector('.free').value;
-  const made=F.setDoc(team(id),{kind:'einkauf',name:n,owner:me.uid,members:[me.uid],memberNames:{[me.uid]:myName()},guests:[],created:Date.now()});
-  closeSheet();go(id);
-  try{await made;await batch(id,[['meta',{kind:'meta',color}],...names.map((name,i)=>[uid(),{kind:'store',name,pos:i}])])}catch(e){fail(e)}
+  const store=shopVal();if(!store)return $('nErr').textContent='Bitte ein Geschäft auswählen.';
+  const f=$('nform'),id=uid(),color=f.querySelector('.free').value,on=[...f.querySelectorAll('[data-u][aria-pressed=true]')].map(b=>b.dataset.u),share=people().filter(x=>on.includes(x[0]));
+  closeSheet();go(id);try{await makeList(id,store,color,share)}catch(e){fail(e)}
+}
+// Alten Zettel mit mehreren Geschäften aufteilen: erstes Geschäft bleibt, jedes weitere bekommt einen eigenen Zettel
+let splitting=false;
+async function splitList(t){
+  const l=lists.find(x=>x.id===t),s=shop(t);if(!l||!s.mixed||splitting)return;
+  if(navigator.onLine===false)return toast('Zum Aufteilen brauchst du eine Internetverbindung.');
+  splitting=true;toast('Zettel wird aufgeteilt …');
+  const share=l.members.filter(u=>u!==me.uid).map(u=>[u,l.memberNames?.[u]||'Mitglied']),used=lists.map(x=>colorOf(x.id));
+  const st=all(t).filter(d=>d.kind==='store').sort((a,b)=>(a.pos||0)-(b.pos||0)).filter(d=>items(t).some(x=>x.store===d.id));
+  try{
+    for(const d of st.slice(1)){
+      const its=items(t).filter(x=>x.store===d.id),color=THEMES.find(c=>!used.includes(c[1]))?.[1]||THEMES[used.length%THEMES.length][1];used.push(color);
+      await makeList(uid(),d.name,color,share,its.map(x=>[uid(),{...bare(x),store:''}]));
+      await batch(t,its.map(x=>[x.id]));   // erst löschen, wenn die Kopie gespeichert ist
+    }
+    await setMeta({store:st[0].name},t);toast('Aufgeteilt: ein Zettel je Geschäft');
+  }catch(e){fail(e)}finally{splitting=false}
 }
 async function join(){
   const err=t=>{const e=$('jErr');if(e)e.textContent=t},c=$('jCode').value.toUpperCase().replace(/[^A-Z0-9]/g,'');
@@ -435,69 +457,53 @@ async function join(){
     const d=s.data();
     if(d.expires.toMillis()<Date.now())return err('Der Code ist abgelaufen. Lass dir einen neuen geben.');
     if(!lists.some(t=>t.id===d.teamId))await F.updateDoc(team(d.teamId),{members:F.arrayUnion(me.uid),['memberNames.'+me.uid]:myName(),lastJoin:c});
-    closeSheet();go(d.teamId);toast('Willkommen bei „'+d.teamName+'“');
+    for(const m of d.more||[])if(!lists.some(t=>t.id===m.teamId))await F.updateDoc(team(m.teamId),{members:F.arrayUnion(me.uid),['memberNames.'+me.uid]:myName(),lastJoin:m.code}).catch(()=>{});
+    closeSheet();go(d.more?.length?null:d.teamId);toast('Willkommen bei „'+d.teamName+'“');
   }catch(e){err(e?.code==='permission-denied'?'Beitreten nicht möglich. Der Code ist ungültig oder abgelaufen.':'Keine Verbindung. Bitte später nochmal versuchen.')}
 }
-async function invite(){
-  const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',c=[...crypto.getRandomValues(new Uint8Array(6))].map(x=>A[x%32]).join(''),t=cur();
-  const box=$('inv');box.innerHTML='<p class="hint">Code wird erstellt …</p>';
-  try{await F.setDoc(F.doc(FS,'teamInvites',c),{kind:'einkauf',teamId:t.id,teamName:titleOf(t),by:me.uid,expires:F.Timestamp.fromMillis(Date.now()+7*864e5)});
-    box.innerHTML=`<div class="code">${c}</div><p class="hint">7 Tage gültig. Die andere Person meldet sich in der App an und gibt den Code unter „Mit Code beitreten“ ein.</p><div class="acts"><button class="btn" data-act="copy" data-v="${c}">Einladung kopieren</button></div>`;
+const newCode=()=>[...crypto.getRandomValues(new Uint8Array(6))].map(x=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x%32]).join('');
+async function invite(every){
+  const t=cur(),box=$('inv'),put1=(c,l,more)=>F.setDoc(F.doc(FS,'teamInvites',c),{kind:'einkauf',teamId:l.id,teamName:more?.length?'allen Zetteln':titleOf(l),by:me.uid,expires:F.Timestamp.fromMillis(Date.now()+7*864e5),...(more?.length?{more}:{})});
+  box.innerHTML='<p class="hint">Code wird erstellt …</p>';
+  try{
+    const more=[];if(every)for(const l of lists)if(l.id!==t.id){const code=newCode();await put1(code,l);more.push({teamId:l.id,code})}
+    const c=newCode();await put1(c,t,more);
+    box.innerHTML=`<div class="code">${c}</div><p class="hint">${every?'Gilt für alle deine Zettel':'Gilt für diesen Zettel'}, 7 Tage lang. Die andere Person meldet sich in der App an und gibt den Code unter „Mit Code beitreten“ ein.</p><div class="acts"><button class="btn" data-act="copy" data-v="${c}">Einladung kopieren</button></div>`;
   }catch(e){box.innerHTML='';fail(e)}
 }
 
 /* ---------- Artikel ---------- */
 const hist=()=>((pref.hist||(pref.hist={}))[tid]||(pref.hist[tid]={}));
-function known(n){const k=key(n);if(!k)return;const x=items().filter(i=>key(i.name)===k).sort((a,b)=>b.ts-a.ts)[0];return x?x.store:hist()[k]?.s}
-$('aName').addEventListener('input',()=>{if(storeTouched||filter!=='all')return;const s=known($('aName').value);if(s!==undefined&&(s===''||stores().some(x=>x.id===s)))$('aStore').value=s});
-$('aStore').addEventListener('change',()=>{if($('aStore').value==='+'){$('aStore').value='';return storeSheet()}storeTouched=true;pref.last=$('aStore').value;savePref()});
 $('add').addEventListener('submit',e=>{
-  e.preventDefault();const n=$('aName').value.trim(),q=$('aQty').value.trim(),s=$('aStore').value,due=$('aDue').value;$('aName').focus();if(!n||!cur())return;
-  const same=items().find(x=>key(x.name)===key(n)&&storeOf(x,stores())===s);
+  e.preventDefault();const n=$('aName').value.trim(),q=$('aQty').value.trim(),due=$('aDue').value;$('aName').focus();if(!n||!cur())return;
+  const same=items().find(x=>key(x.name)===key(n)),h=hist(),d=h[key(n)]?.d||'';
   if(same&&!same.done&&!q&&!due)toast(same.name+' steht schon drauf');
   else if(same)run(F.updateDoc(ent(same.id),{done:false,qty:q||same.qty||'',due:due||(same.done?'':dueOf(same)),by:me.uid,ts:Date.now()}));
-  else run(F.setDoc(ent(uid()),{kind:'item',name:n,qty:q,store:s,due,dept:(o=>o&&o.d&&typeOf(storeName(o.s))===typeOf(storeName(s))?o.d:'')(hist()[key(n)]),done:false,by:me.uid,ts:Date.now()}));
-  const h=hist(),o=h[key(n)];delete h[key(n)];h[key(n)]={n,s,...(o?.d?{d:o.d}:{})};const ks=Object.keys(h);if(ks.length>300)delete h[ks[0]];savePref();
+  else run(F.setDoc(ent(uid()),{kind:'item',name:n,qty:q,store:'',due,dept:d,done:false,by:me.uid,ts:Date.now()}));
+  delete h[key(n)];h[key(n)]={n,...(d?{d}:{})};const ks=Object.keys(h);if(ks.length>300)delete h[ks[0]];savePref();
   clearAdd();drawHist();
 });
-function clearAdd(){$('aName').value=$('aQty').value=$('aDue').value='';$('aDue').parentNode.classList.add('none');storeTouched=false}
+function clearAdd(){$('aName').value=$('aQty').value=$('aDue').value='';$('aDue').parentNode.classList.add('none')}
 function drawHist(){$('hist').innerHTML=tid?Object.values(hist()).reverse().slice(0,150).map(h=>`<option value="${esc(h.n)}">`).join(''):''}
 function editSheet(id){
   const x=items().find(i=>i.id===id);if(!x)return;
   openSheet(`<div class="sh"><h2>Artikel ändern</h2><button class="link" data-act="close">Schließen</button></div><form id="eform" data-id="${esc(id)}">
   <label for="eName">Artikel</label><input class="f" id="eName" maxlength="80" value="${esc(x.name)}" autocomplete="off"><label for="eQty">Menge</label><input class="f" id="eQty" maxlength="20" value="${esc(x.qty)}" autocomplete="off">
-  <label for="eStore">Geschäft</label><select class="f" id="eStore">${options(storeOf(x,stores()))}</select>
-  <label for="eDept">Rubrik</label><select class="f" id="eDept"></select><input class="f" id="eOwn" aria-label="Eigene Rubrik" placeholder="Eigene Rubrik" maxlength="30" autocomplete="off" style="margin-top:8px" hidden>
+    <label for="eDept">Rubrik</label><select class="f" id="eDept"></select><input class="f" id="eOwn" aria-label="Eigene Rubrik" placeholder="Eigene Rubrik" maxlength="30" autocomplete="off" style="margin-top:8px" hidden>
   <label for="eDue">Fällig am</label><input class="f" type="date" id="eDue" value="${dueOf(x)}"><div class="chips" style="margin-top:8px">${[['Heute',iso()],['Morgen',iso(1)],['In einer Woche',iso(7)],['Kein Datum','']].map(([n,v])=>`<button type="button" data-act="setdue" data-v="${v}">${n}</button>`).join('')}</div>
+  ${lists.length>1?`<label for="eList">Zettel</label><select class="f" id="eList">${sorted().map(t=>`<option value="${esc(t.id)}"${t.id===tid?' selected':''}>${esc(titleOf(t))}</option>`).join('')}</select>`:''}
   <div class="acts"><button class="btn">Speichern</button><button class="btn red" type="button" data-act="del" data-id="${esc(id)}">Löschen</button></div></form>`);
   deptOptions(x.dept||'');
 }
 function deptOptions(v){
-  const type=typeOf(storeName($('eStore').value)),std=RULES[type].map(d=>d.n),own=[...new Set([...items().map(x=>x.dept),v])].filter(n=>n&&n!==OTHER&&!RULES[''].some(d=>d.n===n)).sort((a,b)=>a.localeCompare(b,'de'));
+  const type=itemType(items().find(i=>i.id===$('eform').dataset.id)||{}),std=RULES[type].map(d=>d.n),own=[...new Set([...items().map(x=>x.dept),v])].filter(n=>n&&n!==OTHER&&!RULES[''].some(d=>d.n===n)).sort((a,b)=>a.localeCompare(b,'de'));
   if(v&&![...std,...own,OTHER].includes(v))v='';
   $('eDept').innerHTML=`<option value="">Automatisch: ${esc(guess($('eName').value,type))}</option>`+[...std,...own,OTHER].map(n=>`<option${n===v?' selected':''}>${esc(n)}</option>`).join('')+'<option value="+">Eigene Rubrik …</option>';$('eOwn').hidden=true;
 }
-document.addEventListener('change',e=>{const i=e.target.id;if(i==='eDept'){$('eOwn').hidden=e.target.value!=='+';if(e.target.value==='+')$('eOwn').focus()}else if((i==='eStore'||i==='eName')&&$('eDept').value!=='+')deptOptions($('eDept').value)});
-const options=v=>`<option value="">Egal wo</option>`+stores().map(s=>`<option value="${esc(s.id)}"${s.id===v?' selected':''}>${esc(s.name)}</option>`).join('');
+document.addEventListener('change',e=>{const i=e.target.id;if(i==='eDept'){$('eOwn').hidden=e.target.value!=='+';if(e.target.value==='+')$('eOwn').focus()}else if(i==='eName'&&$('eDept').value!=='+')deptOptions($('eDept').value)});
 
-/* ---------- Geschäfte ---------- */
-function storeSheet(){
-  const have=new Set(stores().map(s=>key(s.name)));
-  openSheet(`<div class="sh"><h2>Neues Geschäft</h2><button class="link" data-act="close">Schließen</button></div><form id="sform"><label for="sName">Name</label><div class="in" style="margin:0"><input class="f" id="sName" maxlength="30" autocomplete="off"><button class="btn">Anlegen</button></div></form>
-  ${[['Allgemein',PRESET],['Bestimmte Läden',BRANDS]].map(([t,l])=>`<label>${t}</label>`+chips(l.filter(n=>!have.has(key(n))),n=>`<button data-act="preset" data-n="${n}">${icon(n)}${n}</button>`)).join('')}`);$('sName').focus();
-}
-function addStore(n){
-  n=n.trim();if(!n)return;const ss=stores();if(ss.some(s=>key(s.name)===key(n)))return toast(n+' gibt es schon');
-  const id=uid(),d={kind:'store',name:n,pos:(ss.at(-1)?.pos??-1)+1};
-  run(F.setDoc(ent(id),d));data[tid].docs=[...all(),{...d,id}];
-  filter=id;storeTouched=false;closeSheet();render();
-}
-
-function editStore(id){
-  const s=stores().find(x=>x.id===id);if(!s)return;
-  openSheet(`<div class="sh"><h2>Geschäft ändern</h2><button class="link" data-act="menu">Zurück</button></div><form id="gform" data-id="${esc(id)}"><label for="gName">Name</label><input class="f" id="gName" maxlength="30" value="${esc(s.name)}" autocomplete="off">
-  <div class="acts"><button class="btn">Speichern</button><button class="btn red" type="button" data-act="rmstore" data-id="${esc(id)}">Entfernen</button></div><p class="hint">Beim Entfernen bleiben die Artikel auf dem Zettel, unter „Egal wo“.</p></form>`);
-}
+/* ---------- Geschäft des Zettels ---------- */
+const shopSheet=()=>openSheet(`<div class="sh"><h2>Geschäft wählen</h2><button class="link" data-act="close">Schließen</button></div><form id="shform">${shopPick(shop(tid).name)}<button class="btn full" style="margin-top:18px">Speichern</button></form>`);
 
 /* ---------- Menü ---------- */
 let sheet='',back=null;
@@ -506,15 +512,15 @@ function closeSheet(){if($('sheet').hidden)return;$('sheet').hidden=true;$('shee
 $('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 window.appBack=()=>{if(sheet){closeSheet();return true}if(tid){go(null);return true}return false};
-const storeRows=()=>stores().map((s,i,a)=>`<div class="ln">${icon(s.name)}<span>${esc(s.name)}</span><button class="link" data-act="up" data-id="${esc(s.id)}" aria-label="${esc(s.name)} nach oben"${i?'':' disabled style="opacity:.3"'}>↑</button><button class="link" data-act="down" data-id="${esc(s.id)}" aria-label="${esc(s.name)} nach unten"${i<a.length-1?'':' disabled style="opacity:.3"'}>↓</button><button class="link" data-act="edstore" data-id="${esc(s.id)}" aria-label="${esc(s.name)} ändern">Ändern</button></div>`).join('')||'<p class="hint">Noch keine Geschäfte.</p>';
 const memberRows=()=>{const t=cur();return t.members.map(u=>`<div class="ln"><span>${esc(memberName(u)||'Mitglied')}${u===me.uid?' (du)':''}</span>${t.owner===me.uid&&u!==me.uid?`<button class="link" data-act="rmmember" data-u="${esc(u)}">Entfernen</button>`:''}</div>`).join('')};
 function menuSheet(){
   const t=cur(),own=t.owner===me.uid;
+  const ps=people().filter(x=>!t.members.includes(x[0])),s=shop(tid);
   openSheet(`<div class="sh"><h2>${esc(titleOf(t))}</h2><button class="link" data-act="close">Schließen</button></div>
-  <h3>Gemeinsam einkaufen</h3><div id="mMem">${memberRows()}</div><div id="inv"><div class="acts"><button class="btn" data-act="invite">Einladungscode erstellen</button></div></div>
+  <h3>Gemeinsam einkaufen</h3><div id="mMem">${memberRows()}</div>${own&&ps.length?`<label>Direkt hinzufügen</label>`+chips(ps,([u,n])=>`<button data-act="addmember" data-u="${esc(u)}" data-n="${esc(n)}">+ ${esc(n)}</button>`):''}<div id="inv"><p class="hint" style="margin-top:14px">Neue Person einladen:</p><div class="acts" style="margin-top:8px"><button class="btn" data-act="invite">Für diesen Zettel</button>${lists.length>1?'<button class="btn sec" data-act="inviteall">Für alle meine Zettel</button>':''}</div></div>
   <h3>Farbe</h3>${swatches(colorOf(t.id))}
-  <h3>Geschäfte</h3><p class="hint">Die Reihenfolge gilt auch für den Zettel.</p><div id="mSto">${storeRows()}</div><div class="acts"><button class="btn sec" data-act="newstore">Geschäft hinzufügen</button></div>
-  <h3>Zettel</h3><form class="in" id="rform"><input class="f" id="rName" aria-label="Name des Zettels" maxlength="40" value="${esc(ownName(t))}" placeholder="Automatisch nach Geschäft" autocomplete="off"><button class="btn sec">Speichern</button></form>
+  ${s.mixed?'':`<h3>Geschäft</h3><div class="ln">${s.name?icon(s.name):''}<span>${esc(s.name||'Noch keines gewählt')}</span><button class="link" data-act="shopsheet">Ändern</button></div>`}
+  <h3>Zettel entfernen</h3>
   <div class="acts"><button class="btn red" data-act="${own?'dellist':'leave'}">${own?'Zettel löschen':'Zettel verlassen'}</button></div>
 `,'menu');
 }
@@ -524,33 +530,36 @@ const accountSheet=()=>openSheet(`<div class="sh"><h2>Konto</h2><button class="l
 /* ---------- Aktionen ---------- */
 function arm(b,t){if(b.dataset.armed)return true;b.dataset.armed=1;const o=b.textContent;b.textContent=t;setTimeout(()=>{delete b.dataset.armed;b.textContent=o},3500);return false}
 const press=b=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');
-function move(id,d){const s=stores(),i=s.findIndex(x=>x.id===id),j=i+d;if(i<0||j<0||j>=s.length)return;[s[i],s[j]]=[s[j],s[i]];run(batch(tid,s.map((x,p)=>[x.id,{...bare(x),pos:p}])))}
 const ACT={
-  close:closeSheet,menu:menuSheet,account:accountSheet,home:()=>go(null),open:b=>go(b.dataset.id),color:b=>pickColor(b,b.dataset.c),setdue:b=>{$('eDue').value=b.dataset.v},edstore:b=>editStore(b.dataset.id),
-  group(b){(pref.sort||(pref.sort={}))[tid]=b.dataset.v;savePref();render()},invite,newstore:storeSheet,reload:()=>location.reload(),chip:press,
-  mode(){up=!up;loginView()},reset:()=>doAuth(true),preset:b=>addStore(b.dataset.n),
+  close:closeSheet,menu:menuSheet,shopsheet:shopSheet,inviteall:()=>invite(true),split:b=>splitList(b.dataset.id),
+  shop(b){for(const x of b.closest('form').querySelectorAll('[data-act=shop]'))x.setAttribute('aria-pressed',x===b);$('nShop').value=''},
+  addmember(b){run(F.updateDoc(team(),{members:F.arrayUnion(b.dataset.u),['memberNames.'+b.dataset.u]:b.dataset.n,updated:Date.now()}));b.remove()},
+  account:accountSheet,home:()=>go(null),open:b=>go(b.dataset.id),color:b=>pickColor(b,b.dataset.c),setdue:b=>{$('eDue').value=b.dataset.v},
+  group(b){(pref.sort||(pref.sort={}))[tid]=b.dataset.v;savePref();render()},invite:()=>invite(),reload:()=>location.reload(),chip:press,
+  mode(){up=!up;loginView()},reset:()=>doAuth(true),
   new:()=>openSheet(`<div class="sh"><h2>Neuer Zettel</h2><button class="link" data-act="close">Schließen</button></div>${newForm()}`),
   joinsheet:()=>openSheet(`<div class="sh"><h2>Mit Code beitreten</h2><button class="link" data-act="close">Schließen</button></div>${joinForm()}`),
-  filter(b){filter=b.dataset.id;storeTouched=false;render()},
   tick(b){const x=items().find(i=>i.id===b.dataset.id);if(x)run(F.updateDoc(ent(x.id),x.done?{done:false}:{done:true,doneAt:Date.now(),doneBy:me.uid}))},
   edit:b=>editSheet(b.dataset.id),
   del(b){const x=items().find(i=>i.id===b.dataset.id),t=tid;closeSheet();if(!x)return;run(F.deleteDoc(ent(x.id)));toast('Gelöscht',()=>run(F.setDoc(ent(x.id,t),bare(x))))},
-  clear(){const ss=stores(),d=items().filter(x=>x.done&&(filter==='all'||storeOf(x,ss)===filter)),t=tid;run(batch(t,d.map(x=>[x.id])));toast(d.length+' Artikel entfernt',()=>run(batch(t,d.map(x=>[x.id,bare(x)]))))},
-  up:b=>move(b.dataset.id,-1),down:b=>move(b.dataset.id,1),
-  rmstore(b){if(!arm(b,'Sicher?'))return;const id=b.dataset.id;if(filter===id)filter='all';closeSheet();run(batch(tid,[[id],...items().filter(x=>x.store===id).map(x=>[x.id,{...bare(x),store:''}])]))},
+  clear(){const d=items().filter(x=>x.done),t=tid;run(batch(t,d.map(x=>[x.id])));toast(d.length+' Artikel entfernt',()=>run(batch(t,d.map(x=>[x.id,bare(x)]))))},
   rmmember(b){if(!arm(b,'Sicher?'))return;const u=b.dataset.u;run(F.updateDoc(team(),{members:F.arrayRemove(u),['memberNames.'+u]:F.deleteField()}))},
   leave(b){if(!arm(b,'Wirklich verlassen?'))return;const t=tid;closeSheet();go(null);run(F.updateDoc(team(t),{members:F.arrayRemove(me.uid),['memberNames.'+me.uid]:F.deleteField()}))},
   dellist(b){if(!arm(b,'Für alle löschen?'))return;const t=tid,ids=all().map(x=>[x.id]);closeSheet();go(null);run((async()=>{await batch(t,ids);await F.deleteDoc(team(t))})())},
-  async copy(b){const t='Komm auf unseren Einkaufszettel „'+titleOf(cur())+'“: https://jacqueline1606.github.io/Jagd-Aufwand-App/ – anmelden und Code '+b.dataset.v+' eingeben.';try{await navigator.clipboard.writeText(t);toast('Einladung kopiert')}catch(e){toast('Kopieren geht hier nicht. Bitte Code abschreiben.')}},
+  async copy(b){const t='Lass uns zusammen einkaufen: https://jacqueline1606.github.io/Jagd-Aufwand-App/ – anmelden und Code '+b.dataset.v+' eingeben.';try{await navigator.clipboard.writeText(t);toast('Einladung kopiert')}catch(e){toast('Kopieren geht hier nicht. Bitte Code abschreiben.')}},
   logout(b){if(arm(b,'Wirklich abmelden?'))run(F.signOut(FA))}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.disabled)ACT[b.dataset.act]?.(b)});
 document.addEventListener('submit',e=>{
   e.preventDefault();const id=e.target.id;
-  if(id==='lform')doAuth();else if(id==='nform')createList();else if(id==='jform')join();else if(id==='sform')addStore($('sName').value);
-  else if(id==='eform'){const n=$('eName').value.trim();if(!n)return;const d=$('eDept').value==='+'?$('eOwn').value.trim():$('eDept').value,h=hist();h[key(n)]={n,s:$('eStore').value,...(d?{d}:{})};savePref();run(F.updateDoc(ent(e.target.dataset.id),{name:n,dept:d,qty:$('eQty').value.trim(),store:$('eStore').value,due:$('eDue').value}));closeSheet()}
-  else if(id==='gform'){const n=$('gName').value.trim();if(!n)return;run(F.updateDoc(ent(e.target.dataset.id),{name:n}));menuSheet()}
-  else if(id==='rform'){run(F.updateDoc(team(),{name:$('rName').value.trim()||AUTO,updated:Date.now()}));closeSheet();toast('Name gespeichert')}
+  if(id==='lform')doAuth();else if(id==='nform')createList();else if(id==='jform')join();
+  else if(id==='eform'){
+    const n=$('eName').value.trim(),x=items().find(i=>i.id===e.target.dataset.id);if(!n||!x)return;
+    const d=$('eDept').value==='+'?$('eOwn').value.trim():$('eDept').value,to=$('eList')?.value||tid,p={name:n,dept:d,qty:$('eQty').value.trim(),due:$('eDue').value};
+    if(to!==tid){const b=F.writeBatch(FS);b.set(ent(uid(),to),{...bare(x),...p,dept:'',store:''});b.delete(ent(x.id));run(b.commit());toast('Verschoben auf „'+titleOf(lists.find(t=>t.id===to))+'“')}
+    else{hist()[key(n)]={n,...(d?{d}:{})};savePref();run(F.updateDoc(ent(x.id),p))}
+    closeSheet()}
+  else if(id==='shform'){const n=shopVal();if(n){run(setMeta({store:n}));closeSheet()}}
   else if(id==='mform'){const n=$('mName').value.trim();if(n){pref.name=n;savePref();for(const t of lists)run(F.updateDoc(team(t.id),{['memberNames.'+me.uid]:n,updated:Date.now()}));closeSheet();toast('Name geändert')}}
 });
 
@@ -560,54 +569,38 @@ function row(x,where){
   const by=x.done?(x.doneBy&&x.doneBy!==me.uid?memberName(x.doneBy)&&'Abgehakt von '+memberName(x.doneBy):''):(x.by!==me.uid&&memberName(x.by)?'Von '+memberName(x.by):''),d=dueOf(x),sub=[d&&`<span class="d${!x.done&&d<iso()?' late':''}">${dueText(d)}</span>`,esc(where||''),esc(by)].filter(Boolean).join(' · ');
   return`<li class="it${x.done?' done':''}"><button class="tick" role="checkbox" aria-checked="${!!x.done}" data-act="tick" data-id="${esc(x.id)}"><span class="box">${TICK}</span><span class="nm"><b>${esc(x.name)}</b>${x.qty?`<i>${esc(x.qty)}</i>`:''}${sub?`<small>${sub}</small>`:''}</span></button><button class="ed" data-act="edit" data-id="${esc(x.id)}" aria-label="${esc(x.name)} ändern">⋯</button></li>`;
 }
-// Innerhalb eines Geschäfts nach Rubriken gliedern, darin nach Fälligkeit; Erledigtes ans Ende
-function byDept(g){
-  const type=typeOf(g.id?g.name:''),order=RULES[type].map(d=>d.n),m=new Map(),done=g.l.filter(x=>x.done).sort(byState);
-  for(const x of g.l.filter(x=>!x.done).sort(byDue)){const d=deptOf(x,type);if(!m.has(d))m.set(d,[]);m.get(d).push(x)}
-  const pos=n=>n===OTHER?999:order.includes(n)?order.indexOf(n):900,part=(n,l)=>`<h3>${esc(n)}</h3><ul>${l.map(x=>row(x)).join('')}</ul>`;
-  const l=[...m].sort((a,b)=>pos(a[0])-pos(b[0])||a[0].localeCompare(b[0],'de'));
-  return l.map(([n,i])=>l.length===1&&n===OTHER?`<ul>${i.map(x=>row(x)).join('')}</ul>`:part(n,i)).join('')+(done.length?part('Erledigt',done):'');
-}
 const openN=l=>l.filter(x=>!x.done).length;
 const byState=(a,b)=>!!a.done-!!b.done||(a.done?(b.doneAt||0)-(a.doneAt||0):byDue(a,b));
 function card(t){
   const o=items(t.id).filter(x=>!x.done).sort(byDue),next=o.find(dueOf),n=t.members.length;
-  return`<button data-act="open" data-id="${esc(t.id)}" style="${theme(colorOf(t.id))}"><h2>${titleOf(t,true)}</h2><p class="pre">${data[t.id]?.docs?esc(o.slice(0,6).map(x=>x.name).join(', '))||'Nichts offen':'Wird geladen …'}</p><span class="ft"><span>${o.length} offen</span>${next?`<span>${dueText(dueOf(next))}</span>`:''}${n>1?`<span>${n} Personen</span>`:''}</span></button>`;
+  return`<button data-act="open" data-id="${esc(t.id)}" style="${theme(colorOf(t.id))}"><h2>${titleHtml(t)}</h2><p class="pre">${data[t.id]?.docs?esc(o.slice(0,6).map(x=>x.name).join(', '))||'Nichts offen':'Wird geladen …'}</p><span class="ft"><span>${o.length} offen</span>${next?`<span>${dueText(dueOf(next))}</span>`:''}${n>1?`<span>${n} Personen</span>`:''}</span></button>`;
 }
+const splitNote=t=>`<div class="note"><b>„${esc(titleOf(t))}“ enthält mehrere Geschäfte.</b><br>Beim Aufteilen bekommt jedes Geschäft seinen eigenen Zettel. Artikel und Mitglieder bleiben erhalten.<br><button class="btn" data-act="split" data-id="${esc(t.id)}">In einzelne Zettel aufteilen</button></div>`;
 function render(){
   if(listsErr||!me)return;
-  if(!lists.length){if(listsLoaded){tid=null;if(sheet)closeSheet();gate(`<h1>Los geht’s</h1><p>Lege euren ersten Zettel an oder tritt mit einem Code bei.</p>${newForm()}<h2>Eingeladen worden?</h2>${joinForm()}<div class="acts"><button class="link" data-act="logout">Abmelden</button></div>`)}return}
+  if(!lists.length){if(listsLoaded){tid=null;if(sheet)closeSheet();gate(`<h1>Los geht’s</h1><p>Lege deinen ersten Zettel an oder tritt weiter unten mit einem Code bei.</p>${newForm()}<h2>Eingeladen worden?</h2>${joinForm()}<div class="acts"><button class="link" data-act="logout">Abmelden</button></div>`)}return}
   if(!$('gate').hidden){$('gate').hidden=true;gateHtml='';$('gate').firstElementChild.innerHTML=''}
   const want=lists.some(l=>l.id===route())?route():null;
-  if(want!==tid){tid=want;filter='all';clearAdd()}
+  if(want!==tid){tid=want;clearAdd()}
   $('home').hidden=!!tid;$('app').hidden=!tid;
-  if(!tid){$('tc').content=getComputedStyle(document.body).backgroundColor;put($('cards'),lists.map(card).join(''));return}
-  const t=cur(),ss=stores(),its=items(),col=colorOf(tid);$('app').style.cssText=theme(col);$('tc').content=col;
-  if(filter!=='all'&&filter!==''&&!ss.some(s=>s.id===filter))filter='all';
-  $('title').textContent=!ownName(t)&&ss.find(s=>s.id===filter)?.name||titleOf(t);
-  const groups=[...ss,{id:'',name:'Egal wo'}].map(s=>({id:s.id,name:s.name,l:its.filter(x=>storeOf(x,ss)===s.id)}));
-  const loose=groups.at(-1).l.length;if(filter===''&&!loose)filter='all';
-  const tab=(id,name,k,ic='')=>`<button data-act="filter" data-id="${esc(id)}" aria-pressed="${filter===id}">${ic}${esc(name)}${k?' '+k:''}</button>`;
-  const tabs=$('tabs'),sx=tabs.scrollLeft;
-  if(put(tabs,tab('all','Alle',openN(its))+groups.filter(g=>g.id||loose).map(g=>tab(g.id,g.name,openN(g.l),g.id?icon(g.name):ANY)).join('')+'<button class="plus" data-act="newstore">+ Geschäft</button>')){tabs.scrollLeft=sx;const p=tabs.querySelector('[aria-pressed=true]');if(p&&(p.offsetLeft-tabs.offsetLeft<sx||p.offsetLeft-tabs.offsetLeft+p.offsetWidth>sx+tabs.clientWidth))tabs.scrollLeft=p.offsetLeft-tabs.offsetLeft-20}
-  const sel=$('aStore'),old=sel.value;put(sel,options()+'<option value="+">+ Neues Geschäft …</option>');
-  const has=v=>v===''||ss.some(s=>s.id===v),wish=filter!=='all'&&!storeTouched?filter:storeTouched||$('aName').value?old:pref.last;
-  sel.value=has(wish??'')?wish??'':'';
-  const due=(pref.sort?.[tid]||pref.group)==='due',shown=groups.filter(g=>filter==='all'||g.id===filter);
-  let show=shown;
-  if(due){
-    // Offenes nach Datum gruppieren, Erledigtes gesammelt ans Ende
-    const m=new Map(),nm=Object.fromEntries(ss.map(s=>[s.id,s.name]));
-    for(const x of shown.flatMap(g=>g.l).sort(byState)){const d=dueOf(x),k=x.done?'Erledigt':!d?'Ohne Datum':d<iso()?'Überfällig':dueText(d);if(!m.has(k))m.set(k,[]);m.get(k).push({...x,where:nm[x.store]})}
-    show=[...m].map(([name,l])=>({name,l}));
-  }
-  show=show.filter(g=>g.l.length);const ticked=show.reduce((a,g)=>a+g.l.length-openN(g.l),0);
+  if(!tid){$('tc').content=getComputedStyle(document.body).backgroundColor;put($('notes'),splitting?'':lists.filter(t=>shop(t.id).mixed).map(splitNote).join(''));put($('cards'),sorted().map(card).join(''));return}
+  const t=cur(),its=items(),col=colorOf(tid),sh=shop(tid);$('app').style.cssText=theme(col);$('tc').content=col;
+  put($('title'),titleHtml(t));
+  const due=(pref.sort?.[tid]||pref.group)==='due',m=new Map(),order=RULES[typeOf(sh.name)].map(d=>d.n);
+  // Nach Datum oder nach Rubrik (in Laufreihenfolge) gliedern, darin nach Fälligkeit; Erledigtes gesammelt ans Ende
+  for(const x of [...its].sort(byState)){
+    const d=dueOf(x),k=x.done?'Erledigt':!due?deptOf(x):!d?'Ohne Datum':d<iso()?'Überfällig':dueText(d);
+    if(!m.has(k))m.set(k,[]);m.get(k).push(x)}
+  const pos=n=>n==='Erledigt'?1000:n===OTHER?999:order.includes(n)?order.indexOf(n):900;
+  let show=[...m].map(([name,l])=>({name,l}));if(!due)show.sort((a,b)=>pos(a.name)-pos(b.name)||a.name.localeCompare(b.name,'de'));
+  const ticked=its.length-openN(its);
   const seg=`<div class="seg" role="group" aria-label="Zettel sortieren"><button data-act="group" data-v="dept" aria-pressed="${!due}">Nach Rubrik</button><button data-act="group" data-v="due" aria-pressed="${due}">Nach Fälligkeit</button></div>`;
+  const note=splitting?'':sh.mixed?splitNote(t):!sh.name&&data[tid].docs?'<div class="note"><b>Für welches Geschäft ist dieser Zettel?</b><br><button class="btn" data-act="shopsheet">Geschäft wählen</button></div>':'';
   put($('list'),data[tid].err?`<div class="empty"><h2>Zettel nicht erreichbar</h2><p>${NOPERM}</p><button class="btn clear" data-act="reload">Nochmal versuchen</button></div>`:
-    show.length?seg+show.map(g=>`<section><h2>${due?'':g.id?icon(g.name):ANY}<strong>${esc(g.name)}</strong><span>${openN(g.l)?openN(g.l)+' offen':'Alles erledigt'}</span></h2>${due?`<ul>${[...g.l].sort(byState).map(x=>row(x,x.where)).join('')}</ul>`:byDept(g)}</section>`).join('')+(ticked?`<button class="btn sec full clear" data-act="clear">${ticked} abgehakte entfernen</button>`:'')
-    :'<div class="empty"><h2>Nichts auf dem Zettel</h2><p>Oben eintragen, was fehlt.</p></div>');
+    note+(show.length?seg+show.map(g=>`<section><h2><strong>${esc(g.name)}</strong><span>${g.name==='Erledigt'?'':openN(g.l)+' offen'}</span></h2><ul>${g.l.map(x=>row(x,sh.mixed?storeName(x.store):due&&!x.done&&deptOf(x)!==OTHER?deptOf(x):'')).join('')}</ul></section>`).join('')+(ticked?`<button class="btn sec full clear" data-act="clear">${ticked} abgehakte entfernen</button>`:'')
+    :'<div class="empty"><h2>Nichts auf dem Zettel</h2><p>Oben eintragen, was fehlt.</p></div>'));
   if($('hist')._t!==tid){$('hist')._t=tid;drawHist()}
-  if(sheet==='menu'){put($('mMem'),memberRows());put($('mSto'),storeRows())}
+  if(sheet==='menu'){put($('mMem'),memberRows())}
 }
 loadFb().catch(()=>gate('<h1>Einkaufszettel</h1><p>Für den ersten Start brauchst du eine Internetverbindung.</p><div class="acts"><button class="btn" data-act="reload">Nochmal versuchen</button></div>'));
 try{navigator.storage?.persist?.()}catch(e){}

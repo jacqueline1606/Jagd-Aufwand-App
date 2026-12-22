@@ -1,14 +1,14 @@
 # Einkaufszettel (V2)
 
-Gemeinsamer Einkaufszettel für iPhone und Android: Artikel eintragen, nach Geschäften sortieren, abhaken. Alle Mitglieder sehen Änderungen sofort.
+Gemeinsame Einkaufszettel für iPhone und Android. **Ein Zettel = ein Geschäft**: Er entsteht mit der Auswahl des Geschäfts und heißt auch so.
 
 - **Anmelden:** mit E-Mail und Passwort (Pflicht). Das Wildvorrat-Konto gilt auch hier.
-- **Startseite:** Übersicht aller Zettel mit offenen Artikeln und nächster Fälligkeit. Antippen öffnet den Zettel. Ohne eigenen Namen (gespeichert als `Einkauf`) heißt er nach den Geschäften, für die etwas draufsteht.
-- **Teilen:** Zettel öffnen → „Menü“ → „Einladungscode erstellen“. Der Code hat 6 Zeichen und gilt 7 Tage.
-- **Farbe:** Jeder Zettel hat eine eigene, frei wählbare Farbe (gilt für alle Mitglieder). Der Rest der App ist schwarz/weiß/grau.
-- **Geschäfte:** Allgemein vorbelegt (Lebensmittel, Drogerie, Baumarkt …), mit Symbol je Rubrik; bestimmte Läden (REWE, dm …) bekommen ein Zeichen mit Anfangsbuchstaben. Umbenennbar, Reihenfolge änderbar. Oben lässt sich auf ein Geschäft filtern.
+- **Startseite:** alle Zettel, nach Geschäft sortiert, mit offenen Artikeln und nächster Fälligkeit.
+- **Neuer Zettel:** Geschäft wählen (allgemein, bestimmter Laden oder eigener Name), Farbe, auf Wunsch gleich mit bekannten Personen teilen.
+- **Teilen:** „Menü“ → Einladungscode für diesen oder für alle Zettel (6 Zeichen, 7 Tage gültig). Wer schon auf einem anderen Zettel ist, lässt sich direkt hinzufügen (nur durch den Ersteller des Zettels).
+- **Symbole:** eigene Symbole je Art von Geschäft; bestimmte Läden bekommen ein Zeichen mit Anfangsbuchstaben.
 - **Fälligkeit:** Optionales Datum je Artikel. 
-- **Sortierung je Zettel:** „Nach Rubrik“ (Geschäft → Kühltheke, Backen, Getränke …) oder „Nach Fälligkeit“. Die Auswahl gilt je Zettel und Gerät. Die Rubrik erkennt die App am Artikelnamen (Stichwörter in `DEPTS` in `web/index.html`), sie lässt sich je Artikel ändern.
+- **Sortierung je Zettel:** „Nach Rubrik“ (Kühltheke, Backen, Getränke …) oder „Nach Fälligkeit“. Die Auswahl gilt je Zettel und Gerät. Die Rubrik erkennt die App am Artikelnamen (Stichwörter in `DEPTS` in `web/index.html`), sie lässt sich je Artikel ändern.
 - **Abhaken:** Abgehaktes rutscht nach unten und lässt sich gesammelt entfernen (mit „Rückgängig“).
 - **Offline-Betrieb:** Änderungen ohne Empfang werden später übertragen.
 
@@ -26,10 +26,10 @@ Projekt `vorratskammer-5f669` (gemeinsam mit Wildvorrat). Der Einkaufszettel nut
 
 ```
 teams/{id}               kind:'einkauf', name, owner, members[], memberNames{uid: Name}, created
-teams/{id}/entries/{id}  kind:'store': name, pos
-                         kind:'meta' (ID meta): color
-                         kind:'item':  name, qty, store, due (JJJJ-MM-TT), dept (leer = automatisch), done, doneAt, doneBy, by, ts
-teamInvites/{CODE}       kind:'einkauf', teamId, teamName, by, expires
+teams/{id}/entries/{id}  kind:'meta' (ID meta): store (Name des Geschäfts), color
+                         kind:'item':  name, qty, due (JJJJ-MM-TT), dept (leer = automatisch), done, doneAt, doneBy, by, ts
+                         kind:'store': nur in Zetteln bis 2.0.10, dazu item.store = ID (mehrere Geschäfte je Zettel)
+teamInvites/{CODE}       kind:'einkauf', teamId, teamName, by, expires, more[{teamId, code}] (weitere Zettel)
 ```
 
 ## Aufbau
